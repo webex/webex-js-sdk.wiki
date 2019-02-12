@@ -72,6 +72,7 @@ https://sqbu-github.cisco.com/WebExSquared/wdm/blob/master/dto/src/main/java/com
 12) Fix all the participants event and there individual operations. Mute unmute , info, audio video status
 
 * Clean kitchen sink app
+* re visit all the client side api
 * Where does white board come into picture 
 * PMR related feature, ??  should go in calendar or user specific plugin
 * Logging
