@@ -43,7 +43,11 @@ Still need to add PSTN features to the ongoing meeting.
 ### kitchen sink app 
 
 ## Work Pending
-
+* Add joinWithMedia
+* cleanup method in meeting for cleaning the streams 
+* Add alerted event to the locus info
+remove partner in meeting
+changed the constant files to define full name. // add comments about locus constants 
 1) State machine for 1:1 and webex meeting 
 2) change the state to ENDED and deleting the 1:1 meeting
 // If we get an delayed event after ending a Meeting how to handle the scenario ?? 
