@@ -1,21 +1,5 @@
-```sh
-export const EVENTS = {
-  SELF_UNADMITTED_GUEST: 'attendee waiting',
-  SELF_ADMITTED_GUEST: 'attendee admitted',
-
-  DESTROY_MEETING: 'meeting completed',
-  REMOTE_ANSWERED_DECLINED: 'participant responded',
-
-  LOCUS_INFO_UPDATE_PARTICIPANTS: 'locus participants updated',
-  LOCUS_INFO_UPDATE_HOST: 'locus host updated',
-  LOCUS_INFO_UPDATE_MEDIA_SHARES: 'locus shares updated',
-  LOCUS_INFO_UPDATE_SELF: 'locus user updated',
-  LOCUS_INFO_UPDATE_URL: 'locus URL updated',
-
-  STATS_UPDATE: 'stats updated',
-  ANALYSIS_FAILURE: 'stats analysis failed'
-};
-
+```js
+// Public events developers are meant to see and use. 
 export const EVENT_TRIGGERS = {
   // meetings object
   MEETINGS_READY: 'ready',
@@ -43,5 +27,23 @@ export const EVENT_TRIGGERS = {
   MEMBERS_CONTENT_UPDATE: 'shares updated',
   MEMBERS_HOST_UPDATE: 'host updated',
   MEMBERS_SELF_UPDATE: 'user updated',
+};
+
+// Internal events that could be made public. 
+export const EVENTS = {
+  SELF_UNADMITTED_GUEST: 'attendee waiting',
+  SELF_ADMITTED_GUEST: 'attendee admitted',
+
+  DESTROY_MEETING: 'meeting completed',
+  REMOTE_ANSWERED_DECLINED: 'participant responded',
+
+  LOCUS_INFO_UPDATE_PARTICIPANTS: 'locus participants updated',
+  LOCUS_INFO_UPDATE_HOST: 'locus host updated',
+  LOCUS_INFO_UPDATE_MEDIA_SHARES: 'locus shares updated',
+  LOCUS_INFO_UPDATE_SELF: 'locus user updated',
+  LOCUS_INFO_UPDATE_URL: 'locus URL updated',
+
+  STATS_UPDATE: 'stats updated',
+  ANALYSIS_FAILURE: 'stats analysis failed'
 };
 ```
