@@ -2,22 +2,24 @@
 // Public events developers are meant to see and use. 
 export const EVENT_TRIGGERS = {
   // meetings object
-  MEETINGS_READY: 'ready',
-  MEETING_ADDED: 'created',
-  MEETING_REMOVED: 'deleted', 
+  MEETINGS_READY: 'ready', // plugin ready
+  MEETING_ADDED: 'created', // meeting added (started (added, created, initialized, ready?)
+  MEETING_REMOVED: 'deleted', // meeting removed (deleted?)
+  // revisit "meetings" with an "S"
 
   // meeting object
-  MEDIA_AUDIO_CHANGED: 'audio updated',
-  MEDIA_VIDEO_CHANGED: 'video updated',
-  MEDIA_READY: 'media ready',
+  MEDIA_READY: 'media ready', // started?
   MEDIA_STOPPED: 'media stopped',
   MEDIA_UPDATE: 'media updated',
+  // SELF
+  MEDIA_AUDIO_CHANGED: 'audio updated', // AUDIO_... // "forced" property or "self" // who muted me? include the member
+  MEDIA_VIDEO_CHANGED: 'video updated', // VIDEO_...
   MEETING_STARTED_SHARING_LOCAL: 'local sharing started',
   MEETING_STOPPED_SHARING_LOCAL: 'local sharing stopped',
   MEETING_RINGING: 'ringing started',
   MEETING_RINGING_STOP: 'ringing stopped',
-  MEETING_SELF_LOBBY_WAITING: 'user entered lobby',
-  MEETING_SELF_GUEST_ADMITTED: 'user admitted',
+  MEETING_SELF_LOBBY_WAITING: 'user entered lobby', // entered lobby
+  MEETING_SELF_GUEST_ADMITTED: 'user admitted', // admitted
   MEETING_RECONNECTION_STARTING: 'reconnection started',
   MEETING_RECONNECTION_SUCCESS: 'reconnection succeeded',
   MEETING_RECONNECTION_FAILURE: 'reconnection failed',
