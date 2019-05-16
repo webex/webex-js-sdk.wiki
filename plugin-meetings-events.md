@@ -10,24 +10,24 @@ webex.meetings.on("ended", meeting) => {handle call ended state}
 // Public events developers are meant to see and use. 
 export const EVENT_TRIGGERS = {
   // meetings object
-  MEETINGS_READY: 'ready', // plugin ready
-  MEETING_ADDED: 'created', // meeting added (started (added, created, initialized, ready?)
-  MEETING_REMOVED: 'deleted', // meeting removed (deleted?)
+  MEETINGS_READY: 'plugin ready', // plugin ready
+  MEETING_ADDED: 'meeting added', // meeting added (started (added, created, initialized, ready?)
+  MEETING_REMOVED: 'meeting removed', // meeting removed (deleted?)
   // revisit "meetings" with an "S"
 
   // meeting object
-  MEDIA_READY: 'media ready', // started?
-  MEDIA_STOPPED: 'media stopped',
+  MEDIA_READY: 'media started', // started?
+  MEDIA_STOPPED: 'media ended',
   MEDIA_UPDATE: 'media updated',
   // SELF
   MEDIA_AUDIO_CHANGED: 'audio updated', // AUDIO_... // "forced" property or "self" // who muted me? include the member
   MEDIA_VIDEO_CHANGED: 'video updated', // VIDEO_...
   MEETING_STARTED_SHARING_LOCAL: 'local sharing started',
-  MEETING_STOPPED_SHARING_LOCAL: 'local sharing stopped',
+  MEETING_STOPPED_SHARING_LOCAL: 'local sharing ended',
   MEETING_RINGING: 'ringing started',
-  MEETING_RINGING_STOP: 'ringing stopped',
-  MEETING_SELF_LOBBY_WAITING: 'user entered lobby', // entered lobby
-  MEETING_SELF_GUEST_ADMITTED: 'user admitted', // admitted
+  MEETING_RINGING_STOP: 'ringing ended',
+  MEETING_SELF_LOBBY_WAITING: 'entered lobby', // entered lobby
+  MEETING_SELF_GUEST_ADMITTED: 'admitted', // admitted
   MEETING_RECONNECTION_STARTING: 'reconnection started',
   MEETING_RECONNECTION_SUCCESS: 'reconnection succeeded',
   MEETING_RECONNECTION_FAILURE: 'reconnection failed',
@@ -36,7 +36,7 @@ export const EVENT_TRIGGERS = {
   MEMBERS_UPDATE: 'updated',
   MEMBERS_CONTENT_UPDATE: 'shares updated',
   MEMBERS_HOST_UPDATE: 'host updated',
-  MEMBERS_SELF_UPDATE: 'user updated',
+  MEMBERS_SELF_UPDATE: 'user updated', // updated?
 };
 
 // Internal events that could be made public. 
