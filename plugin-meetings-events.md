@@ -1,4 +1,12 @@
 ```js
+// JP's comments
+webex = new WebexSdk(userToken); 
+webex.meetings.listen().then() => { 
+webex.meetings.on("started", meeting) => {handle call started webhook} 
+webex.meetings.on("invited", meeting) => {handle call membership invited state} 
+webex.meetings.on("joined", meeting) => {handle call membership joined state} … 
+webex.meetings.on("ended", meeting) => {handle call ended state}
+
 // Public events developers are meant to see and use. 
 export const EVENT_TRIGGERS = {
   // meetings object
