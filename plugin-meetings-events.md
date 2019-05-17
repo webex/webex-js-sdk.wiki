@@ -39,7 +39,7 @@ export const EVENT_TRIGGERS = {
   MEMBERS_SELF_UPDATE: 'user updated', // updated?
 };
 
-// Internal events that could be made public. 
+// Internal events - out of scope, but keeping here for reference. 
 export const EVENTS = {
   SELF_UNADMITTED_GUEST: 'attendee waiting',
   SELF_ADMITTED_GUEST: 'attendee admitted',
