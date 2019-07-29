@@ -1,12 +1,4 @@
 ```js
-// JP's comments
-webex = new WebexSdk(userToken); 
-webex.meetings.listen().then() => { 
-webex.meetings.on("started", meeting) => {handle call started webhook} 
-webex.meetings.on("invited", meeting) => {handle call membership invited state} 
-webex.meetings.on("joined", meeting) => {handle call membership joined state} … 
-webex.meetings.on("ended", meeting) => {handle call ended state}
-
 // Public events developers are meant to see and use. 
 export const EVENT_TRIGGERS = {
   // meetings object
@@ -42,22 +34,3 @@ export const EVENT_TRIGGERS = {
   MEMBERS_HOST_UPDATE: 'host updated',
   MEMBERS_SELF_UPDATE: 'user updated',
 };
-
-// Internal events - out of scope, but keeping here for reference. 
-export const EVENTS = {
-  SELF_UNADMITTED_GUEST: 'attendee waiting',
-  SELF_ADMITTED_GUEST: 'attendee admitted',
-
-  DESTROY_MEETING: 'meeting completed',
-  REMOTE_ANSWERED_DECLINED: 'participant responded',
-
-  LOCUS_INFO_UPDATE_PARTICIPANTS: 'locus participants updated',
-  LOCUS_INFO_UPDATE_HOST: 'locus host updated',
-  LOCUS_INFO_UPDATE_MEDIA_SHARES: 'locus shares updated',
-  LOCUS_INFO_UPDATE_SELF: 'locus user updated',
-  LOCUS_INFO_UPDATE_URL: 'locus URL updated',
-
-  STATS_UPDATE: 'stats updated',
-  ANALYSIS_FAILURE: 'stats analysis failed'
-};
-```
