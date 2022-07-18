@@ -34,18 +34,24 @@ Password/Captcha Flow,
 
 If, SDK config is
 
-`meetings.experimental.enableUnifiedMeetings=true`
+```js
+meetings.experimental.enableUnifiedMeetings=true
+```
 
 → then SDK uses wbxappapi to get the meeting info (instead of Locus) and wbxappapi returns an error code that says 403xxx and 423xxx 
 
 Below mentioned error messages are shown to the developer
 
 
-`Password required. Call fetchMeetingInfo() with password argument`
+```js
+Password required. Call fetchMeetingInfo() with password argument
+```
 
 or
 
-`Captcha required. Call fetchMeetingInfo() with captchaInfo argument`
+```js
+Captcha required. Call fetchMeetingInfo() with captchaInfo argument
+```
 
 or both and
 
@@ -70,14 +76,16 @@ Also, we will be asked for a captcha if we try the wrong password a few times.
 
 fetch captcha image audio also refresh captcha URL
 
-`{
+```js
+{
 "code": 423006,
 "message": "PasswordOrHostKeyError too many time,please input captcha code",
 "captchaID": "Captcha_8f7ecfce-541f-4f22-9ff7-a42d6a323336",
 "verificationImageURL": "https://train.qa.webex.com/captchaservice/v1/captchas/Captcha_8f7ecfce-541f-4f22-9ff7-a42d6a323336/verificationCodeImage",
 "verificationAudioURL": "https://train.qa.webex.com/captchaservice/v1/captchas/Captcha_8f7ecfce-541f-4f22-9ff7-a42d6a323336/verificationCodeAudio",
 "refreshURL": "https://train.qa.webex.com/captchaservice/v1/captchas/refresh?siteurl=train&captchaID=Captcha_8f7ecfce-541f-4f22-9ff7-a42d6a323336"
-}`
+}
+```
 
 <p><br /></p>
 
@@ -91,9 +99,11 @@ This is not the full list of all error codes wbxappapi can return. 
 In the SDK code, we check 403xxx and 423xxx without listing all possible values because these can change over time.
 
 
-`const PASSWORD_ERROR_DEFAULT_MESSAGE = 'Password required. Call fetchMeetingInfo() with password argument'; 
+```js
+const PASSWORD_ERROR_DEFAULT_MESSAGE = 'Password required. Call fetchMeetingInfo() with password argument'; 
 const CAPTCHA_ERROR_DEFAULT_MESSAGE = 'Captcha required. Call fetchMeetingInfo() with captchaInfo argument'; 
-const ADHOC_MEETING_DEFAULT_ERROR = 'Failed starting the adhoc meeting, Please contact support team ';`
+const ADHOC_MEETING_DEFAULT_ERROR = 'Failed starting the adhoc meeting, Please contact support team ';
+```
 
 
 
@@ -119,7 +129,9 @@ Error Code | Error Message | Description
 
 ### Verify Captcha Error Codes
 
-`const CAPTCHA_ERROR_REQUIRES_PASSWORD_CODES = [423005, 423006];`
+```js
+const CAPTCHA_ERROR_REQUIRES_PASSWORD_CODES = [423005, 423006];
+```
 
 
 Error Code | Error Message | Description
@@ -134,8 +146,7 @@ Error Code | Error Message | Description
 
 This covers Password Required and Captcha Flow along with refresh captcha. 
 
-[Flow Chart
-](https://confluence-eng-gpk2.cisco.com/conf/download/attachments/269371566/Password_Captcha%20Flow.drawio%20%281%29.png?version=1&modificationDate=1657105352023&api=v2&effects=border-simple,blur-border)
+[Flow chart diagram](https://confluence-eng-gpk2.cisco.com/conf/download/attachments/269371566/Password_Captcha%20Flow.drawio%20%281%29.png?version=1&modificationDate=1657105352023&api=v2&effects=border-simple,blur-border)
 
 <p><br /></p>
 
@@ -151,8 +162,8 @@ Password - Gix5yksv
 
 
 
+<p><br /></p>
 
-
-__Please feel free to add/edit/delete anything.
+> __Please feel free to add/edit/delete anything, if required.
 
 <p><br /></p>
