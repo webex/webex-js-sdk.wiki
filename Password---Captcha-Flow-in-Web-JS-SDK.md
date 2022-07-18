@@ -28,7 +28,7 @@ https://wiki.cisco.com/display/HFWEB/MeetingInfo+Captcha+case - MeetingInfo Capt
 
 <p><br /></p>
 
-## Basic Flow & Flow Diagram
+## Basic Flow
 
 Password/Captcha Flow,
 
@@ -142,7 +142,7 @@ Error Code | Error Message | Description
 
 <p><br /></p>
 
-## Flow Chart
+## Flow Diagram
 
 This covers Password Required and Captcha Flow along with refresh captcha. 
 
