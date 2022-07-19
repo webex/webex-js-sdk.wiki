@@ -146,7 +146,8 @@ Error Code | Error Message | Description
 
 This covers Password Required and Captcha Flow along with refresh captcha. 
 
-[Flow chart diagram](https://confluence-eng-gpk2.cisco.com/conf/download/attachments/269371566/Password_Captcha%20Flow.drawio%20%281%29.png?version=1&modificationDate=1657105352023&api=v2&effects=border-simple,blur-border)
+
+![Password Captcha Flow](https://user-images.githubusercontent.com/3918217/179780542-9f52c442-360e-4a0b-955f-603ab28489c3.png)
 
 <p><br /></p>
 
