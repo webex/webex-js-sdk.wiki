@@ -28,7 +28,9 @@ As for this feature, the usage is pretty simple. We have the following APIs,
 
 With all the above said pre-requisites, the only and easiest way to enable BNR is to access this API via the meeting object as mentioned below,
 
-> meeting.enableBNR();
+```js
+ meeting.enableBNR();
+```
 
 |        |       |
 | ------------- | ------------- |
