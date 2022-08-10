@@ -97,10 +97,10 @@ The possible errors that one could get from the BNR APIs are listed below,
 
 | API | Error | How to fix? |
 | ------------- | ------------- | ------------- |
-| **enableBNR**  | Meeting doesn't have an audioTrack attached | Make call to meeting.getMediaStreams() and then meeting.addMedia() which will attach the audio to the meeting |
-| **enableBNR**  | Cannot enable BNR while meeting is muted | Make call to meeting.unmuteAudio(). Straight forward |
+| **enableBNR**  | Meeting doesn't have an audioTrack attached | Make call to **meeting.getMediaStreams()** and then **meeting.addMedia()** which will attach the audio to the meeting |
+| **enableBNR**  | Cannot enable BNR while meeting is muted | Make call to **meeting.unmuteAudio()**. Straight forward |
 | **enableBNR**  | BNR is enabled on the track already | This error is thrown when enableBNR is passed on with a track that was already returned from it |
 | **enableBNR**  | Sample rate is not supported | This error comes from the brain of BNR which right now supports only track with sample rate, 16000, 32000 (or) 48000 |
 |   |   |  |
 | **disableBNR**  | Can not disable as BNR is not enabled | Please ensure that BNR is enabled before calling disableBNR. Refer to Is BNR Enabled? section for more information |
-| **disableBNR**  | Meeting doesn't have an audioTrack attached	| Make call to meeting.getMediaStreams() and then meeting.addMedia() which will attach the audio to the meeting |
+| **disableBNR**  | Meeting doesn't have an audioTrack attached	| Make call to **meeting.getMediaStreams()** and then **meeting.addMedia()** which will attach the audio to the meeting |
