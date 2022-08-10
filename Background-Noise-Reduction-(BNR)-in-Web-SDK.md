@@ -43,7 +43,9 @@ When a call is made to this API and if it resolves to get true, it means that BN
 ### Disable BNR
 In order to disable BNR on your meeting, the only and easiest way is to access this API via the same meeting object as mentioned below,
 
-> meeting.disableBNR();
+```js
+meeting.disableBNR();
+```
 
 |        |       |
 | ------------- | ------------- |
@@ -57,7 +59,9 @@ Now, how to know if BNR is enabled already? Read on.
 
 ### Is BNR Enabled?
 This API tells the user if BNR is already enabled on the meeting. This might come in handy in many cases and one of the known use cases for this method is whether to call meeting.disableBNR() or not.
-> meeting.isBnrEnabled();
+```js
+meeting.isBnrEnabled();
+```
 
 |        |       |
 | ------------- | ------------- |
@@ -66,7 +70,7 @@ This API tells the user if BNR is already enabled on the meeting. This might com
 | **Returns**  | A boolean (true / false) |
 
 It can be used as follows,
-```
+```js
 if(meeting.isBnrEnabled()){
     meeting.disableBNR();
 }
@@ -74,11 +78,11 @@ if(meeting.isBnrEnabled()){
 
 This API can also be used for many UI use cases,
 - Show a toggle button
-```
+```html
 <button>${meeting.isBnrEnabled() ? "Disable BNR" : "Enable BNR"}</button>
 ```
 - Keep a disableBNR button in disabled state
-```
+```html
 <button disabled=`${meeting.isBnrEnabled()}`>Disable BNR</button>
 ```
 And the use cases could keep going this way.
