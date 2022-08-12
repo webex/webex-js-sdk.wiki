@@ -1,1 +1,0 @@
-This document is going to list browser testing tools.
