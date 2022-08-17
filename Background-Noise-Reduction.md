@@ -1,5 +1,3 @@
-> **Note** - This is a draft documentation. Some parts of it are yet to be released and we will update the latest release version at the end of the doc soon
-
 ## Introduction
 
 BNR, which is expanded as Background Noise Reduction is one of the features that users / customers had been expecting for long time in the Web SDK. This is now a feature complete and is available on the latest versions of Webex JS SDK. This documentation is a walkthrough on how to use the feature at its best.
@@ -12,7 +10,7 @@ To enable BNR on your meeting, you need to have the following pre-requisites. Th
 - Should have attached media tracks (particularly audio)
 - Should not be in mute
 
-With the above pre-requisites, please ensure the SDK version is webex-js-sdk@1.25.0 or above.
+With the above pre-requisites, please ensure the SDK version is webex-js-sdk@2.14.2 or above.
 
 ## APIs
 
