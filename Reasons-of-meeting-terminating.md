@@ -1,5 +1,5 @@
 # Types of Meeting
-## 1. PMR(personal meeting room) or 1_1 call 
+## 1. 1_1 call  or SIP call
 ```js
 if ((type === “CALL”) || (type === “SIP_BRIDGE”)) {} 
 ```
