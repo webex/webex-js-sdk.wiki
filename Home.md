@@ -31,4 +31,4 @@ Example for the Video SDK
     * Meeting Chat(Future)
     * Meeting Recording
     * Interpretation
-    * Video Effect
+    * Meeting Security
