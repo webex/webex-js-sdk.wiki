@@ -1,5 +1,5 @@
 
-                                            ![webex by cisco](https://www.webex.com/content/dam/wbx/us/images/rebrand/nav-footer/white.png)
+![webex by cisco](https://www.webex.com/content/dam/wbx/us/images/rebrand/nav-footer/white.png)
 
 Welcome to the webex-js-sdk wiki!
 
