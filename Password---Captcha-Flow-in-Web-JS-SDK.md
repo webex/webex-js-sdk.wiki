@@ -66,10 +66,7 @@ We will be asked for a password if there is a scheduled space meeting, and you'r
 
 Also, we will be asked for a captcha if we try the wrong password a few times.
 
-
-> _Samples app has not been updated with UI (password and captcha flow) for this, But we can see if any prompt for a password, or just see something in the logs._
-
-> FYI. Need to implement password and captcha flow in samples Web JS SDK. We will add the more code and snippets once done in Samples.
+KS App URL - https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/
 
 
 ### Captcha Response looks like below
@@ -153,13 +150,10 @@ This covers Password Required and Captcha Flow along with refresh captcha. 
 
 ## Knowledge Base / Recordings
 
-Password/ Captcha flow on the Web Client UI By [Marcin Wojtczak](https://confluence-eng-gpk2.cisco.com/conf/display/~mawojtcz) & [Arun Ganeshan](https://confluence-eng-gpk2.cisco.com/conf/display/~arungane) explaining the Web JS SDK APIs 
+Vidcast demo -
 
-[Recording Link](https://cisco.webex.com/weblink/pmtg/7cce95bec9894ea1937363c1e44593f6)
-
-Password - Gix5yksv
-
-
+Web Team - Password & Captcha support for USM
+https://app.vidcast.io/share/d3427f5e-c9ed-47e3-8730-a3983b0ac7a3
 
 
 
