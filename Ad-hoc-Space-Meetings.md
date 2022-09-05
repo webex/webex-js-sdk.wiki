@@ -1,6 +1,3 @@
-# 
-> Note - This is still a documentation in draft.
-
 # What is an Ad-hoc space meeting?
 In Webex, the meetings can be broadly classified as below,
 
