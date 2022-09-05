@@ -12,7 +12,9 @@ invitees
 This document talks about **2. ii) Ad-hoc space meeting or the Instant meeting**. 
 
 # Prerequisites
-There is only one primary prerequisite. The Unified meetings should be enabled.
+There are only two prerequisites. 
+- You need an access token and not JWT
+- The Unified meetings should be enabled.
 
 ## How to know if Unified Meetings is enabled?
 The Web SDK has the following configuration which should be true if the unified meetings are enabled.
