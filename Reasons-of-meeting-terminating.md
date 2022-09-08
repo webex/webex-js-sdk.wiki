@@ -4,9 +4,9 @@
 if ((type === “CALL”) || (type === “SIP_BRIDGE”)) {} 
 ```
 
-### 1.1. When both host and partner leaves the call
+1.1. DESCRIPTION: When both host and partner leaves the call
 
-REASON: ‘CALL_INACTIVE’
+     EVENT REASON THROWN: ‘CALL_INACTIVE’
 ```js
 if (state === LOCUS.STATE.INACTIVE) {}
 ```
