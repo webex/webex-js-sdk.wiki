@@ -3,7 +3,7 @@
 
 Welcome to the webex-js-sdk wiki!
 
-* Introduction
+* SDKs
     * Webex Core SDK
        * Credentials
     * Webex Authorization
