@@ -70,6 +70,3 @@ meeting.meetingInfo
 
 # Change Pull Request
 Ad-hoc Space Meeting Github Pull Request -> [#2309](https://github.com/webex/webex-js-sdk/pull/2309)
-
-# Demo
-Please watch the Vidcast Demo recorded with the help of our [Kitchen Sink app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/) -> https://app.vidcast.io/share/53ebc866-8e91-46fb-ab81-47e1d8994f23
