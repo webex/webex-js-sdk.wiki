@@ -10,7 +10,7 @@ To enable BNR on your meeting, you need to have the following pre-requisites. Th
 - Should have attached media tracks (particularly audio)
 - Should not be in mute
 
-With the above pre-requisites, please ensure the SDK version is webex-js-sdk@2.14.2 or above.
+With the above pre-requisites, please ensure the SDK version is webex-js-sdk@2.19.1 or above.
 
 ## APIs
 
