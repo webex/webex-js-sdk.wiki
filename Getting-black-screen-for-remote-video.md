@@ -1,5 +1,3 @@
-## Getting black screen for remote video 
-
 ### Issue
  - This issue occurs when you are the host and joined the meeting before anyone else joins
  - Applicable to PMR and Space meetings both
