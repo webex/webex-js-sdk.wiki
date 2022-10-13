@@ -2,7 +2,7 @@ Currently the meetings either use the UDP 5004, UDP 9000 and TCP 5004  but some 
 
 If the developers knows that the customer could be in a restricted network they will need to enable
 
-1) Ask developer support team to enable TLS 443 for there webex site 
+1) Ask developer support team to enable TLS 443 for there webex site (devsupport@webex.com). NOTE: this is only for beta release 
 2) enable the SDK toggle to enable TLS 443 connection check before the meeting is connected
 
 ```
