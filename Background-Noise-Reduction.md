@@ -87,7 +87,7 @@ And the use cases could keep going this way.
 
 ## Demo
 
-Please watch Vidcast Demo here for happy path on the [Kitchen Sink sample](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/) → https://app.vidcast.io/share/4528ed43-f7ca-4266-a6b9-5a4c66b893c3
+Please watch Vidcast Demo here for happy path on the [Kitchen Sink sample](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/) → https://app.vidcast.io/share/3f440def-3f7d-4eb1-83f2-7f3bd39208c3
 
 ## Possible errors
 
