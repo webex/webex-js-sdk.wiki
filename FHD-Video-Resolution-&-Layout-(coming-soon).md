@@ -1,7 +1,22 @@
 #  **_Coming Soon (WIP)_**
 
 # Introduction 
-This document explains the video layout & Video resolutions for incoming and outgoing videos in the SDK.
+This wiki explains the Video resolutions & layout for incoming and outgoing videos in the SDK.
+By bringing this feature we are resolving the problems of providing the Best and HIGH (1080p) possible resolution.
+
+As part of this feature we have exposed the ability to developers to choose the desired resolution in sending & receiving the video streams, when joining the meeting or even mid-meeting if desired.
+
+
+# Pre-requisites
+You need to have the following pre-requisites. 
+
+The meeting,
+Should be created & joined
+Should have attached media tracks (particularly video)
+With the above pre-requisites, 
+
+Please ensure the SDK version is **_Coming Soon (WIP)_**.
+
 
 # Resolution
 
@@ -19,6 +34,8 @@ LOW | 640 × 480 | 30 | ✓ | ✓ | ✓
 
 
 ## API
+To know about all the other APIs in the Webex JS SDK, please visit → [https://webex.github.io/webex-js-sdk/api/](https://webex.github.io/webex-js-sdk/api/)
+
 Use below API to set remote video resolution.
 
 Set Remote Resolution
@@ -40,21 +57,12 @@ Sender Resolution (Local Resolution) | Change in Remote Resolution | Expected Re
 1080p | 1080p | 1080p | 1080p |  
   | 720p | 720p | 720p |  
   | 480p | 480p | 480p |  
-
-Sender Resolution (Local Resolution) | Change in Remote Resolution | Expected Remote Resolution | Actual Remote Resolution | Comment
--- | -- | -- | -- | --
 720p | 1080p | 720p | 720p, 1080p |  
   | 720p | 720p | 720p |  
   | 480p | 480p | 480p |  
-
-Sender Resolution (Local Resolution) | Change in Remote Resolution | Expected Remote Resolution | Actual Remote Resolution | Comment
--- | -- | -- | -- | --
 480p | 1080p | 480p | 1200p 30fps |  
   | 720p | 480p | 480p |  
   | 480p | 480p | 480p |  
-
-Sender Resolution (Local Resolution) | Change in Remote Resolution | Expected Remote Resolution | Actual Remote Resolution | Comment
--- | -- | -- | -- | --
 360p | 1080p | 360p | 1080p 30fps |  
   | 720p | 360p | 720p 30fps |  
   | 480p | 360p | 360p |  
@@ -179,9 +187,12 @@ screenResolution: {
 }
  ```
 
-## Layout
 
-### API
+# Layout
+
+## API
+To know about all the other APIs in the Webex JS SDK, please visit → [https://webex.github.io/webex-js-sdk/api/](https://webex.github.io/webex-js-sdk/api/)
+
 Uses below API to change layout type for the current meeting for the specific participant/device only
 ```js
 /**
@@ -261,9 +272,10 @@ For 1080p, We have validation, If device doesn’t support, remote resolution wi
 
 
 # Demo
-[Kitchen Sink sample](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/)
+[Kitchen Sink sample app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/)
 
-Please watch Vidcast Demo here for a happy path on the → Vidcast URL will be added here.
+Please watch Vidcast Demo here for a happy path on the → [Vidcast URL](https://app.vidcast.io/share/00a17ebd-9275-4971-b101-80ecc1871ca3).
+
 
 # Errors
 
