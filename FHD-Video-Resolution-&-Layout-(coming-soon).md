@@ -10,10 +10,16 @@ As part of this feature we have exposed the ability to developers to choose the 
 # Pre-requisites
 You need to have the following pre-requisites. 
 
+[TODO] A developer can choose the resolution the before he creates the meeting or joins it using 
+`webex.meetings.getUserMedia()`
+There is two scenarios 1) User can create track using (before join) `webex.meetings.media.getUserMedia()` or (after create)`meeting.getMediaStreams`
+
 The meeting, should be created & joined,
 should have attached media tracks (particularly video),
 
 device camera should **support full HD (1080p)** in order to support the feature, if not it will downscale to maximum supported resolution.
+
+[TODO] Provide a link to check if you have FHD support https://webcamtests.com/resolution
 
 Also, please ensure the SDK version is **_Coming Soon (WIP)_**.
 
@@ -21,7 +27,9 @@ Also, please ensure the SDK version is **_Coming Soon (WIP)_**.
 # Resolution
 
 ## Remote Resolution
-This is the resolution demanded by remote user. The quality of video received depends on other video settings such as bitrate, frame rate along with other environment factors such as network bandwidth, device capabilities etc.
+This is the resolution of remote user received on your end. The quality of video received depends on other video settings such as bitrate, frame rate along with other environment factors such as network bandwidth, device capabilities etc.
+
+note: its not always guaranteed that you will receive the exact resolution you asked for due to network constraints 
 
 ## Supported Resolution (Receiving)
 SDK provides following options from video profile to choose from.
@@ -45,6 +53,7 @@ meeting.setRemoteQualityLevel("HIGH");
 ```js
 meeting.setRemoteQualityLevel("LOW");
 ```
+[TODO]: This will only work if the remote user is sending resolution higher then the asked resolution
 
 * Change in the resolution takes time to update as it upgrades/downgrades gradually depending on the quality of network.
 * To check what resolution is being received, one can use meeting.mediaProperties.remoteVideoTrack.getSettings()
@@ -108,7 +117,7 @@ To use custom resolution, first set localQualityLevel by calling below method wi
 
 ```js
 
-meeting.mediaProperties.setLocalQualityLevel("200p")
+meeting.setLocalQualityLevel("200p")
 
 ```
 
@@ -120,7 +129,7 @@ const mediaDirection={
     sendShare: false 
 };
  
- 
+ [TODO]: mention Frame rate and other audio constraints also
 const audioVideo = {
       video: {
         width: {
