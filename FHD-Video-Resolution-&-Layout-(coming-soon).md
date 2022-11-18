@@ -11,11 +11,12 @@ As part of this feature we have exposed the ability to developers to choose the 
 You need to have the following pre-requisites. 
 
 The meeting,
-Should be created & joined
-Should have attached media tracks (particularly video)
-With the above pre-requisites, 
 
-Please ensure the SDK version is **_Coming Soon (WIP)_**.
+Should be created & joined,
+Should have attached media tracks (particularly video),
+
+
+Also, Please ensure the SDK version is **_Coming Soon (WIP)_**.
 
 
 # Resolution
