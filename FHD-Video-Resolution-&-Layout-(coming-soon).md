@@ -154,7 +154,8 @@ There are some restrictions which currently affect requested video resolution wh
  ```js
  Logger.error(‘Local video quality of 1080p not supported, downscaling to highest possible resolution of 720p’)
  ```
-* Users can check the values or range of values based upon the device or MediaStreamTrack using [getCapabilities()](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getCapabilities) method which tells what the browser's or device/video track capabilities are To get the current values of what video resolution is being sent to remote user currently then use [getSettings](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getSettings)() method.
+* Users can check the values or range of values based upon the device or MediaStreamTrack using [getCapabilities()](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getCapabilities) method which tells what the browser's or device/video track capabilities are. 
+To get the current values of what video resolution is being sent to remote user currently then use [getSettings](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getSettings)() method.
 
 
 * Bandwidth and stability of network connection limits the quality of video that is available to the remote user if the network quality goes up and down. Also there’s a slight delay between switching to requested higher resolution video from current lower resolution video.
@@ -197,21 +198,6 @@ To know about all the other APIs in the Webex JS SDK, please visit → [https://
 
 Uses below API to change layout type for the current meeting for the specific participant/device only
 ```js
-/**
-* Sends request to change layout type for the current meeting for the specific participant/device only
-* @param {String} layoutType a layout type that should be available in meeting constants {@link #layout_types}
-* @param {Object} renderInfo preferred dimensions for the remote main and content streams (server can ignore it)
-* @param {Object} renderInfo.main preferred dimensions for the remote main video stream
-* @param {Number} renderInfo.main.width preferred width of main video stream
-* @param {Number} renderInfo.main.height preferred height of main video stream
-* @param {Object} renderInfo.content preferred dimensions for the remote content share stream
-* @param {Number} renderInfo.content.width preferred width of content share stream
-* @param {Number} renderInfo.content.height preferred height of content share stream
-* @returns {Promise}
-* @public
-* @memberof Meeting
-*/
- 
 changeVideoLayout(layoutType, renderInfo = {})
  ```
 
@@ -285,7 +271,7 @@ The possible errors that one could get from the APIs listed below,
 
 | API | Error | How to fix it? |
 | ------------- | ------------- | ------------- |
-| **setLocalVideoTrack**  | Meeting:index#setLocalVideoTrack --> Local video quality of ${localQualityLevel} not supported | If the device doesn’t support it, remote resolution will be set to 720p. |
+| **setLocalVideoTrack**  | Meeting:index#setLocalVideoTrack --> Local video quality of "${localQualityLevel}" not supported, downscaling to highest possible resolution of "${height}p" | If the device doesn’t support it, remote resolution will be set to 720p. |
 | **setRemoteVideoConstraints**  | setRemoteVideoConstraints: unable to set max framesize, value for level "${level}" is not defined | Need to set the defined frame size values. |
 
 
