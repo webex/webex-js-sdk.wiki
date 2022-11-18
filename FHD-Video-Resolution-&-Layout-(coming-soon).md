@@ -15,6 +15,7 @@ The meeting,
 Should be created & joined,
 Should have attached media tracks (particularly video),
 
+Device camera should support FHD in order to support the feature, If not it will downscale to maximum supported resolution.
 
 Also, Please ensure the SDK version is **_Coming Soon (WIP)_**.
 
