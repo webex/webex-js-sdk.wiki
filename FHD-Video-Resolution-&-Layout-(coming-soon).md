@@ -15,7 +15,7 @@ The meeting,
 Should be created & joined,
 Should have attached media tracks (particularly video),
 
-Device camera should support FHD in order to support the feature, If not it will downscale to maximum supported resolution.
+Device camera should **support full HD (1080p)** in order to support the feature, If not it will downscale to maximum supported resolution.
 
 Also, Please ensure the SDK version is **_Coming Soon (WIP)_**.
 
@@ -49,8 +49,8 @@ meeting.setRemoteQualityLevel(level);
 
 
 ## Constraints
-* Device's camera should support full HD capture in order to support the feature
-* If the device does not support full HD it will downscale to maximum supported resolution
+* Device's camera should support full HD (1080p) capture in order to support the feature
+* If the device does not support full HD (1080p) it will downscale to maximum supported resolution
 
 ## Metrics
 
@@ -149,7 +149,7 @@ This will set local video resolution with quality level as 200p.
 ## System constraints and restrictions
 There are some restrictions which currently affect requested video resolution while sending video which is listed below:-
 
-* The camera used to capture video must be of sufficiently good quality. If the user's hardware does not capture the visual information in suitably high definition, it limits the quality of video that is available to the remote user. For eg., if a user sets video quality to 1080p(FULL HD) while device supports resolution only till 720p(HD) then SDK will automatically downscale the video quality to 720p instead of requested FULL HD resolution. We log following error while this happens,
+* The camera used to capture video must be of sufficiently good quality. If the user's hardware does not capture the visual information in suitably high definition, it limits the quality of video that is available to the remote user. For eg., if a user sets video quality to full HD (1080p) while device supports resolution only till 720p (HD) then SDK will automatically downscale the video quality to 720p instead of requested full HD (1080p) resolution. We log following error while this happens,
 
  ```js
  Logger.error(‘Local video quality of 1080p not supported, downscaling to highest possible resolution of 720p’)
