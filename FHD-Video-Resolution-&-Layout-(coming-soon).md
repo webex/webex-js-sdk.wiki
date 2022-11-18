@@ -10,14 +10,12 @@ As part of this feature we have exposed the ability to developers to choose the 
 # Pre-requisites
 You need to have the following pre-requisites. 
 
-The meeting,
+The meeting, should be created & joined,
+should have attached media tracks (particularly video),
 
-Should be created & joined,
-Should have attached media tracks (particularly video),
+device camera should **support full HD (1080p)** in order to support the feature, if not it will downscale to maximum supported resolution.
 
-Device camera should **support full HD (1080p)** in order to support the feature, If not it will downscale to maximum supported resolution.
-
-Also, Please ensure the SDK version is **_Coming Soon (WIP)_**.
+Also, please ensure the SDK version is **_Coming Soon (WIP)_**.
 
 
 # Resolution
@@ -42,8 +40,12 @@ Use below API to set remote video resolution.
 
 Set Remote Resolution
 ```js
-meeting.setRemoteQualityLevel(level);
+meeting.setRemoteQualityLevel("HIGH");
 ```
+```js
+meeting.setRemoteQualityLevel("LOW");
+```
+
 * Change in the resolution takes time to update as it upgrades/downgrades gradually depending on the quality of network.
 * To check what resolution is being received, one can use meeting.mediaProperties.remoteVideoTrack.getSettings()
 
@@ -105,7 +107,9 @@ SDK supports developers to pass their own set of custom video resolution setting
 To use custom resolution, first set localQualityLevel by calling below method with desired video resolution. For eg., to set video resolution as 400p x 200p(width x height), then
 
 ```js
+
 meeting.mediaProperties.setLocalQualityLevel("200p")
+
 ```
 
 This will set localQualityLevel as your desired 200p and then call getMediaStreams method to set your video resolution as desired like,
@@ -145,6 +149,7 @@ This will set local video resolution with quality level as 200p.
 
 <img width="865" alt="Screenshot 2022-10-12 at 6 23 23 PM" src="https://user-images.githubusercontent.com/3918217/201981489-8c1e7952-c32d-42e0-b0bc-98b5b9fd8ebf.png">
 
+_Screenshot is added from our [Kitchen Sink app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/)._
 
 ## System constraints and restrictions
 There are some restrictions which currently affect requested video resolution while sending video which is listed below:-
@@ -168,13 +173,13 @@ meeting.mediaProperties.localQualityLevel
 meeting.mediaProperties.remoteQualityLevel
  ```
 
-We have by default setting mentioned in properties.js file. Path - packages/@webex/plugin-meetings/src/media/properties.js
+Default setting for local & remote quality levels are mentioned below -
  ```js
 this.localQualityLevel = options.localQualityLevel || QUALITY_LEVELS['720p'];
 this.remoteQualityLevel = options.remoteQualityLevel || QUALITY_LEVELS.HIGH;
  ```
 
-By default resolution & screen resolution are mentioned in config.js file. Path - packages/@webex/plugin-meetings/src/config.js
+Default setting for resolution (video) & screen resolution (screen share) are mentioned below -
  ```js
 resolution: {
   maxWidth: 1280,
@@ -219,6 +224,7 @@ There are 5 layout types available in meetings, we can check that in our public 
 ### One+N
 <img width="766" alt="image2022-10-11_16-8-14" src="https://user-images.githubusercontent.com/3918217/201982982-05afbe38-12b5-4431-b4ab-285aba3ac349.png">
 
+_Screenshots are added from our [Kitchen Sink app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/)._
 
 REMOTE_VIDEO_CONSTRAINTS 
 ```js
