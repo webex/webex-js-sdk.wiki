@@ -23,13 +23,13 @@ changeVideoLayout(layoutType, renderInfo = {})
 | **Parameters**  | layoutType, renderInfo |
 | **Returns**  | promise |
 
-layoutType ([String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)?) a layout type that should be available in meeting constants [#layout_types](https://webex.github.io/webex-js-sdk/api/#layout_types)
+`layoutType` possible values user can pass ['Single', 'ActivePresence', 'Prominent', 'Equal', 'OnePlusN'].
 
-renderInfo ([Object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object) = {}) preferred dimensions for the remote main and content streams (server can ignore it)
+`renderInfo` preferred dimensions for the remote main and content streams (server can ignore it)
 
 ```js
 
-const layoutType = 'Equal'; //'ActivePresence';
+const layoutType = 'Equal';
 const renderInfo =  {
    "main": {
          "width": "1920", 
@@ -41,8 +41,16 @@ meeting.changeVideoLayout(layoutType, renderInfo);
 
  ```
 
+
 ## Layout Types
-There are 5 layout types available in meetings, we can check that in our public [Kitchen Sink app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/). 
+There are 5 layout types available in meetings, which are 
+1. Single 
+2. ActivePresence
+3. Prominent
+4. Equal
+5. OnePlusN
+
+We can check that in our public [Kitchen Sink app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/). 
 
 Types with screenshots are added below -
 
@@ -63,9 +71,4 @@ Types with screenshots are added below -
 
 _Screenshots are added from our [Kitchen Sink app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/)._
 
-For 'Equal' we get exact resolution (expected resolution) that is requested. (Whatever is set for height and width).
-
-For 'Single', 'Prominent', 'One+N', & 'Active Presence' we always get close to 720p or more.
-
-For 1080p, We have validation, If device doesn’t support, remote resolution will be set as 720p.
 
