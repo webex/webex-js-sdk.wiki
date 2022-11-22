@@ -14,7 +14,7 @@ There are two scenarios,
 1) Before join, user can create track using `webex.meetings.media.getUserMedia()` or 
 2) After create, `meeting.getMediaStreams`
 
-Device camera should **support full HD (1080p)** in order to support the feature, if not it will downscale to maximum supported resolution.
+Device camera should **support full HD (1080p)** in order to support the feature, if not it will be downscale to maximum supported resolution.
 
 Developer can check if FHD supported your camera from this [Webcam Test Resolution](https://webcamtests.com/resolution).
 
@@ -62,7 +62,7 @@ Parameter level for above methods is one of the values from available supported 
 
 ### Custom resolution
 
-SDK supports developers to pass their own set of custom video resolution settings(refer [this](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia#parameters) for different values and combinations for video) to get desired video resolution instead of selecting from pre defined resolutions.
+SDK supports developers to pass their own set of custom video resolution settings(refer [this](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia#parameters) for different values and combinations for video) to get desired video resolution instead of selecting from predefined resolutions.
 
 1. **Before joining meeting** by using `getUserMedia()`: 
 
@@ -139,18 +139,18 @@ This will set local video resolution with quality level as 200p.
 _Screenshot is added from our [Kitchen Sink app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/)._
 
 ## System constraints and restrictions
-There are some restrictions which currently affect requested video resolution while sending video which is listed below:-
+There are some restrictions which currently affect requested video resolution while sending video which are listed below:-
 
-* The camera used to capture video must be of sufficiently good quality. If the user's hardware does not capture the visual information in suitably high definition, it limits the quality of video that is available to the remote user. For eg., if a user sets video quality to full HD (1080p) while device supports resolution only till 720p (HD) then SDK will automatically downscale the video quality to 720p instead of requested full HD (1080p) resolution. We log following error while this happens,
+* The camera used to capture video must be of sufficiently good quality. If the user's hardware does not capture the visual information in suitably high definition, it limits the quality of video that is available to the remote user. For e.g., if a user sets video quality to full HD (1080p) while device supports resolution only till 720p (HD) then SDK will automatically downscale the video quality to 720p instead of requested full HD (1080p) resolution. We log the following error while this happens,
 
  ```js
  Logger.error(‘Local video quality of 1080p not supported, downscaling to highest possible resolution of 720p’)
  ```
 * Users can check the values or range of values based upon the device or MediaStreamTrack using [getCapabilities()](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getCapabilities) method which tells what the browser's or device/video track capabilities are. 
-To get the current values of what video resolution is being sent to remote user currently then use [getSettings](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getSettings)() method.
+To get the current values of what video resolution is being sent to remote user currently, then use [getSettings](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getSettings)() method.
 
 
-* Bandwidth and stability of network connection limits the quality of video that is available to the remote user if the network quality goes up and down. Also there’s a slight delay between switching to requested higher resolution video from current lower resolution video.
+* Bandwidth and stability of network connection limits the quality of video that is available to the remote user if the network quality goes up and down. Also, there’s a slight delay between switching to requested higher resolution video from current lower resolution video.
 
 
 ## Settings for media quality
@@ -161,7 +161,7 @@ Default setting for local video is 720p & remote is HIGH (1080p).
 ## Remote Resolution
 This is the resolution of remote user received on your end. The quality of video received depends on other video settings such as bitrate, frame rate along with other environment factors such as network bandwidth, device capabilities etc.
 
-note: its not always guaranteed that you will receive the exact resolution you asked for due to network constraints 
+Note: it's not always guaranteed that you will receive the exact resolution you asked for due to network constraints 
 
 ## Supported Resolution (Receiving)
 SDK provides following options from video profile to choose from.
@@ -214,4 +214,4 @@ The possible errors that one could get from the APIs listed below,
 
 # Layout
 
-Please check [FHD Layout](https://github.com/webex/webex-js-sdk/wiki/FHD-Layout-(coming-soon)) for details.
+Please check [Layout](https://github.com/webex/webex-js-sdk/wiki/Layout) for details.
