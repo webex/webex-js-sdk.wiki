@@ -1,9 +1,8 @@
 
-# Introduction 
+# Layout
 This wiki explains the layout of remote videos in the SDK.
 
-
-# Layout
+Developer can update the remote videos' layout type for the current meeting from the 5 layout types available options for the specific participant/device only.
 
 
 <img width="826" alt="image" src="https://user-images.githubusercontent.com/3918217/202979268-d86a543a-cd68-4a97-922d-bcde612a3776.png">
@@ -11,15 +10,41 @@ This wiki explains the layout of remote videos in the SDK.
 _Screenshot is added from our [Kitchen Sink app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/)._
 
 ## API
-To know about all the other APIs in the Webex JS SDK, please visit → [https://webex.github.io/webex-js-sdk/api/](https://webex.github.io/webex-js-sdk/api/)
+To know about `changeVideoLayout` APIs in detail, please visit → [https://webex.github.io/webex-js-sdk/api/](https://webex.github.io/webex-js-sdk/api/)
 
 Uses below API to change layout type for the current meeting for the specific participant/device only
 ```js
 changeVideoLayout(layoutType, renderInfo = {})
  ```
 
+|        |       |
+| ------------- | ------------- |
+| **Asynchronous**  | Yes  |
+| **Parameters**  | layoutType, renderInfo |
+| **Returns**  | promise |
+
+layoutType ([String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)?) a layout type that should be available in meeting constants [#layout_types](https://webex.github.io/webex-js-sdk/api/#layout_types)
+
+renderInfo ([Object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object) = {}) preferred dimensions for the remote main and content streams (server can ignore it)
+
+```js
+
+const layoutType = 'Equal'; //'ActivePresence';
+const renderInfo =  {
+   "main": {
+         "width": "1920", 
+         "height": "1080"
+      }
+};
+
+meeting.changeVideoLayout(layoutType, renderInfo);
+
+ ```
+
 ## Layout Types
-There are 5 layout types available in meetings, we can check that in our public [Kitchen Sink app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/). Types with screenshots are added below -
+There are 5 layout types available in meetings, we can check that in our public [Kitchen Sink app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/). 
+
+Types with screenshots are added below -
 
 ### Single
 ![image2022-10-11_16-8-50](https://user-images.githubusercontent.com/3918217/201982672-44b20242-e2f7-40c3-ac1d-7d5f6d9f1613.png)
