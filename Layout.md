@@ -5,10 +5,6 @@ This wiki explains the layout of remote videos in the SDK.
 Developer can update the remote videos' layout type for the current meeting from the 5 layout types available options for the specific participant/device only.
 
 
-<img width="826" alt="image" src="https://user-images.githubusercontent.com/3918217/202979268-d86a543a-cd68-4a97-922d-bcde612a3776.png">
-
-_Screenshot is added from our [Kitchen Sink app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/)._
-
 ## API
 To know about `changeVideoLayout` APIs in detail, please visit → [https://webex.github.io/webex-js-sdk/api/](https://webex.github.io/webex-js-sdk/api/)
 
@@ -78,6 +74,6 @@ The possible errors that one could get from the APIs listed below,
 
 | API | Error | How to fix it? |
 | ------------- | ------------- | ------------- |
-| **changeVideoLayout**  |  |  |
-| **changeVideoLayout**  |  |  |
+| **changeVideoLayout**  | Meeting:index#changeVideoLayout --> cannot change video layout, you are not recieving any video/share stream | Need to recieve any video/share stream |
+| **changeVideoLayout**  | Meeting:index#changeVideoLayout --> cannot change video layout, invalid layoutType recieved. | Please choose the layoutType from above supported options |
 
