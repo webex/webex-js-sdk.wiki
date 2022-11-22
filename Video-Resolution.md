@@ -12,7 +12,7 @@ Developer can choose the resolution before he creates the meeting or joins.
 
 There are two scenarios, 
 1) Before join, user can create track using `webex.meetings.media.getUserMedia()` or 
-2) After create, `meeting.getMediaStreams`
+2) After join, `meeting.getMediaStreams`
 
 Device camera should **support full HD (1080p)** in order to support the feature, if not it will be downscale to maximum supported resolution.
 
@@ -185,13 +185,13 @@ meeting.setRemoteQualityLevel("HIGH");
 ```js
 meeting.setRemoteQualityLevel("LOW");
 ```
+Parameter for above methods is one of the values from this: ['LOW', 'MEDIUM', 'HIGH'] where LOW is 480p, MEDIUM is 720p and HIGH is 1080p.
 
 * Change in the resolution takes time to update as it upgrades/downgrades gradually depending on the quality of network.
 * This will only work if the remote user is sending resolution higher than the asked resolution.
 
 
 ## Constraints
-* Device's camera should support full HD (1080p) capture in order to support the feature.
 * If the device does not support full HD (1080p) it will be downscale to maximum supported resolution.
 
 
