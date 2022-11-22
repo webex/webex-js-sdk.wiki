@@ -72,3 +72,12 @@ Types with screenshots are added below -
 _Screenshots are added from our [Kitchen Sink app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/)._
 
 
+# Errors
+
+The possible errors that one could get from the APIs listed below,
+
+| API | Error | How to fix it? |
+| ------------- | ------------- | ------------- |
+| **changeVideoLayout**  |  |  |
+| **changeVideoLayout**  |  |  |
+
