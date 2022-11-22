@@ -1,5 +1,3 @@
-#  **_Coming Soon (WIP)_**
-
 # Introduction 
 This wiki explains the Video resolutions for incoming and outgoing videos in the SDK.
 By bringing this feature, we are resolving the problems of providing the Best and HIGH (1080p) possible resolution.
@@ -8,21 +6,20 @@ As part of this feature, we have exposed the ability to developers to choose the
 
 
 # Pre-requisites
-You need to have the following pre-requisites. 
+You need to have the following prerequisites. 
 
-[TODO] A developer can choose the resolution the before he creates the meeting or joins it using 
-`webex.meetings.getUserMedia()`
-There are two scenarios, 1) User can create track using (before join) `webex.meetings.media.getUserMedia()` or (after create)`meeting.getMediaStreams`
+Developer can choose the resolution before he creates the meeting or joins.
 
-[TODO] The meeting, should be created & joined,
-should have attached media tracks (particularly video),
+There are two scenarios, 
+1) Before join, user can create track using `webex.meetings.media.getUserMedia()` or 
+2) After create, `meeting.getMediaStreams`
 
-device camera should **support full HD (1080p)** in order to support the feature, if not it will downscale to maximum supported resolution.
+Device camera should **support full HD (1080p)** in order to support the feature, if not it will downscale to maximum supported resolution.
 
 Developer can check if FHD supported your camera from this [Webcam Test Resolution](https://webcamtests.com/resolution).
 
 
-Also, please ensure the SDK version is **_Coming Soon (WIP)_**.
+Also, please ensure the SDK version is webex-js-sdk@[2.32.0](https://github.com/webex/webex-js-sdk/compare/v2.31.4...v2.32.0) or above.
 
 
 # Resolution
@@ -76,7 +73,7 @@ const mediaDirection={
     sendShare: false 
 };
  
- [TODO]: mention Frame rate and other audio constraints also
+[TODO]: mention Frame rate and other audio constraints also
 const audioVideo = {
       video: {
         width: {
@@ -122,34 +119,9 @@ To get the current values of what video resolution is being sent to remote user 
 * Bandwidth and stability of network connection limits the quality of video that is available to the remote user if the network quality goes up and down. Also there’s a slight delay between switching to requested higher resolution video from current lower resolution video.
 
 
-## Setting the media quality
-Local & remote media quality which we set in the SDk meetings, meeting.mediaProperties will give you the all MediaProperties info.
- ```js
-meeting.mediaProperties.localQualityLevel
-meeting.mediaProperties.remoteQualityLevel
- ```
+## Settings for media quality
 
-Default setting for local & remote quality levels are mentioned below -
- ```js
-this.localQualityLevel = options.localQualityLevel || QUALITY_LEVELS['720p'];
-this.remoteQualityLevel = options.remoteQualityLevel || QUALITY_LEVELS.HIGH;
- ```
-
-Default setting for resolution (video) & screen resolution (screen share) are mentioned below -
- ```js
-resolution: {
-  maxWidth: 1280,
-  maxHeight: 720,
-  idealWidth: 1280,
-  idealHeight: 720
-},
-screenResolution: {
-  maxWidth: 1920,
-  maxHeight: 1080,
-  idealWidth: 1920,
-  idealHeight: 1080
-}
- ```
+Default setting for local video is 720p & remote is HIGH (1080p).
 
 
 ## Remote Resolution
@@ -179,34 +151,14 @@ meeting.setRemoteQualityLevel("HIGH");
 ```js
 meeting.setRemoteQualityLevel("LOW");
 ```
-[TODO]: This will only work if the remote user is sending resolution higher then the asked resolution
 
 * Change in the resolution takes time to update as it upgrades/downgrades gradually depending on the quality of network.
-* To check what resolution is being received, one can use ```meeting.mediaProperties.remoteVideoTrack.getSettings()```
+* This will only work if the remote user is sending resolution higher than the asked resolution.
 
 
 ## Constraints
-* Device's camera should support full HD (1080p) capture in order to support the feature
-* If the device does not support full HD (1080p) it will downscale to maximum supported resolution
-
-## Metrics
-
-Sender Resolution (Local Resolution) | Change in Remote Resolution | Expected Remote Resolution | Actual Remote Resolution | Comment
--- | -- | -- | -- | --
-1080p | 1080p | 1080p | 1080p |  
-  | 720p | 720p | 720p |  
-  | 480p | 480p | 480p |  
-720p | 1080p | 720p | 720p, 1080p |  
-  | 720p | 720p | 720p |  
-  | 480p | 480p | 480p |  
-480p | 1080p | 480p | 1200p 30fps |  
-  | 720p | 480p | 480p |  
-  | 480p | 480p | 480p |  
-360p | 1080p | 360p | 1080p 30fps |  
-  | 720p | 360p | 720p 30fps |  
-  | 480p | 360p | 360p |  
-
-
+* Device's camera should support full HD (1080p) capture in order to support the feature.
+* If the device does not support full HD (1080p) it will be downscale to maximum supported resolution.
 
 
 # Demo
