@@ -1,14 +1,14 @@
-#  **_Coming Soon (WIP)_**
 
 # Introduction 
 This wiki explains the layout of remote videos in the SDK.
 
+
+# Layout
+
+
 <img width="826" alt="image" src="https://user-images.githubusercontent.com/3918217/202979268-d86a543a-cd68-4a97-922d-bcde612a3776.png">
 
 _Screenshot is added from our [Kitchen Sink app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/)._
-
-
-# Layout
 
 ## API
 To know about all the other APIs in the Webex JS SDK, please visit → [https://webex.github.io/webex-js-sdk/api/](https://webex.github.io/webex-js-sdk/api/)
@@ -38,40 +38,8 @@ There are 5 layout types available in meetings, we can check that in our public 
 
 _Screenshots are added from our [Kitchen Sink app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/)._
 
-REMOTE_VIDEO_CONSTRAINTS 
-```js
-/**
- * Max frame sizes constraints based on h264 configs
- * https://en.wikipedia.org/wiki/Advanced_Video_Coding
- */
- 
-export const REMOTE_VIDEO_CONSTRAINTS = {
-  MAX_FS: {
-    [QUALITY_LEVELS.LOW]: 1620,
-    [QUALITY_LEVELS.MEDIUM]: 3600,
-    [QUALITY_LEVELS.HIGH]: 8192
-  }
-};
- ```
+For 'Equal' we get exact resolution (expected resolution) that is requested. (Whatever is set for height and width).
 
-## Metrics
-
-Resolution | layout type | Width | Height | Actual (Remote video) | Comments
--- | -- | -- | -- | -- | --
-360p | 'Single' | 640 | 360 | 360p |  
-360p | 'Equal' | 640 | 360 | 360p | 
-360p | 'Prominent', 'One+N', & 'Active Presence' | 640 | 360 | 360p |  
-480p | 'Single' | 640 | 480 | 1200p |  
-480p | 'Equal' | 640 | 480 | 480p |  
-480p | 'Prominent', 'One+N', & 'Active Presence' | 640 | 480 | 1200p |  
-720p | 'Single' | 1280 | 720 | 1080p |  
-720p | 'Equal' | 1280 | 720 | 720p |  
-720p | 'Prominent', 'One+N', & 'Active Presence' | 1280 | 720 | 1080p |  
-1080p | 'Single' | 1920 | 1080 | 1080p |  
-1080p | 'Equal' | 1920 | 1080 | 1080p |  
-1080p | 'Prominent', 'One+N', & 'Active Presence' | 1920 | 1080 | 1080p |  
-
-For 'Equal' we get exact resolution (expected resolution) that is requested. (Whatever is set for height and width)
 For 'Single', 'Prominent', 'One+N', & 'Active Presence' we always get close to 720p or more.
 
 For 1080p, We have validation, If device doesn’t support, remote resolution will be set as 720p.
