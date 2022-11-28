@@ -45,28 +45,15 @@ Video Profile | Resolution (Width×Height) | Frame Rate (fps) | Chrome | Firefox
 User can use below listed API to set video resolution while sending local video.
 1. **Before Joining meeting**:
 Set `localQualityLevel` before joining meeting using below method
+Predefined profile 
 ```js
 const streams = meeting.getMediaStreams(mediaDirection,"200p");
 
-[TODO] meeting.addMedia(... streams ..)
+meeting.addMedia({mediaSettings, localStream: stream.localStream})
 ```
+Custom profile
 
-if you dont pass the config it will take default level as 720p
-
-Then joining meeting will set your local video resolution as per level passed instead of default level which is 720p.
-
-2. **During meeting**:
-Change local video resolution by calling below method with preferred level
 ```js
-meeting.setLocalVideoQuality(level);
-
-```
-```js
-const streams = meeting.getMediaStreams(mediaDirection,"200p");
-
-
-or 
-
 const audioVideo = {
     audio: true,
     video: {
@@ -92,6 +79,56 @@ const mediaDirection = {
 
 
 const stream = await webex.meetings.media.getUserMedia(mediaDirection, audioVideo)
+or
+const stream = await meeting.getMediaStreams(mediaDirection, audioVideo)
+
+meeting.addMedia({mediaSettings, localStream: stream.localStream})
+```
+
+
+
+if you dont pass the config it will take default level as 720p
+
+Then joining meeting will set your local video resolution as per level passed instead of default level which is 720p.
+
+2. **During meeting**:
+Change local video resolution by calling below method with preferred level
+```js
+meeting.setLocalVideoQuality(level); // will update the resolutions automatically 
+
+```
+
+// create your own streams
+```js
+
+
+const audioVideo = {
+    audio: true,
+    video: {
+        width: {
+            max: 400,
+            ideal: 400
+        },
+        height: {
+            max: 200,
+            ideal: 200
+        },
+        frameRate: {
+            ideal: 10,
+            max: 15
+        }
+    }
+};
+
+const mediaDirection = {
+    sendAudio: true,
+    sendVideo: true,
+    sendShare: false
+};
+
+const stream = meeting.getMediaStreams(mediaDirection,"200p");
+or 
+const stream = await meetings.getMediaStreams(mediaDirection, audioVideo)
 
 
 await meeting.updateVideo({
