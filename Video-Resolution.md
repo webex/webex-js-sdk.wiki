@@ -46,8 +46,12 @@ User can use below listed API to set video resolution while sending local video.
 1. **Before Joining meeting**:
 Set `localQualityLevel` before joining meeting using below method
 ```js
-meeting.mediaProperties.setLocalQualityLevel(level);
+const streams = meeting.getMediaStreams(mediaDirection,"200p");
+
+[TODO] meeting.addMedia(... streams ..)
 ```
+
+if you dont pass the config it will take default level as 720p
 
 Then joining meeting will set your local video resolution as per level passed instead of default level which is 720p.
 
@@ -55,6 +59,46 @@ Then joining meeting will set your local video resolution as per level passed in
 Change local video resolution by calling below method with preferred level
 ```js
 meeting.setLocalVideoQuality(level);
+
+```
+```js
+const streams = meeting.getMediaStreams(mediaDirection,"200p");
+
+
+or 
+
+const audioVideo = {
+    audio: true,
+    video: {
+        width: {
+            max: 400,
+            ideal: 400
+        },
+        height: {
+            max: 200,
+            ideal: 200
+        },
+        frameRate: {
+            ideal: 10,
+            max: 15
+        }
+    }
+};
+const mediaDirection = {
+    sendAudio: true,
+    sendVideo: true,
+    sendShare: false
+};
+
+
+const stream = await webex.meetings.media.getUserMedia(mediaDirection, audioVideo)
+
+
+await meeting.updateVideo({
+   sendVideo: true,
+   receiveVideo: true,
+   stream: stream.localStream
+})
 ```
 
 Parameter level for above methods is one of the values from available supported resolution which are: **['360p', '480p', '720p', '1080p']**.
