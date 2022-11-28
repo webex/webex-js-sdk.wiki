@@ -92,13 +92,15 @@ if you dont pass the config it will take default level as 720p
 Then joining meeting will set your local video resolution as per level passed instead of default level which is 720p.
 
 2. **During meeting**:
+
+Option 1:
 Change local video resolution by calling below method with preferred level
 ```js
 meeting.setLocalVideoQuality(level); // will update the resolutions automatically 
 
 ```
 
-// create your own streams
+Option 2: create your own streams
 ```js
 
 
@@ -126,9 +128,9 @@ const mediaDirection = {
     sendShare: false
 };
 
-const stream = meeting.getMediaStreams(mediaDirection,"200p");
+const stream = await meeting.getMediaStreams(mediaDirection,"200p");
 or 
-const stream = await meetings.getMediaStreams(mediaDirection, audioVideo)
+const stream = await meeting.getMediaStreams(mediaDirection, audioVideo)
 
 
 await meeting.updateVideo({
