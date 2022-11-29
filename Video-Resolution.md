@@ -50,7 +50,12 @@ Set `localQualityLevel` before joining meeting using below methods
 * Predefined profile
 
 ```js
+
+meeting.setLocalQuality( "480p");
+
 const streams = await meeting.getMediaStreams(mediaDirection, "480p");
+
+meetings.media.getUserMedia()
 
 meeting.addMedia({mediaSettings, localStream: stream.localStream})
 ```
