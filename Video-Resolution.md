@@ -43,15 +43,21 @@ Video Profile | Resolution (Width×Height) | Frame Rate (fps) | Chrome | Firefox
 **Default** resolution for sending video is **720p**. You can upgrade or downgrade video resolution from the available dropdown values listed above.
 
 User can use below listed API to set video resolution while sending local video.
+
 1. **Before Joining meeting**:
-Set `localQualityLevel` before joining meeting using below method
-Predefined profile 
+Set `localQualityLevel` before joining meeting using below methods
+
+* Predefined profile
+
 ```js
 const streams = meeting.getMediaStreams(mediaDirection,"200p");
 
 meeting.addMedia({mediaSettings, localStream: stream.localStream})
 ```
-Custom profile
+
+* Custom profile
+
+SDK supports developers to pass their own set of custom video resolution settings (refer [this](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia#parameters) for different values and combinations for video) to get desired video resolution instead of selecting from predefined resolutions.
 
 ```js
 const audioVideo = {
@@ -79,7 +85,9 @@ const mediaDirection = {
 
 
 const stream = await webex.meetings.media.getUserMedia(mediaDirection, audioVideo)
+
 or
+
 const stream = await meeting.getMediaStreams(mediaDirection, audioVideo)
 
 meeting.addMedia({mediaSettings, localStream: stream.localStream})
@@ -87,20 +95,24 @@ meeting.addMedia({mediaSettings, localStream: stream.localStream})
 
 
 
-if you dont pass the config it will take default level as 720p
+If you don't pass the config, it will take default level as 720p
 
 Then joining meeting will set your local video resolution as per level passed instead of default level which is 720p.
 
 2. **During meeting**:
 
-Option 1:
-Change local video resolution by calling below method with preferred level
+
+* Change local video resolution by calling below method with preferred level
 ```js
 meeting.setLocalVideoQuality(level); // will update the resolutions automatically 
 
 ```
 
-Option 2: create your own streams
+* Create your own streams
+
+SDK supports developers to pass their own set of custom video resolution settings (refer [this](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia#parameters) for different values and combinations for video) to get desired video resolution instead of selecting from predefined resolutions.
+
+
 ```js
 
 
@@ -129,7 +141,9 @@ const mediaDirection = {
 };
 
 const stream = await meeting.getMediaStreams(mediaDirection,"200p");
+
 or 
+
 const stream = await meeting.getMediaStreams(mediaDirection, audioVideo)
 
 
@@ -143,93 +157,15 @@ await meeting.updateVideo({
 Parameter level for above methods is one of the values from available supported resolution which are: **['360p', '480p', '720p', '1080p']**.
 
 
-### Custom resolution
-
-SDK supports developers to pass their own set of custom video resolution settings(refer [this](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia#parameters) for different values and combinations for video) to get desired video resolution instead of selecting from predefined resolutions.
-
-1. **Before joining meeting** by using `getUserMedia()`: 
-
-```js
-
-const audioVideo = {
-    audio: true,
-    video: {
-        width: {
-            max: 400,
-            ideal: 400
-        },
-        height: {
-            max: 200,
-            ideal: 200
-        },
-        frameRate: {
-            ideal: 10,
-            max: 15
-        }
-    }
-};
-const mediaDirection = {
-    sendAudio: true,
-    sendVideo: true,
-    sendShare: false
-};
-const config = {
-    resolution: {
-        maxWidth: 1280,
-        maxHeight: 720,
-        idealWidth: 1280,
-        idealHeight: 720
-    }
-};
-
-const [localStream, shareStream] = await webex.meetings.media.getUserMedia(mediaDirection, audioVideo, sharePreferences, config)
-
-meeting.mediaProperties.setLocalQualityLevel("200p")
-```
-This will create a custom video track and then use this custom track(`localStream`) to add media after joining the meeting using below method
-
-```js
-await meeting.addMedia({ localStream, mediaSettings: mediaDirection })
-```
-
-2. **During meeting** using `getMediaStreams()`:
-
-To use custom resolution during meeting, first set `localQualityLevel` by calling below method with desired video resolution. For eg., to set video resolution as 400p x 200p(width x height), then
-
-```js
-
-meeting.mediaProperties.setLocalQualityLevel("200p")
-
-```
-
-This will set localQualityLevel as your desired 200p and then call `getMediaStreams` method to set your video resolution as desired also, `frame rate` could be modified in `audioVideo` options. 
-```js
-const stream = await getMediaStreams(mediaDirection,audioVideo);
-``` 
-After we get stream value from getMediaStreams call, update current video stream with new stream by calling `updateVideo` method with desired custom resolution,
-```js
-await meeting.updateVideo({
-   sendVideo: true,
-   receiveVideo: true,
-   stream: stream.localStream
-})
-```
-
-This will set local video resolution with quality level as 200p.
-
-<img width="865" alt="Screenshot 2022-10-12 at 6 23 23 PM" src="https://user-images.githubusercontent.com/3918217/201981489-8c1e7952-c32d-42e0-b0bc-98b5b9fd8ebf.png">
-
-_Screenshot is added from our [Kitchen Sink app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/)._
-
 ## System constraints and restrictions
-There are some restrictions which currently affect requested video resolution while sending video which are listed below:-
+There are some restrictions which currently affect requested video resolution while sending video, which are listed below:-
 
 * The camera used to capture video must be of sufficiently good quality. If the user's hardware does not capture the visual information in suitably high definition, it limits the quality of video that is available to the remote user. For e.g., if a user sets video quality to full HD (1080p) while device supports resolution only till 720p (HD) then SDK will automatically downscale the video quality to 720p instead of requested full HD (1080p) resolution. We log the following error while this happens,
 
  ```js
  Logger.error(‘Local video quality of 1080p not supported, downscaling to highest possible resolution of 720p’)
  ```
-* Users can check the values or range of values based upon the device or MediaStreamTrack using [getCapabilities()](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getCapabilities) method which tells what the browser's or device/video track capabilities are. 
+* Users can check the values or range of values based upon the device or MediaStreamTrack using [getCapabilities()](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getCapabilities) method, which tells what the browser's or device/video track capabilities are. 
 To get the current values of what video resolution is being sent to remote user currently, then use [getSettings](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getSettings)() method.
 
 
@@ -259,7 +195,7 @@ LOW | 640 × 480 | 30 | ✓ | ✓ | ✓
 ## API
 To know about all the other APIs in the Webex JS SDK, please visit → [https://webex.github.io/webex-js-sdk/api/](https://webex.github.io/webex-js-sdk/api/)
 
-Use below API to set remote video resolution.
+Use the below API to set remote video resolution.
 
 Set Remote Resolution
 ```js
