@@ -45,19 +45,23 @@ Video Profile | Resolution (Width×Height) | Frame Rate (fps) | Chrome | Firefox
 User can use below listed API to set video resolution while sending local video.
 
 1. **Before Joining meeting**:
-Set `localQualityLevel` before joining meeting using below methods
+Default resolution is set to **720p** and for changing it with,
 
-* Predefined profile
+* Predefined profile: pass quality level to `getMediaStream` method like
 
 ```js
 
-meeting.setLocalQuality( "480p");
+const [localStream, shareStream]  = await meeting.getMediaStreams(mediaDirection, "480p");
 
-const streams = await meeting.getMediaStreams(mediaDirection, "480p");
+```
+Parameter level for above methods is one of the values from available supported resolution which are: ['360p', '480p', '720p', '1080p'].
 
-meetings.media.getUserMedia()
+**NOTE**: Do not pass any resolution other than pre-defined resolutions otherwise it will throw **level not supported** error. For using resolutions other than pre-defined, use custom profile as described later.
 
-meeting.addMedia({mediaSettings, localStream: stream.localStream})
+Then use above `localStream` for adding media **after joining a meeting** like,
+
+```js
+await meeting.addMedia({mediaSettings, localStream})
 ```
 
 * Custom profile
@@ -82,27 +86,19 @@ const audioVideo = {
         }
     }
 };
-const mediaDirection = {
-    sendAudio: true,
-    sendVideo: true,
-    sendShare: false
-};
 
-
-const stream = await webex.meetings.media.getUserMedia(mediaDirection, audioVideo)
+const [localStream, shareStream] = await meeting.getMediaStreams(mediaDirection, audioVideo)
 
 or
 
-const stream = await meeting.getMediaStreams(mediaDirection, audioVideo)
+const [localStream, shareStream] = await webex.meetings.media.getUserMedia(mediaDirection, audioVideo, sharePreferences, config)
 
-meeting.addMedia({mediaSettings, localStream: stream.localStream})
 ```
+This will create a custom video track and then use this custom track(localStream) to add media after joining the meeting using below method
 
-
-
-If you don't pass the config, it will take default level as 720p
-
-Then joining meeting will set your local video resolution as per level passed instead of default level which is 720p.
+```js
+await meeting.addMedia({mediaSettings, localStream})
+```
 
 2. **During meeting**:
 
@@ -113,54 +109,18 @@ meeting.setLocalVideoQuality(level); // will update the resolutions automaticall
 
 ```
 
-* Create your own streams
-
-SDK supports developers to pass their own set of custom video resolution settings (refer [this](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia#parameters) for different values and combinations for video) to get desired video resolution instead of selecting from predefined resolutions.
-
+* Using custom stream
 
 ```js
 
-
-const audioVideo = {
-    audio: true,
-    video: {
-        width: {
-            max: 400,
-            ideal: 400
-        },
-        height: {
-            max: 200,
-            ideal: 200
-        },
-        frameRate: {
-            ideal: 10,
-            max: 15
-        }
-    }
-};
-
-const mediaDirection = {
-    sendAudio: true,
-    sendVideo: true,
-    sendShare: false
-};
-
-const stream = await meeting.getMediaStreams(mediaDirection,"200p");
-
-or 
-
-const stream = await meeting.getMediaStreams(mediaDirection, audioVideo)
-
+const [localStream, shareStream] = await meeting.getMediaStreams(mediaDirection, audioVideo)
 
 await meeting.updateVideo({
    sendVideo: true,
    receiveVideo: true,
-   stream: stream.localStream
+   stream: localStream
 })
 ```
-
-Parameter level for above methods is one of the values from available supported resolution which are: **['360p', '480p', '720p', '1080p']**.
-
 
 ## System constraints and restrictions
 There are some restrictions which currently affect requested video resolution while sending video, which are listed below:-
