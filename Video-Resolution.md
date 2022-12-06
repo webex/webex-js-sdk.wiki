@@ -21,6 +21,8 @@ Developer can check if FHD supported your camera from this [Webcam Test Resoluti
 
 Also, please ensure the SDK version is webex-js-sdk@[2.32.0](https://github.com/webex/webex-js-sdk/compare/v2.31.4...v2.32.0) or above.
 
+**NOTE:** For webex-js-sdk@[2.32.0](https://github.com/webex/webex-js-sdk/compare/v2.31.4...v2.32.0) or above → values mapping used for resolutions ['LOW', 'MEDIUM', 'HIGH'] are `LOW is 480p, MEDIUM is 720p and HIGH is 1080p`. If using earlier versions, LOW is 360p, MEDIUM is 480p and HIGH is 720p. 
+
 
 # Resolution
 
@@ -56,7 +58,7 @@ const [localStream, shareStream]  = await meeting.getMediaStreams(mediaDirection
 ```
 Parameter level for above methods is one of the values from available supported resolution which are: ['360p', '480p', '720p', '1080p'].
 
-**NOTE**: Do not pass any resolution other than pre-defined resolutions otherwise it will throw **level not supported** error. For using resolutions other than pre-defined, use custom profile as described later.
+**NOTE:**  Do not pass any resolution other than pre-defined resolutions otherwise it will throw **level not supported** error. For using resolutions other than pre-defined, use custom profile as described later.
 
 Then use above `localStream` for adding media **after joining a meeting** like,
 
@@ -145,7 +147,7 @@ Default setting for local video is 720p & remote is HIGH (1080p).
 ## Remote Resolution
 This is the resolution of remote user received on your end. The quality of video received depends on other video settings such as bitrate, frame rate along with other environment factors such as network bandwidth, device capabilities etc.
 
-Note: it's not always guaranteed that you will receive the exact resolution you asked for due to network constraints 
+**NOTE:**  it's not always guaranteed that you will receive the exact resolution you asked for due to network constraints 
 
 ## Supported Resolution (Receiving)
 SDK provides following options from video profile to choose from.
