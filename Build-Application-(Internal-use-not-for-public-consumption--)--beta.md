@@ -91,9 +91,42 @@ You can render UML diagrams using [Mermaid](https://mermaidjs.github.io/). For e
 
 ```mermaid
 sequenceDiagram
+participant D as DevPortal
+participant A as App Developer
+participant C as Webex Site
+
+
+A->>D: create a integration App
+D->>A: (clientID and clientSecret)
+
+A->>D: create a guest Issues
+D->>A: (Guest issuer ID and Secret)
+
+A->>C: create a webex account
+A->>C: add users with host license
+
+```
+
+## Step 2 
+
+
+```mermaid
+sequenceDiagram
+participant D as DevPortal
+participant A as App Server
 participant W as Webex Server
-participant A as Application Server
-participant C as Client
+
+A->>W:Request for access token (UserToken)
+W->>A:token to create meeting
+
+A->>W:schedule webex meeting
+W->>A:meeting ID, hostPin , password, sipAddress
+
+A->>W:Create guest accessToken(clientID, secret)
+W->>A: access Token for guest
+
+A->>A: GeneratLink(sipAddress, password)
+
 
 ```
 
