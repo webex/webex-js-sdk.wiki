@@ -124,7 +124,7 @@ W->>A:meeting ID, hostPin , password, sipAddress
 A->>W:Create guest accessToken(clientID, secret)
 W->>A: access Token for guest
 
-A->>A: GeneratLink(sipAddress, password)
+A->>A: GeneratLink for client (sipAddress, password)
 
 
 ```
