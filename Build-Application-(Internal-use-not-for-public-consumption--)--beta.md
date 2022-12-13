@@ -112,7 +112,6 @@ A->>C: add users with host license
 
 ```mermaid
 sequenceDiagram
-participant D as DevPortal
 participant A as App Server
 participant W as Webex Server
 
