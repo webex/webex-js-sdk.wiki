@@ -6,12 +6,12 @@ Some of the customer networks has restrictions on ports UDP 5004, UDP 9000 and T
 ## Solution
 
 
-Rather then routing the meeting over the above ports, Media will flow over TLS 443 port by connecting to a TURN server , If all of the ports are not reachable the client will fallback to TLS 443 
+Rather than routing the meeting over the above ports, Media will flow over TLS 443 port by connecting to a TURN server , If all of the ports are not reachable the client will fallback to TLS 443 
 
 
 ## Steps to disable 
   
-By default the TLS 443 is enabled for everyone but if customer experience any issue you can turn the feature off using the below config when setting up the SDK 
+By default the TLS 443 is enabled for everyone but if customer experiences any issue feature can be turned off by using the below config when setting up the SDK 
 
 ```js
     meetings: {
