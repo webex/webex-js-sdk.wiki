@@ -1,17 +1,17 @@
 ## Introduction
 
 
-Some of the customer networks has restrictions on ports UDP 5004, UDP 9000 and TCP 5004 are are blocked by the customers firewall, Meetings SDK based apps cannot establish media connection in those cases. 
+Some of the customer networks has restrictions on ports UDP 5004, UDP 9000 and TCP 5004 are blocked by the customer's firewall, Meetings SDK based apps cannot establish media connection in those cases. 
 
 ## Solution
 
 
-Rather than routing the meeting over the above ports, Media will flow over TLS 443 port by connecting to a TURN server , If all of the ports are not reachable the client will fallback to TLS 443 
+Rather than routing the meeting over the above ports, media will flow over TLS 443 port by connecting to a TURN server, If all the ports are not reachable the client will fallback to TLS 443.
 
 
 ## Steps to disable 
   
-By default the TLS 443 is enabled for everyone but if customer experiences any issue feature can be turned off by using the below config when setting up the SDK 
+By default, the TLS 443 is enabled for everyone but if the customer experiences any issue the feature can be turned off by using the below config when setting up the SDK.
 
 ```js
     meetings: {
@@ -20,13 +20,14 @@ By default the TLS 443 is enabled for everyone but if customer experiences any i
       }
     },
 ```
+
 ## Testing
 
-  To test TLS 443 you will need to disable the following ports on your local machine firewall and make a call 
+  To test TLS 443 you will need to disable the following ports on your local machine firewall and make a call.
 
-  ### Mac Machine
+### Mac Machine
 
-   Edit /etc/pf.conf file and append to it the following lines
+Edit /etc/pf.conf file and append to it the following lines
 
 ```
 block out proto udp from any to any port 5004
@@ -40,5 +41,6 @@ Then run the following command
 ```
 sudo pfctl -f /etc/pf.conf && sudo pfctl -e 
 ```
+
 Vidcast : https://app.vidcast.io/share/53d1e91d-55f0-4063-bdef-b4c35beae673
 
