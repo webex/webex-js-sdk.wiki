@@ -70,6 +70,8 @@ await meeting.addMedia({mediaSettings, localStream})
 
 SDK supports developers to pass their own set of custom video resolution settings (refer [this](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia#parameters) for different values and combinations for video) to get desired video resolution instead of selecting from predefined resolutions.
 
+Also developers can pass different constraints like `facingMode`, `frameRate`, `deviceId`, etc to get video media stream with required constraints applied on it(check example below). Available values for `facingMode` are ["user", "environment", "left", "right"]. Refer to [this](https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/facingMode) for detailed information on `facingMode`.
+
 ```js
 const audioVideo = {
     audio: true,
@@ -82,10 +84,14 @@ const audioVideo = {
             max: 200,
             ideal: 200
         },
+        deviceId: "dummyId",
         frameRate: {
             ideal: 10,
             max: 15
-        }
+        },
+        facingMode: {
+            ideal: "user"   //user means developer is asking for a video source which is facing toward the user; this includes, for example, the front-facing camera on a smartphone
+        },
     }
 };
 
@@ -196,6 +202,7 @@ The possible errors that one could get from the APIs listed below,
 | **setLocalVideoTrack**  | Meeting:index#setLocalVideoTrack --> Local video quality of "${localQualityLevel}" not supported, downscaling to highest possible resolution of "${height}p" | If the device doesn’t support it, remote resolution will be set to 720p. |
 | **setRemoteVideoConstraints**  | setRemoteVideoConstraints: unable to set max framesize, value for level "${level}" is not defined | Need to set the defined frame size values. |
 | **getMediaStreams**  | ParameterError: ${audioVideo} not supported. Either pass level from pre-defined resolutions or pass complete audioVideo object | Pass level from pre-defined resolutions or use complete audioVideo object with video property. |
+| **getUserMedia**  | Media:index#getMedia --> navigator.mediaDevices.getUserMedia failed - [object OverconstrainedError] (facingMode) | If developer request for back camera(environment) on a laptop device, overconstrained error will occur. Use either `ideal` instead of `exact` or request available constraints only like front camera on laptop device. |
 
 # Layout
 
