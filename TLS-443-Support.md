@@ -3,6 +3,10 @@
 
 Some of the customer networks has restrictions on ports UDP 5004, UDP 9000 and TCP 5004 are blocked by the customer's firewall, Meetings SDK based apps cannot establish media connection in those cases. 
 
+## Pre-requisites
+
+Please ensure the SDK version is `webex-js-sdk@2.37.2` or above.
+
 ## Solution
 
 
@@ -11,7 +15,7 @@ Rather than routing the meeting over the above ports, media will flow over TLS 4
 
 ## Steps to disable 
   
-By default, the TLS 443 is enabled for everyone but if the customer experiences any issue the feature can be turned off by using the below config when setting up the SDK.
+By default, the TLS 443 is enabled for everyone, but if the customer experiences any issue, the feature can be turned off by using the below config when setting up the SDK.
 
 ```js
     meetings: {
