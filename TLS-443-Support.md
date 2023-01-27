@@ -5,7 +5,7 @@ Some of the customer networks has restrictions on ports UDP 5004, UDP 9000 and T
 
 ## Pre-requisites
 
-Please ensure the SDK version is `webex-js-sdk@2.37.2` or above.
+Please ensure the SDK version is `webex-js-sdk@2.38.0` or above.
 
 ## Solution
 
