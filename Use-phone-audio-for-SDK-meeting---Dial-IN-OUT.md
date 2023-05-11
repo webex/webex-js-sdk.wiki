@@ -73,7 +73,7 @@ const options = {
   receiveAudio: false,
   stream
 }
- await meeting.updateAudio(options);
+await meeting.updateAudio(options);
 ```
 Audio will be disconnected from computer. User can enable computer audio anytime during the meeting by passing `sendAudio` and `receiveAudio` parameters as true to `updateAudio()` API.
 
@@ -103,7 +103,7 @@ const options = {
   receiveAudio: true,
   stream
 }
- await meeting.updateAudio(options);
+await meeting.updateAudio(options);
 ```
 
 User will be able to use computer audio for input/output after calling above API.
