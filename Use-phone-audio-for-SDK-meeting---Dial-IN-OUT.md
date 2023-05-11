@@ -36,7 +36,7 @@ SDK provision only 1 device for dialing in and 1 device for dialing out. Once pr
 
 One important thing to note here is that if a user calls usePhoneAudio API to use phone for audio input/output then **audio(both input-output) remains active on computer as well and we don't disconnect audio from computer**.
 
-The main reason for this is that we want **SDK to remain flexible and allow the client to have both computer audio and phone audio if they want to**. Having said that one issue which can generate is echo problem when audio is active on both computer and phone and both devices are nearby placed. One temporary solution is to mute one device while using other but we have a concrete solution as well if user wants to disconnect computer audio while using phone audio.
+The main reason for this is that we want **SDK to remain flexible and allow the client to have both computer audio and phone audio if they want to**. Having said that one issue which can generate is echo problem when audio is active on both computer and phone and both devices are nearby placed. The developer can disconnect computer audio while using phone audio if they want to.
 
 ### SOLUTION
 
