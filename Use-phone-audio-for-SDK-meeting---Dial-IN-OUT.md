@@ -78,12 +78,11 @@ SDK will disconnect a provisioned pstn device when above API is called while usi
 After disconnecting phone audio for meeting, if a user wants to enable computer audio if not enabled already or disconnected while using phone audio, call below API as discussed earlier:
 
 ```js
-const options = {
+await meeting.updateAudio({
   sendAudio: true,
   receiveAudio: true,
   stream
-}
-await meeting.updateAudio(options);
+});
 ```
 
 User will be able to use computer audio for input/output after calling above API.
