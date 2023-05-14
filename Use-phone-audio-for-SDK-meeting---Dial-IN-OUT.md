@@ -19,7 +19,13 @@ When user wants to **use phone audio for input/output instead of computer audio*
 User can access above API via the meeting object as mentioned below,
 
 ```js
- meeting.usePhoneAudio(phoneNumber);
+ await meeting.usePhoneAudio(phoneNumber);
+
+ await meeting.updateAudio({
+  sendAudio: false,
+  receiveAudio: false,
+  stream
+});
 ```
 
 |        |       |
@@ -34,21 +40,9 @@ SDK provision only 1 device for dialing in and 1 device for dialing out. Once pr
 
 ## **NOTE**
 
-One important thing to note here is that if a user calls usePhoneAudio API to use phone for audio input/output then **audio(both input-output) remains active on computer as well and we don't disconnect audio from computer**.
-
-The main reason for this is that we want **SDK to remain flexible and allow the client to have both computer audio and phone audio if they want to**. Having said that one issue which can generate is echo problem when audio is active on both computer and phone and both devices are nearby placed. The developer can disconnect computer audio while using phone audio if they want to.
-
-### SOLUTION
-
-If a user wants to disconnect computer audio either input or output or both while using phone audio then we have API which can be called:
+If you want audio to remain active on computer while using phone audio then don't call the `updateAudio()` API as calling it with params `sendAudio: false` and `receiveAudio:false` will disconnect the audio from computer.
 
 [Update Audio](https://webex.github.io/webex-js-sdk/api/#meetingupdateaudio)
-
-User can access above API via the meeting object as mentioned below,
-
-```js
- meeting.updateAudio(options);
-```
 
 |        |       |
 | ------------- | ------------- |
@@ -63,26 +57,14 @@ options ([Object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Gl
 | ------------- | ------------- |
 | **sendAudio**  | boolean - whether to connect/disconnect audio input  |
 | **receiveAudio**  | boolean - whether to connect/disconnect audio output|
-| **stream**  | Media stream - Stream that contains the audio track to update |
-
-For eg., if a user wants to disconnect both audio input and output from computer then use following code:
-
-```js
-const options = {
-  sendAudio: false,
-  receiveAudio: false,
-  stream
-}
-await meeting.updateAudio(options);
-```
-Audio will be disconnected from computer. User can enable computer audio anytime during the meeting by passing `sendAudio` and `receiveAudio` parameters as true to `updateAudio()` API.
+| **stream**  | Media stream - Stream that contains the audio track to update 
 
 ## [Disconnect Phone Audio](https://webex.github.io/webex-js-sdk/api/#meetingdisconnectphoneaudio)
 
 User can access above API via the meeting object as mentioned below,
 
 ```js
- meeting.disconnectPhoneAudio();
+await meeting.disconnectPhoneAudio();
 ```
 
 |        |       |
@@ -92,8 +74,6 @@ User can access above API via the meeting object as mentioned below,
 | **Returns**  | A Promise which resolves once the phone audio disconnection has completed |
 
 SDK will disconnect a provisioned pstn device when above API is called while using phone audio.
-
-**NOTE**: There is no requirement for leaving a dial out device when a dial in device is provisioned (or vice versa). SDK will automatically leave any active devices when the other type is provisioned. Therefore, at most, there will only be 1 provisioned device in the 'CONNECTED' state. When `disconnectPhoneAudio` is called, SDK will leave whichever type of device that's currently active.
 
 After disconnecting phone audio for meeting, if a user wants to enable computer audio if not enabled already or disconnected while using phone audio, call below API as discussed earlier:
 
