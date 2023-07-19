@@ -10,7 +10,7 @@
 * [Authorization](https://github.com/webex/webex-js-sdk/wiki/authorization)
 * [UseCase](https://github.com/webex/webex-js-sdk/wiki/usecase)
 
-# Meetings
+## Meetings
 
 * [Getting started](https://github.com/webex/webex-js-sdk/wiki/Meetings-Getting-Started)
 * [Authorization](https://github.com/webex/webex-js-sdk/wiki/Meetings-Authorization)
@@ -19,7 +19,7 @@
 * [Leave a meeting](https://github.com/webex/webex-js-sdk/wiki/Meetings-Leave)
 * [Advanced Features](https://github.com/webex/webex-js-sdk/wiki/Meetings-Advanced)
 
-# Calling
+## Calling
 
 * [Getting started](https://github.com/webex/webex-js-sdk/wiki/Calling-Getting-Started)
 * [Device registration](https://github.com/webex/webex-js-sdk/wiki/Calling-Device-Registration)
