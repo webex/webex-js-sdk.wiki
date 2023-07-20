@@ -8,20 +8,20 @@
 * [Introduction](https://github.com/webex/webex-js-sdk/wiki/introduction)
 * [Devportal](https://github.com/webex/webex-js-sdk/wiki/devportal)
 * [Authorization](https://github.com/webex/webex-js-sdk/wiki/authorization)
-* [UseCase](https://github.com/webex/webex-js-sdk/wiki/usecase)
-* [Getting started](https://github.com/webex/webex-js-sdk/wiki/Getting-Started)
 
 ## Meetings
 
+* [Introduction](https://github.com/webex/webex-js-sdk/wiki/Meetings-Introduction)
+* [Use Cases](https://github.com/webex/webex-js-sdk/wiki/usecase)
 * [Getting started](https://github.com/webex/webex-js-sdk/wiki/Meetings-Getting-Started)
 * [Authorization](https://github.com/webex/webex-js-sdk/wiki/Meetings-Authorization)
-* [Introduction to meetings](https://github.com/webex/webex-js-sdk/wiki/Meetings-Introduction)
 * [Join a meeting](https://github.com/webex/webex-js-sdk/wiki/Meetings-Join)
 * [Leave a meeting](https://github.com/webex/webex-js-sdk/wiki/Meetings-Leave)
 * [Advanced Features](https://github.com/webex/webex-js-sdk/wiki/Meetings-Advanced)
 
 ## Calling
 
+* [Introduction](https://github.com/webex/webex-js-sdk/wiki/Meetings-Introduction)
 * [Getting started](https://github.com/webex/webex-js-sdk/wiki/Calling-Getting-Started)
 * [Device registration](https://github.com/webex/webex-js-sdk/wiki/Calling-Device-Registration)
 * [Incoming and outgoing calls](https://github.com/webex/webex-js-sdk/wiki/Calling-Calls)
