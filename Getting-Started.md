@@ -12,6 +12,10 @@
 
 [Webex Meetings](https://github.com/webex/webex-js-sdk/wiki/webex-Meetings)
 
+[developer portal](https://developer.webex.com/)
+
+Generate the access token from [here](https://developer.webex.com/docs/getting-started#personal-access-tokens)
+
 ### Create a space
 Link 
 
