@@ -1,5 +1,7 @@
 # Getting Started guide
 
+This Document covers most of the everyday use cases of how developers will use developer portal APIs.
+
 ## Ad-hoc Space meetings
 
 [Ad-hoc Space Meetings](https://github.com/webex/webex-js-sdk/wiki/Ad-hoc-Space-Meetings)
