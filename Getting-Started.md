@@ -69,11 +69,3 @@ adhoc(boolean) - Whether or not to create an ad-hoc meeting for the room specifi
 
 [Execute a command on a Webex RoomOS device](https://developer.webex.com/docs/api/v1/xapi/execute-command)
 
-### Create a space
-Link 
-
-### Create a meeting
-Link
-
-### Meetings with space
-Link
