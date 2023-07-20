@@ -31,6 +31,7 @@ The Webex APIs provide your applications with direct access to the Cisco Webex P
 [Create and manage meetings](https://developer.webex.com/docs/api/v1/meetings)
 
 [Creates a new meeting](https://developer.webex.com/docs/api/v1/meetings/create-a-meeting)
+
 adhoc(boolean) - Whether or not to create an ad-hoc meeting for the room specified by roomId. When true, roomId is required.
 
 [Add and manage meeting invitees](https://developer.webex.com/docs/api/v1/meeting-invitees)
