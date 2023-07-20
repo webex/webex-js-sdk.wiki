@@ -22,7 +22,32 @@ Make sure you're [signed in](https://developer.webex.com/login) to the Developer
 
 The Webex APIs provide your applications with direct access to the Cisco Webex Platform, giving you the ability to:
 
+[list all the rooms](https://developer.webex.com/docs/api/v1/rooms/list-rooms)
+
+Every room is associated with room Id `"id": "Y2lzY29zcGFyazovL3VzL1JPT00vMDJiZTk0YTAtYzcwZC0xMWVkLWJiOWYtMGRiYjQ2ODVlOTEx" `- 
+
+Example 
+`
+{
+      "id": "Y2lzY29zcGFyazovL3VzL1JPT00vMWY1Y2FmNjAtMjVhYS0xMWVlLTk4N2YtYjEwOGFkMjE4ZTIy",
+      "title": "Ranjitha Shadakshari",
+      "type": "direct",
+      "isLocked": false,
+      "lastActivity": "2023-07-19T14:33:46.215Z",
+      "creatorId": "Y2lzY29zcGFyazovL3VzL1BFT1BMRS8zZmRjNTU5Yy1iZTI5LTQwYTYtYjRjMS1jMzI4NTY1NzNhZmY",
+      "created": "2023-07-18T20:31:49.590Z",
+      "ownerId": "Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi8xZWI2NWZkZi05NjQzLTQxN2YtOTk3NC1hZDcyY2FlMGUxMGY",
+      "isPublic": false,
+      "isReadOnly": false
+    },
+`
+
 [Create a Webex space and invite people](https://developer.webex.com/docs/api/v1/rooms)
+
+[Lists all room members](https://developer.webex.com/docs/api/v1/memberships/list-memberships)
+
+Need to provide the room Id `"id": "Y2lzY29zcGFyazovL3VzL1JPT00vMDJiZTk0YTAtYzcwZC0xMWVkLWJiOWYtMGRiYjQ2ODVlOTEx" `
+
 
 [Search for people in your company](https://developer.webex.com/docs/api/v1/people)
 
