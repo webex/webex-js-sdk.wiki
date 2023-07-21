@@ -17,6 +17,11 @@ Create a new https://developer.webex.com/my-apps/new/guest-issuer
 * link to oauth
 * client app creation and initialize the Webex SDK
 
+Create the app or web page and follow the below documentation for importing and initializing the SDK.
+
+https://github.com/webex/webex-js-sdk/wiki/Importing-and-Initializing-the-Web-SDK
+
+
 
 1) if you want to create a USM meeting
 * provide a link to the USM meeting page - https://github.com/webex/webex-js-sdk/wiki/Unified-Space-Meetings-(USM)
