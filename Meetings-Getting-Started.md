@@ -51,6 +51,8 @@ generate access token - In the org authorization copy the secret and generate th
 
 ![image](https://github.com/webex/webex-js-sdk/assets/3918217/a51f6cd0-462d-40db-b5c9-eceb50175398)
 
+there's an access token for the user, and this user is of machine type, which is a machine account.
+
 
    3. how to use the /meetings API
 
