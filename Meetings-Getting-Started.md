@@ -26,6 +26,34 @@ https://github.com/webex/webex-js-sdk/wiki/Importing-and-Initializing-the-Web-SD
 1) if you want to create a USM meeting
 * provide a link to the USM meeting page - https://github.com/webex/webex-js-sdk/wiki/Unified-Space-Meetings-(USM)
 * talk about space creation from dev portal hydra room Id
+[developer portal](https://developer.webex.com/)
+
+Generate the access token from [here](https://developer.webex.com/docs/getting-started#personal-access-tokens)
+
+Make sure you're [signed in](https://developer.webex.com/login) to the Developer Portal.
+
+[Create a Webex space and invite people](https://developer.webex.com/docs/api/v1/rooms)
+
+Every room is associated with room Id "id": "Y2lzY29zcGFyazovL3VzL1JPT00vMDJiZTk0YTAtYzcwZC0xMWVkLWJiOWYtMGRiYjQ2ODVlOTEx" -
+
+
+A typical room object would look like below JSON,
+```
+{
+        "id": "Y2lzY29zcGFyazovL3VzL1JPT00vYzVlNjgxODAtMDkxMy0xMWVkLWFmZjQtYTc5YzYwNWU1MEKl",
+        "title": "Ask Web SDK",
+        "type": "group",
+        "isLocked": false,
+        "lastActivity": "2022-08-25T07:30:18.466Z",
+        "creatorId": "Y2lzY29zcGFyazovL3VzL1BFT1BMRS8zNDRlYTE4My05ZDVkLTRlNzctYWVkMi1jNGYwMDRhZmR6NUV",
+        "created": "2022-07-21T16:40:04.760Z",
+        "ownerId": "Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi8xZWI2NWZkZi05NjQzLTQxN2YtOTk3NC1hZDcyY2FlMGVyNHZ",
+        "isPublic": false
+}
+```
+In this, the id field is the Room ID / Hydra ID. This room ID can be used to create a meeting as mentioned below
+```
+
 * link to explain how the license works for space meeting or webex meeting 
 * talk about meetings API, ad-hoc meetings and scheduled meeting in a space -> get back meeting information
     1. if using guest to guest please call the service app before making /meetings API call 
