@@ -60,9 +60,9 @@ A typical room object would look like below JSON,
         "isPublic": false
 }
 ```
+
 In this, the id field is the Room ID / Hydra ID. This room ID can be used to create a meeting as mentioned below
 
-```
 
 * how the license works for space meeting or webex meeting link [here]
 * talk about meetings API, ad-hoc meetings and scheduled meeting in a space -> get back meeting information
