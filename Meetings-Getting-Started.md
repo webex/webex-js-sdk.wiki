@@ -3,20 +3,25 @@
 ## Introduction *(if already exists link it with a basic into on payload and response)
 
 * Dev portal into how to create integration
-Integrations are how you request permission to invoke the Webex REST API on behalf of another Webex user. 
+
+* * Integrations are how you request permission to invoke the Webex REST API on behalf of another Webex user. 
 
 Go to the https://developer.webex.com/my-apps
 
-This step requires a developer to create a developer account this step is necessary to create a application with specific scope and in return you get back ClientID and ClientSecret https://developer.webex.com/docs/integrations
+This step requires a developer to create a developer account this step is necessary to create an application with a specific scope and in return, you get back ClientID and ClientSecret 
+
+https://developer.webex.com/docs/integrations
 
 Create a new integration https://developer.webex.com/my-apps/new/integration
 
 * guest issues app creation
+
 Go to the https://developer.webex.com/my-apps
 
 Create a new https://developer.webex.com/my-apps/new/guest-issuer
 
 * link to oauth
+
 * client app creation and initialize the Webex SDK
 
 Create the app or web page and follow the below documentation for importing and initializing the SDK.
@@ -25,9 +30,10 @@ https://github.com/webex/webex-js-sdk/wiki/Importing-and-Initializing-the-Web-SD
 
 
 
-1) if you want to create a USM meeting
-* provide a link to the USM meeting page - https://github.com/webex/webex-js-sdk/wiki/Unified-Space-Meetings-(USM)
-* talk about space creation from dev portal hydra room Id
+1) Create a USM meeting
+* USM meeting - https://github.com/webex/webex-js-sdk/wiki/Unified-Space-Meetings-(USM)
+
+* Space creation from the dev portal hydra room Id -
 [developer portal](https://developer.webex.com/)
 
 Generate the access token from [here](https://developer.webex.com/docs/getting-started#personal-access-tokens)
@@ -36,10 +42,11 @@ Make sure you're [signed in](https://developer.webex.com/login) to the Developer
 
 [Create a Webex space and invite people](https://developer.webex.com/docs/api/v1/rooms)
 
-Every room is associated with room Id "id": "Y2lzY29zcGFyazovL3VzL1JPT00vMDJiZTk0YTAtYzcwZC0xMWVkLWJiOWYtMGRiYjQ2ODVlOTEx" -
+Every room/space is associated with room Id - "id": "Y2lzY29zcGFyazovL3VzL1JPT00vMDJiZTk0YTAtYzcwZC0xMWVkLWJiOWYtMGRiYjQ2ODVlOTEx" -
 
 
 A typical room object would look like below JSON,
+
 ```
 {
         "id": "Y2lzY29zcGFyazovL3VzL1JPT00vYzVlNjgxODAtMDkxMy0xMWVkLWFmZjQtYTc5YzYwNWU1MEKl",
@@ -54,9 +61,10 @@ A typical room object would look like below JSON,
 }
 ```
 In this, the id field is the Room ID / Hydra ID. This room ID can be used to create a meeting as mentioned below
+
 ```
 
-* link to explain how the license works for space meeting or webex meeting 
+* how the license works for space meeting or webex meeting link [here]
 * talk about meetings API, ad-hoc meetings and scheduled meeting in a space -> get back meeting information
     1. if using guest to guest please call the service app before making /meetings API call 
 * Guests who are joining after the meeting starts in a space
@@ -66,6 +74,7 @@ In this, the id field is the Room ID / Hydra ID. This room ID can be used to cre
 2) creating a plain webex meeting 
 
    1. link to the webex meeting intro and licence 
+
    2. Service app creation
 
 Got to the https://developer.webex.com/my-apps
