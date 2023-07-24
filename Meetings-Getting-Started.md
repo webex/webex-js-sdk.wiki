@@ -5,12 +5,14 @@
 * Dev portal into how to create integration
 Integrations are how you request permission to invoke the Webex REST API on behalf of another Webex user. 
 
-Got to the https://developer.webex.com/my-apps
+Go to the https://developer.webex.com/my-apps
+
+This step requires a developer to create a developer account this step is necessary to create a application with specific scope and in return you get back ClientID and ClientSecret https://developer.webex.com/docs/integrations
 
 Create a new integration https://developer.webex.com/my-apps/new/integration
 
 * guest issues app creation
-Got to the https://developer.webex.com/my-apps
+Go to the https://developer.webex.com/my-apps
 
 Create a new https://developer.webex.com/my-apps/new/guest-issuer
 
