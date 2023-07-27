@@ -22,16 +22,14 @@
 
 **Oauth**
 
-- For information on getting an access token, refer to [this documentation](https://developer.webex.com/docs/integrations#getting-an-access-token).
-
-* client app creation and initialize the Webex SDK
+- For information on getting an access token, refer [this documentation](https://developer.webex.com/docs/integrations#getting-an-access-token).
 
 
 **Client app creation and initialize the Webex SDK**
   - Create the app or web page and follow the [Webex Web SDK Importing and Initializing Guide](https://github.com/webex/webex-js-sdk/wiki/Importing-and-Initializing-the-Web-SDK).
 
 
-## Test Cases
+## Meetings
 
 1) **Create a USM meeting**
 - [USM meeting documentation](https://github.com/webex/webex-js-sdk/wiki/Unified-Space-Meetings-(USM))
@@ -57,7 +55,7 @@
 
 - In this, the id field is the Room ID / Hydra ID. This room ID can be used to create a meeting as mentioned below.
 
-- how the license works for space meeting or webex meeting link [here]
+- how the license works for space meeting or Webex meeting link [here]
 
 - [TODO] Find the link for this
 
@@ -67,7 +65,7 @@
 - Go to step 3.
 
 
-2) **creating a plain webex meeting**
+2) **creating a plain Webex meeting**
 
 - Link to the Webex meeting intro and license.
 - Service app creation
@@ -86,6 +84,6 @@
   - there's an access token for the user, and this user is of machine type, which is a machine account.
 
 
-3. **how to use the /meetings API**
+3. **How to use the /meetings API**
   - creating a meeting using the meeting id/sipaddress, meeting link etc.
 
