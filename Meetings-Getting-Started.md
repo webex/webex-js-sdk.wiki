@@ -34,21 +34,12 @@
 ## Test Cases
 
 1) **Create a USM meeting**
-* USM meeting - https://github.com/webex/webex-js-sdk/wiki/Unified-Space-Meetings-(USM)
-
-* Space creation from the dev portal hydra room Id -
-[developer portal](https://developer.webex.com/)
-
-Generate the access token from [here](https://developer.webex.com/docs/getting-started#personal-access-tokens)
-
-Make sure you're [signed in](https://developer.webex.com/login) to the Developer Portal.
-
-[Create a Webex space and invite people](https://developer.webex.com/docs/api/v1/rooms)
-
-Every room/space is associated with room Id - "id": "Y2lzY29zcGFyazovL3VzL1JPT00vMDJiZTk0YTAtYzcwZC0xMWVkLWJiOWYtMGRiYjQ2ODVlOTEx" -
-
-
-A typical room object would look like below JSON,
+- [USM meeting documentation](https://github.com/webex/webex-js-sdk/wiki/Unified-Space-Meetings-(USM))
+   - Space creation from the dev portal hydra room ID - [developer portal](https://developer.webex.com/)
+   - Generate the access token from [here](https://developer.webex.com/docs/getting-started#personal-access-tokens)
+   - Make sure you're [signed in](https://developer.webex.com/login) to the Developer Portal.
+   - Create a Webex space and invite people - [API Documentation](https://developer.webex.com/docs/api/v1/rooms)
+   - Every room/space is associated with a room ID:
 
 ```
 {
@@ -64,46 +55,37 @@ A typical room object would look like below JSON,
 }
 ```
 
-In this, the id field is the Room ID / Hydra ID. This room ID can be used to create a meeting as mentioned below
+- In this, the id field is the Room ID / Hydra ID. This room ID can be used to create a meeting as mentioned below.
+
+- how the license works for space meeting or webex meeting link [here]
+
+- [TODO] Find the link for this
+
+- Talk about meetings API, ad-hoc meetings, and scheduled meetings in a space to get back meeting information.
+  1. If using guest to guest, please call the service app before making /meetings API call.
+- Guests who are joining after the meeting starts in a space.
+- Go to step 3.
 
 
-* how the license works for space meeting or webex meeting link [here]
-[TODO] Finf the link for this
+2) **creating a plain webex meeting**
 
-* talk about meetings API, ad-hoc meetings and scheduled meeting in a space -> get back meeting information
-    1. if using guest to guest please call the service app before making /meetings API call 
-* Guests who are joining after the meeting starts in a space
-* go to step 3
-
-
-2) creating a plain webex meeting 
-
-   1. link to the webex meeting intro and licence 
-
-   2. Service app creation
-
-Got to the https://developer.webex.com/my-apps
-
-Create a new service app - https://developer.webex.com/my-apps/new/service-app
-
-Provide name, description, scopes and all the required options and submit -
+- Link to the Webex meeting intro and license.
+- Service app creation
+  - Go to the https://developer.webex.com/my-apps
+  - Create a new service app - https://developer.webex.com/my-apps/new/service-app
+  - Provide name, description, scopes and all the required options and submit -
 
 <img width="733" alt="image" src="https://github.com/webex/webex-js-sdk/assets/3918217/c6ba655f-7f43-458a-ba81-9a4895fafdd2">
 
-The developer will get the client ID and secrets.
-
-Authorize service app - by org admin You need to get the service app approved from admin.cisco.com (once app is approved, we got the machine account)
-
-hereafter go to https://developer.webex.com/docs/service-app
-
-generate access token - In the org authorization copy the secret and generate the access token 
+  - The developer will get the client ID and secrets.
+  - Authorize service app - by org admin You need to get the service app approved from admin.cisco.com (once app is approved, we got the machine account)
+  - For more information, visit [Webex Service App Documentation](https://developer.webex.com/docs/service-app).
+  - generate access token - In the org authorization copy the secret and generate the access token 
 
 ![image](https://github.com/webex/webex-js-sdk/assets/3918217/a51f6cd0-462d-40db-b5c9-eceb50175398)
+  - there's an access token for the user, and this user is of machine type, which is a machine account.
 
-there's an access token for the user, and this user is of machine type, which is a machine account.
 
-
-   3. how to use the /meetings API
-
-3)  creating a meeting using the meeting id/sipaddress, meeting link etc.
+3. **how to use the /meetings API**
+  - creating a meeting using the meeting id/sipaddress, meeting link etc.
 
