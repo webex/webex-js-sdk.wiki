@@ -1,35 +1,34 @@
 # Meetings Getting Started
 
-## Introduction *(if already exists link it with a basic intro on payload and response)
+## Introduction 
+[Meetings Overview](https://developer.webex.com/docs/meetings) 
 
-* Dev portal into how to create integration
+[TODO] Intro on payload and response
 
-* * Integrations are how you request permission to invoke the Webex REST API on behalf of another Webex user. 
+**Dev portal - how to create integration**
 
-Go to the https://developer.webex.com/my-apps
+  - Integrations are how you request permission to invoke the Webex REST API on behalf of another Webex user.
+  - Go to the [Webex Developer Portal](https://developer.webex.com/my-apps).
+  - This step requires a developer to create a developer account. This step is necessary to create an application with a specific scope, and in return, you get back ClientID and ClientSecret.
+  - For more information, visit [Webex Integrations Documentation](https://developer.webex.com/docs/integrations).
+  - Create a new integration [here](https://developer.webex.com/my-apps/new/integration).
 
-This step requires a developer to create a developer account this step is necessary to create an application with a specific scope and in return, you get back ClientID and ClientSecret 
 
-https://developer.webex.com/docs/integrations
+**Guest issues app creation**
 
-Create a new integration https://developer.webex.com/my-apps/new/integration
+  - Go to the [Webex Developer Portal](https://developer.webex.com/my-apps).
+  - Create a new [guest issuer](https://developer.webex.com/my-apps/new/guest-issuer).
 
-* guest issues app creation
 
-Go to the https://developer.webex.com/my-apps
+**Oauth**
 
-Create a new https://developer.webex.com/my-apps/new/guest-issuer
-
-* link to oauth
-
-https://developer.webex.com/docs/integrations#getting-an-access-token
+- For information on getting an access token, refer to [this documentation](https://developer.webex.com/docs/integrations#getting-an-access-token).
 
 * client app creation and initialize the Webex SDK
 
-Create the app or web page and follow the below documentation for importing and initializing the SDK.
 
-https://github.com/webex/webex-js-sdk/wiki/Importing-and-Initializing-the-Web-SDK
-
+**Client app creation and initialize the Webex SDK**
+  - Create the app or web page and follow the [Webex Web SDK Importing and Initializing Guide](https://github.com/webex/webex-js-sdk/wiki/Importing-and-Initializing-the-Web-SDK).
 
 
 1) Create a USM meeting
