@@ -31,7 +31,9 @@
   - Create the app or web page and follow the [Webex Web SDK Importing and Initializing Guide](https://github.com/webex/webex-js-sdk/wiki/Importing-and-Initializing-the-Web-SDK).
 
 
-1) Create a USM meeting
+## Test Cases
+
+1) **Create a USM meeting**
 * USM meeting - https://github.com/webex/webex-js-sdk/wiki/Unified-Space-Meetings-(USM)
 
 * Space creation from the dev portal hydra room Id -
