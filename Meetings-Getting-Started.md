@@ -1,6 +1,6 @@
 # Meetings Getting Started
 
-## Introduction *(if already exists link it with a basic into on payload and response)
+## Introduction *(if already exists link it with a basic intro on payload and response)
 
 * Dev portal into how to create integration
 
@@ -21,6 +21,8 @@ Go to the https://developer.webex.com/my-apps
 Create a new https://developer.webex.com/my-apps/new/guest-issuer
 
 * link to oauth
+
+https://developer.webex.com/docs/integrations#getting-an-access-token
 
 * client app creation and initialize the Webex SDK
 
@@ -65,6 +67,8 @@ In this, the id field is the Room ID / Hydra ID. This room ID can be used to cre
 
 
 * how the license works for space meeting or webex meeting link [here]
+[TODO] Finf the link for this
+
 * talk about meetings API, ad-hoc meetings and scheduled meeting in a space -> get back meeting information
     1. if using guest to guest please call the service app before making /meetings API call 
 * Guests who are joining after the meeting starts in a space
