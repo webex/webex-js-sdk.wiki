@@ -3,7 +3,132 @@
 ## Introduction 
 [Meetings Overview](https://developer.webex.com/docs/meetings) 
 
-[TODO] Intro on payload and response
+[Create a Meeitng](https://developer.webex.com/docs/api/v1/meetings/create-a-meeting)
+
+Below we created an ad-hoc meeting with the roomId, pre requisite is roomId cannot be empty for an ad-hoc meeting.
+
+Request Payload -
+```
+{
+  "adhoc": true,
+  "enabledAutoRecordMeeting": false,
+  "allowAnyUserToBeCoHost": false,
+  "enabledJoinBeforeHost": false,
+  "enableConnectAudioBeforeHost": false,
+  "excludePassword": false,
+  "publicMeeting": false,
+  "enabledWebcastView": false,
+  "enableAutomaticLock": false,
+  "allowFirstUserToBeCoHost": false,
+  "allowAuthenticatedDevices": false,
+  "sendEmail": true,
+  "requireAttendeeLogin": false,
+  "restrictToInvitees": false,
+  "title": "Meeting with Rakshita",
+  "start": "2023-07-31T12:00",
+  "end": "2023-07-31T12:15",
+  "hostEmail": "nswarnka@cisco.com",
+  "invitees": [
+    {
+      "email": "rakchaud@cisco.com"
+    }
+  ],
+  "roomId": "Y2lzY29zcGFyazovL3VzL1JPT00vYjI3NTJkNzAtMTEyNS0xMWVlLWIwMzgtYjk5MTMxZmZkMmU2"
+}
+```
+
+Response Payload -
+```
+{
+  "id": "5690ba99fdf4401790d0f331c86212bd",
+  "meetingNumber": "20047636725",
+  "title": "Meeting with Rakshita",
+  "password": "6qTQ8HFphv4",
+  "phoneAndVideoSystemPassword": "67878437",
+  "meetingType": "meetingSeries",
+  "state": "active",
+  "adhoc": true,
+  "timezone": "UTC",
+  "start": "2023-07-31T06:41:00Z",
+  "end": "2023-07-31T06:56:00Z",
+  "hostUserId": "Y2lzY29zcGFyazovL3VzL1BFT1BMRS81ZGJiMmRiNy1iMmMyLTQwMmItYTViOC03MWNkMzU3MDEwMjM",
+  "hostDisplayName": "Neeraj Swarnkar",
+  "hostEmail": "nswarnka@cisco.com",
+  "hostKey": "304003",
+  "siteUrl": "co.webex.com",
+  "webLink": "https://co.webex.com/co/j.php?MTID=m8e166e118bdf7db35333cb0fd5b033a5",
+  "sipAddress": "20047636725@co.webex.com",
+  "dialInIpAddress": "173.243.2.69",
+  "roomId": "Y2lzY29zcGFyazovL3VzL1JPT00vYjI3NTJkNzAtMTEyNS0xMWVlLWIwMzgtYjk5MTMxZmZkMmU2",
+  "enabledAutoRecordMeeting": false,
+  "allowAnyUserToBeCoHost": true,
+  "allowFirstUserToBeCoHost": false,
+  "allowAuthenticatedDevices": false,
+  "enabledJoinBeforeHost": true,
+  "joinBeforeHostMinutes": 5,
+  "enableConnectAudioBeforeHost": true,
+  "excludePassword": false,
+  "publicMeeting": false,
+  "enableAutomaticLock": false,
+  "unlockedMeetingJoinSecurity": "allowJoinWithLobby",
+  "telephony": {
+    "accessCode": "20047636725",
+    "callInNumbers": [
+      {
+        "label": "US Toll",
+        "callInNumber": "+1-415-655-0000",
+        "tollType": "toll"
+      }
+    ],
+    "links": [
+      {
+        "rel": "globalCallinNumbers",
+        "href": "/v1/meetings/5690ba99fdf4401790d0f331c86212bd/globalCallinNumbers",
+        "method": "GET"
+      }
+    ]
+  },
+  "meetingOptions": {
+    "enabledChat": true,
+    "enabledVideo": true,
+    "enabledNote": true,
+    "noteType": "allowAll",
+    "enabledFileTransfer": true,
+    "enabledUCFRichMedia": true
+  },
+  "attendeePrivileges": {
+    "enabledShareContent": true,
+    "enabledSaveDocument": true,
+    "enabledPrintDocument": true,
+    "enabledAnnotate": true,
+    "enabledViewParticipantList": true,
+    "enabledViewThumbnails": true,
+    "enabledRemoteControl": true,
+    "enabledViewAnyDocument": true,
+    "enabledViewAnyPage": true,
+    "enabledContactOperatorPrivately": false,
+    "enabledChatHost": true,
+    "enabledChatPresenter": true,
+    "enabledChatOtherParticipants": true
+  },
+  "sessionTypeId": 3,
+  "scheduledType": "meeting",
+  "simultaneousInterpretation": {
+    "enabled": false
+  },
+  "enabledBreakoutSessions": false,
+  "audioConnectionOptions": {
+    "audioConnectionType": "webexAudio",
+    "enabledTollFreeCallIn": false,
+    "enabledGlobalCallIn": true,
+    "enabledAudienceCallBack": false,
+    "entryAndExitTone": "noTone",
+    "allowHostToUnmuteParticipants": false,
+    "allowAttendeeToUnmuteSelf": true,
+    "muteAttendeeUponEntry": false
+  }
+}
+```
 
 **Dev portal - how to create integration**
 
