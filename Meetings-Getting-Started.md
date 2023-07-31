@@ -5,7 +5,7 @@
 
 [Create a Meeitng](https://developer.webex.com/docs/api/v1/meetings/create-a-meeting)
 
-Below we created an ad-hoc meeting with the roomId, pre requisite is roomId cannot be empty for an ad-hoc meeting.
+Below we created an [ad-hoc meeting](https://github.com/webex/webex-js-sdk/wiki/Ad-hoc-Space-Meetings) with the roomId, prerequisite is roomId cannot be empty for an ad-hoc meeting.
 
 Request Payload -
 ```
@@ -76,7 +76,7 @@ Response Payload -
     "callInNumbers": [
       {
         "label": "US Toll",
-        "callInNumber": "+1-415-655-0000",
+        "callInNumber": "",
         "tollType": "toll"
       }
     ],
