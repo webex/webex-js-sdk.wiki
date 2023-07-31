@@ -210,5 +210,7 @@ Response Payload -
 
 
 3. **How to use the /meetings API**
+[Meetings Overview](https://developer.webex.com/docs/meetings)
+
   - creating a meeting using the meeting id/sipaddress, meeting link etc.
 
