@@ -214,3 +214,5 @@ Response Payload -
 
   - creating a meeting using the meeting id/sipaddress, meeting link etc.
 
+https://developer.webex.com/docs/api/v1/meetings/join-a-meeting
+
