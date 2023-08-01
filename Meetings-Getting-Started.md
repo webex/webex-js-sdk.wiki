@@ -6,7 +6,7 @@
  - Make sure you're [signed in](https://developer.webex.com/login) to the Developer Portal.
  - Generate the access token from [here](https://developer.webex.com/docs/getting-started#personal-access-tokens)
  - Space creation from the dev portal using hydra room ID - [developer portal](https://developer.webex.com/)
- - Create a Webex space and invite people - [API Documentation](https://developer.webex.com/docs/api/v1/rooms)
+ - Create a Webex space and invite people - [rooms API](https://developer.webex.com/docs/api/v1/rooms)
 
  - [Create a meeting](https://developer.webex.com/docs/api/v1/meetings/create-a-meeting)
 
