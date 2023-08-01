@@ -8,9 +8,7 @@
  - Space creation from the dev portal using hydra room ID - [developer portal](https://developer.webex.com/)
  - Create a Webex space and invite people - [rooms API](https://developer.webex.com/docs/api/v1/rooms)
 
- - [Create a meeting](https://developer.webex.com/docs/api/v1/meetings/create-a-meeting)
-
- - Below we created an [ad-hoc meeting](https://github.com/webex/webex-js-sdk/wiki/Ad-hoc-Space-Meetings) with the roomId, the prerequisite is roomId cannot be empty for an ad-hoc meeting.
+ - [Let's create a meeting](https://developer.webex.com/docs/api/v1/meetings/create-a-meeting). Below we created an [ad-hoc meeting](https://github.com/webex/webex-js-sdk/wiki/Ad-hoc-Space-Meetings) with the roomId, the prerequisite is roomId cannot be empty for an ad-hoc meeting.
  - Every room/space is associated with a room ID
 
 Request Payload -
