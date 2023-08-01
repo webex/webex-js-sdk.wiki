@@ -3,9 +3,15 @@
 ## Introduction 
 [Meetings Overview](https://developer.webex.com/docs/meetings) 
 
-[Create a Meeitng](https://developer.webex.com/docs/api/v1/meetings/create-a-meeting)
+ - Make sure you're [signed in](https://developer.webex.com/login) to the Developer Portal.
+ - Generate the access token from [here](https://developer.webex.com/docs/getting-started#personal-access-tokens)
+ - Space creation from the dev portal using hydra room ID - [developer portal](https://developer.webex.com/)
+ - Create a Webex space and invite people - [API Documentation](https://developer.webex.com/docs/api/v1/rooms)
 
-Below we created an [ad-hoc meeting](https://github.com/webex/webex-js-sdk/wiki/Ad-hoc-Space-Meetings) with the roomId, prerequisite is roomId cannot be empty for an ad-hoc meeting.
+ - [Create a meeting](https://developer.webex.com/docs/api/v1/meetings/create-a-meeting)
+
+ - Below we created an [ad-hoc meeting](https://github.com/webex/webex-js-sdk/wiki/Ad-hoc-Space-Meetings) with the roomId, the prerequisite is roomId cannot be empty for an ad-hoc meeting.
+ - Every room/space is associated with a room ID
 
 Request Payload -
 ```
