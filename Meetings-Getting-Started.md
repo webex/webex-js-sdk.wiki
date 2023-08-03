@@ -1,15 +1,16 @@
 # Meetings Getting Started
 
 ## Introduction 
-[Meetings Overview](https://developer.webex.com/docs/meetings) 
+You can find the meeting overview [here](https://developer.webex.com/docs/meetings), Let's create a meeting in developer portal.
 
  - Make sure you're [signed in](https://developer.webex.com/login) to the Developer Portal.
  - Generate the access token from [here](https://developer.webex.com/docs/getting-started#personal-access-tokens)
- - Space creation from the dev portal using hydra room ID - [developer portal](https://developer.webex.com/)
- - Create a Webex space and invite people - [rooms API](https://developer.webex.com/docs/api/v1/rooms)
+ - Space creation from the dev portal using hydra room ID - [rooms API](https://developer.webex.com/docs/api/v1/rooms)
 
  - [Let's create a meeting](https://developer.webex.com/docs/api/v1/meetings/create-a-meeting). Below we created an [ad-hoc meeting](https://github.com/webex/webex-js-sdk/wiki/Ad-hoc-Space-Meetings) with the roomId, the prerequisite is roomId cannot be empty for an ad-hoc meeting.
  - Every room/space is associated with a room ID
+
+Below is the request & response payload looks like.
 
 Request Payload -
 ```
@@ -161,11 +162,10 @@ Response Payload -
 ## Meetings
 
 1) **Create a USM meeting**
-- [USM meeting documentation](https://github.com/webex/webex-js-sdk/wiki/Unified-Space-Meetings-(USM))
-   - Space creation from the dev portal hydra room ID - [developer portal](https://developer.webex.com/)
+- Read what is [USM meeting](https://github.com/webex/webex-js-sdk/wiki/Unified-Space-Meetings-(USM))
    - Generate the access token from [here](https://developer.webex.com/docs/getting-started#personal-access-tokens)
    - Make sure you're [signed in](https://developer.webex.com/login) to the Developer Portal.
-   - Create a Webex space and invite people - [API Documentation](https://developer.webex.com/docs/api/v1/rooms)
+   - Create a Webex space and invite people - [Rooms API Documentation](https://developer.webex.com/docs/api/v1/rooms)
    - Every room/space is associated with a room ID:
 
 ```
