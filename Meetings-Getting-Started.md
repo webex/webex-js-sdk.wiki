@@ -184,9 +184,11 @@ Response Payload -
 
 - In this, the id field is the Room ID / Hydra ID. This room ID can be used to create a meeting as mentioned below.
 
-- how the license works for space meeting or Webex meeting link [here]
+- how the license works for space meeting or Webex meeting.
 
-- [TODO] Find the link for this
+- There are two possibilities here.
+  - The integration is scheduling the meeting using the user's token directly.  In this case, we don't need to specify the ```hostEmail``` since the token will have those details.
+  - The service app is using an access_token that has required admin scopes authorized by the org admin.  In this case, we need to specify the ```hostEmail```.
 
 - Talk about meetings API, ad-hoc meetings, and scheduled meetings in a space to get back meeting information.
   1. If using guest to guest, please call the service app before making /meetings API call.
