@@ -1,7 +1,12 @@
 # Meetings Getting Started
 
-## Introduction 
-You can find the meeting overview [here](https://developer.webex.com/docs/meetings), Let's create a meeting in developer portal.
+This document provides a comprehensive guide to help you get started with meetings. It covers various aspects such as understanding Unified Space Meetings (USM) and ad-hoc meetings, creating meetings, utilizing the /meetings API, and outlining the process of creating integrations. 
+
+Additionally, the document includes step-by-step instructions for creating a guest issuer, as well as creating and authorizing a service app.
+
+## Meetings overview
+You can find the meeting overview [here](https://developer.webex.com/docs/meetings).
+Let's create a meeting in the developer portal.
 
  - Make sure you're [signed in](https://developer.webex.com/login) to the Developer Portal.
  - Generate the access token from [here](https://developer.webex.com/docs/getting-started#personal-access-tokens)
