@@ -542,7 +542,7 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
     <tr>
       <td>7.b</td>
       <td>video</td>
-      <td>Maximum bandwidth value for video</td>
+      <td>Maximum bandwidth value for video, doesn't depend on the video resolution set</td>
       <td>Int</td>
       <td>No</td>
     </tr>
