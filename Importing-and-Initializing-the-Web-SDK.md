@@ -524,8 +524,31 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
       <td>No</td>
     </tr>
     <tr>
-      <td>7</td>
-      <td>videoShareFrameRate</td>
+      <td>7.</td>
+      <td>bandwidth</td>
+      <td>
+        <br/>
+      </td>
+      <td>Object</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>7.a</td>
+      <td>audio</td>
+      <td>Maximum bandwidth value for audio</td>
+      <td>Int</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>7.b</td>
+      <td>video</td>
+      <td>Maximum bandwidth value for video</td>
+      <td>Int</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>7.c</td>
+      <td>startBitrate</td>
       <td>
         <br/>
       </td>
@@ -534,6 +557,15 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
     </tr>
     <tr>
       <td>8.</td>
+      <td>videoShareFrameRate</td>
+      <td>
+        <br/>
+      </td>
+      <td>Int</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>9.</td>
       <td>aspectRatio</td>
       <td>
         <br/>
@@ -542,14 +574,14 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
       <td>No</td>
     </tr>
     <tr>
-      <td>9.</td>
+      <td>10.</td>
       <td>autoUploadLogs</td>
       <td>When enabled, as calls are ended, it will upload the SDK logs and correlate them</td>
       <td>Boolean</td>
       <td>No</td>
     </tr>
     <tr>
-      <td>10.</td>
+      <td>11.</td>
       <td>enableRtx</td>
       <td>
         <br/>
@@ -558,7 +590,7 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
       <td>No</td>
     </tr>
     <tr>
-      <td>11.</td>
+      <td>12.</td>
       <td>receiveTranscription</td>
       <td>
         <br/>
@@ -567,7 +599,7 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
       <td>No</td>
     </tr>
     <tr>
-      <td>12.</td>
+      <td>13.</td>
       <td>enableExtMap</td>
       <td>
         <br/>
@@ -576,7 +608,7 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
       <td>No</td>
     </tr>
     <tr>
-      <td>13.</td>
+      <td>14.</td>
       <td>experimental</td>
       <td>
         <br/>
@@ -585,7 +617,7 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
       <td>No</td>
     </tr>
     <tr>
-      <td>13.a</td>
+      <td>14.a</td>
       <td>enableMeduaNegotiatedEvent</td>
       <td>
         <br/>
@@ -594,7 +626,7 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
       <td>No</td>
     </tr>
     <tr>
-      <td>13.b</td>
+      <td>14.b</td>
       <td>enableUnifiedMeeting</td>
       <td>
         <br/>
@@ -603,7 +635,7 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
       <td>No</td>
     </tr>
     <tr>
-      <td>13.c</td>
+      <td>14.c</td>
       <td>enableAdhocMeetings</td>
       <td>
         <br/>
@@ -612,7 +644,7 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
       <td>No</td>
     </tr>
     <tr>
-      <td>13.d</td>
+      <td>14.d</td>
       <td>enableTurnDiscovery</td>
       <td>
         <br/>
@@ -621,7 +653,7 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
       <td>No</td>
     </tr>
     <tr>
-      <td colspan="1">14.</td>
+      <td colspan="1">15.</td>
       <td colspan="1">degradationPreferences</td>
       <td colspan="1">
         <br/>
@@ -630,7 +662,7 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
       <td colspan="1">No</td>
     </tr>
     <tr>
-      <td colspan="1">14.a</td>
+      <td colspan="1">15.a</td>
       <td colspan="1">maxMacroblocksLimit</td>
       <td colspan="1">
         <br/>
@@ -765,6 +797,11 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
       maxHeight: 1080,
       idealWidth: 1920,
       idealHeight: 1080,
+    },
+    bandwidth: {
+      audio: 64000,
+      video: 4000000,
+      startBitrate: 2000,
     },
     videoShareFrameRate: 30,
     aspectRatio: 1.7695852534562213,
