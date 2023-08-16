@@ -1,7 +1,7 @@
 **Table of Contents**
 
-*   [Introduction](#WebSDKWiki|IntroductiontoWebexMeetings-Introduction)
-*   [The Meetings instance](#WebSDKWiki|IntroductiontoWebexMeetings-TheMeetingsinstance)
+*   [Introduction](#introduction)
+*   [The Meetings instance](#the-meetings-instance)
 *   [How to fetch the Meetings Instance?](#WebSDKWiki|IntroductiontoWebexMeetings-HowtofetchtheMeetingsInstance?)
 *   [APIs](#WebSDKWiki|IntroductiontoWebexMeetings-APIs)
     *   [Device registration for a Meeting](#WebSDKWiki|IntroductiontoWebexMeetings-DeviceregistrationforaMeeting)
