@@ -11,7 +11,7 @@
 
 ## Meetings
 
-* [Introduction](https://github.com/webex/webex-js-sdk/wiki/Meetings-Introduction)
+* [Introduction to Webex Meetings](https://github.com/webex/webex-js-sdk/wiki/Introduction-to-Webex-Meetings)
 * [Use Cases](https://github.com/webex/webex-js-sdk/wiki/usecase)
 * [Getting started](https://github.com/webex/webex-js-sdk/wiki/Meetings-Getting-Started)
 * [Authorization](https://github.com/webex/webex-js-sdk/wiki/Meetings-Authorization)
