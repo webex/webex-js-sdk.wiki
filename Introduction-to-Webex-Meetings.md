@@ -1,4 +1,4 @@
-**Table of Contents**
+#### **Table of Contents**
 
 *   [Introduction](#introduction)
 *   [The Meetings instance](#the-meetings-instance)
