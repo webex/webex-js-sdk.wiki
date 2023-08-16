@@ -9,7 +9,7 @@
 
 * [Getting started](https://github.com/webex/webex-js-sdk/wiki/Meetings-Getting-Started)
 * [Authorization](https://github.com/webex/webex-js-sdk/wiki/Meetings-Authorization)
-* [Introduction to meetings](https://github.com/webex/webex-js-sdk/wiki/Meetings-Introduction)
+* [Introduction to Webex Meetings](https://github.com/webex/webex-js-sdk/wiki/Introduction-to-Webex-Meetings)
 * [Join a meeting](https://github.com/webex/webex-js-sdk/wiki/Meetings-Join)
 * [Leave a meeting](https://github.com/webex/webex-js-sdk/wiki/Meetings-Leave)
 * [Advanced Features](https://github.com/webex/webex-js-sdk/wiki/Meetings-Advanced)
