@@ -198,3 +198,5 @@ webex.meetings.on('network:connected',() => {
 	//Perform operations to reconnect Meeting
 });
 ```
+
+[Return to Top](#table-of-contents)
