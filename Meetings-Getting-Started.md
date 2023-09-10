@@ -2,7 +2,7 @@
 
 This document provides a comprehensive guide to help you get started with meetings. It covers various aspects such as understanding Unified Space Meetings (USM) and ad-hoc meetings, creating meetings, utilizing the /meetings API, and outlining the process of creating integrations. 
 
-Additionally, the document includes step-by-step instructions for creating a guest issuer, as well as creating and authorizing a service app.
+Additionally, the document includes step-by-step instructions for creating a [guest issuer](https://developer.webex.com/docs/guest-issuer), as well as creating and authorizing a [service app](https://developer.webex.com/docs/service-apps).
 
 ## Meetings overview
 You can find the meeting overview [here](https://developer.webex.com/docs/meetings).
