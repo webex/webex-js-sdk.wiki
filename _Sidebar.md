@@ -4,6 +4,7 @@
 * [Devportal](https://github.com/webex/webex-js-sdk/wiki/devportal)
 * [Authorization](https://github.com/webex/webex-js-sdk/wiki/authorization)
 * [UseCase](https://github.com/webex/webex-js-sdk/wiki/usecase)
+* [License](https://github.com/webex/webex-js-sdk/wiki#license)
 
 ## Meetings
 
