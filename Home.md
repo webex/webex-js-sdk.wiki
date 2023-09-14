@@ -59,4 +59,3 @@
 
 ## License
 All contents are licensed under the Cisco EULA. Read our License agreement [here](https://github.com/webex/webex-js-sdk/blob/master/LICENSE).
-[License](https://github.com/webex/webex-js-sdk/blob/master/LICENSE)
