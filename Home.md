@@ -8,7 +8,7 @@
 * [Introduction](https://github.com/webex/webex-js-sdk/wiki/introduction)
 * [Devportal](https://github.com/webex/webex-js-sdk/wiki/devportal)
 * [Authorization](https://github.com/webex/webex-js-sdk/wiki/authorization)
-* [License](https://github.com/webex/webex-js-sdk/blob/master/LICENSE)
+* [License](#license)
 
 ## Meetings
 
@@ -56,3 +56,7 @@
 * [meetingFeature](https://github.com/webex/webex-js-sdk/wiki/meetingFeature)
 * [TLS-443-Support](https://github.com/webex/webex-js-sdk/wiki/TLS-443-Support)
 * [Unified-Space-Meetings-(USM)](https://github.com/webex/webex-js-sdk/wiki/Unified-Space-Meetings-(USM))
+
+## License
+All contents are licensed under the Cisco EULA. Read our License agreement [here](https://github.com/webex/webex-js-sdk/blob/master/LICENSE).
+[License](https://github.com/webex/webex-js-sdk/blob/master/LICENSE)
