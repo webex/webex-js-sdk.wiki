@@ -22,9 +22,10 @@
 
 ## Calling
 
-* [Introduction](https://github.com/webex/webex-js-sdk/wiki/Meetings-Introduction)
-* [Getting started](https://github.com/webex/webex-js-sdk/wiki/Calling-Getting-Started)
-* [Device registration](https://github.com/webex/webex-js-sdk/wiki/Calling-Device-Registration)
+* [Introduction](https://github.com/webex/webex-js-sdk/wiki/Calling-Introduction)
+* [Core Concepts](https://github.com/webex/webex-js-sdk/wiki/Calling-Core-Concepts)
+* [Authorization](https://github.com/webex/webex-js-sdk/wiki/Calling-Authorization)
+* [Quickstart guide](https://github.com/webex/webex-js-sdk/wiki/Calling-Quick-Start)
 * [Incoming and outgoing calls](https://github.com/webex/webex-js-sdk/wiki/Calling-Calls)
 * [Supplementary services](https://github.com/webex/webex-js-sdk/wiki/Calling-Supplementary-Services)
 * [Voicemail](https://github.com/webex/webex-js-sdk/wiki/Calling-Voicemail)
