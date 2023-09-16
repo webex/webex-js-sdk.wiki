@@ -17,6 +17,7 @@
 
 ## Calling
 
+* [Introducing the Webex Web Calling SDK](https://github.com/webex/webex-js-sdk/wiki/Introducing-the-Webex-Web-Calling-SDK)
 * [Getting started](https://github.com/webex/webex-js-sdk/wiki/Calling-Getting-Started)
 * [Device registration](https://github.com/webex/webex-js-sdk/wiki/Calling-Device-Registration)
 * [Incoming and outgoing calls](https://github.com/webex/webex-js-sdk/wiki/Calling-Calls)
