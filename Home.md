@@ -22,7 +22,7 @@
 
 ## Calling
 
-* [Introduction](https://github.com/webex/webex-js-sdk/wiki/Calling-Introduction)
+* [Introducing the Webex Web Calling SDK](https://github.com/webex/webex-js-sdk/wiki/Introducing-the-Webex-Web-Calling-SDK)
 * [Core Concepts](https://github.com/webex/webex-js-sdk/wiki/Calling-Core-Concepts)
 * [Authorization](https://github.com/webex/webex-js-sdk/wiki/Calling-Authorization)
 * [Quickstart guide](https://github.com/webex/webex-js-sdk/wiki/Calling-Quick-Start)
