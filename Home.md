@@ -25,7 +25,7 @@
 * [Introducing the Webex Web Calling SDK](https://github.com/webex/webex-js-sdk/wiki/Introducing-the-Webex-Web-Calling-SDK)
 * [Core Concepts](https://github.com/webex/webex-js-sdk/wiki/Core-Concepts-(Calling))
 * [Authorization](https://github.com/webex/webex-js-sdk/wiki/Authorization-(Calling))
-* [Quickstart guide](https://github.com/webex/webex-js-sdk/wiki/Calling-Quick-Start)
+* [Quickstart guide](https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide-(Calling))
 * [Incoming and outgoing calls](https://github.com/webex/webex-js-sdk/wiki/Calling-Calls)
 * [Supplementary services](https://github.com/webex/webex-js-sdk/wiki/Calling-Supplementary-Services)
 * [Voicemail](https://github.com/webex/webex-js-sdk/wiki/Calling-Voicemail)
