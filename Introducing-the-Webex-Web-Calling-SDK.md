@@ -9,5 +9,5 @@ Use the links below to get started.
 * [Core Concepts](https://github.com/webex/webex-js-sdk/wiki/Core-Concepts-(Calling))
 * [Authorization](https://github.com/webex/webex-js-sdk/wiki/Authorization-(Calling))
 * [Quickstart Guide](https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide-(Calling))
-* [Calls](https://github.com/webex/webex-js-sdk/wiki/Calling-Calls)
+* [Calls](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls)
 * [Supplementary Services](https://github.com/webex/webex-js-sdk/wiki/Calling-Supplementary-Services)
