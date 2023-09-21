@@ -1,5 +1,3 @@
-/\*<!\[CDATA\[\*/ div.rbtoc1695302837758 {padding: 0px;} div.rbtoc1695302837758 ul {list-style: disc;margin-left: 0px;} div.rbtoc1695302837758 li {margin-left: 0px;padding-left: 0px;} /\*\]\]>\*/
-
 *   [Introduction](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-Introduction)
 *   [Importing Calling SDK](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-ImportingCallingSDK)
     *   [NPM](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-NPM)
@@ -41,7 +39,7 @@ To import the latest stable version of the Calling SDK one can use NPM or CDN.
 ### NPM
 
 ```java
-import Calling from 'webex/calling'
+import Calling from '@webex/calling';
 ```
 
 ### CDN
@@ -52,8 +50,6 @@ import Calling from 'webex/calling'
 <script src="../calling.min.js"></script>
 ```
 
-  
-
 // TODO: Add the location of the published calling SDK
 
 Initialize Calling SDK
@@ -63,17 +59,13 @@ To initialize Calling SDK, either a Webex object or Webex configuration is requi
 
 ##### Option 1
 
-1.  Initialize Webex object. (Refer to [Web SDK Wiki | Quick Start guide](https://confluence-eng-gpk2.cisco.com/conf/display/WSDK/Web+SDK+Wiki+%7C+Quick+Start+guide) to find the steps)
+1.  Initialize Webex object. (Refer to [Web SDK Wiki | Quick Start guide - TODO]() to find the steps)
 2.  Register with Webex Device Manager (WDM) and establish mercury connection.
-3.  Pass Webex object and calling configuration as arguments and create new Calling instance which will initialize different client modules that it offers. (Refer to the table in the [Calling Configuration](https://confluence-eng-gpk2.cisco.com/conf/display/WSDK/Web+SDK+Wiki+%7C+Getting+Started+with+the+Public+Calling+SDK#WebSDKWiki|GettingStartedwiththePublicCallingSDK-CallingConfiguration) section to identify Calling Configuration attributes)
-
-  
+3.  Pass Webex object and calling configuration as arguments and create new Calling instance which will initialize different client modules that it offers. (Refer to the table in the [Calling Configuration](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-CallingConfiguration) section to identify Calling Configuration attributes)
 
 ```java
 const calling  = new Calling(webex, callingConfig);
 ```
-
-  
 
 ##### Option 2
 
@@ -81,18 +73,22 @@ const calling  = new Calling(webex, callingConfig);
 2.  Wait for Calling instance to be ready by listening for the event.
 3.  Once the event is received, call the register API to trigger Webex Device Manager registration, establishing mercury connection and initializing the various client modules within Calling.
 
-  
 
 ```java
 const calling  = new Calling({webexConfig, callingConfig});
+let callingClient;
 calling.on("ready", () => {
-	calling.register().then(() => {
-		// insert code to register with Mobius
-	});
+    calling.register().then(() => {
+        let callingClient = calling.callingClient;
+        callingClient.register();	
+    });
+});
+
+// Listen to the registered event from callingClient
+callingClient.on("callingClient:registered", () => {
+    console.log("Device registered");
 });
 ```
-
-  
 
 **Note**: Client objects will be created based on calling configuration inside Calling instance.
 
@@ -129,9 +125,6 @@ callingConfig: {
 }
 ```
 
-  
-
-  
 Following tables cover different configuration attributes present inside calling configuration.
 
 ### Client Configuration
