@@ -1,35 +1,20 @@
-*   [Introduction](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-Introduction)
-*   [Importing Calling SDK](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-ImportingCallingSDK)
-    *   [NPM](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-NPM)
-    *   [CDN](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-CDN)
-*   [Initialize Calling SDK](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-InitializeCallingSDK)
-    *   [Option 1](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-Option1)
-    *   [Option 2](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-Option2)
-*   [Calling Configuration](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-CallingConfiguration)
-    *   [Client Configuration](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-ClientConfiguration)
-    *   [Calling Client Configuration](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-CallingClientConfiguration)
-    *   [Logger Configuration](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-LoggerConfiguration)
-*   [Client Modules](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-ClientModules)
-    *   [CallingClient](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-CallingClient)
-    *   [ContactClient](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-ContactClient)
-    *   [VoicemailClient](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-VoicemailClient)
-    *   [CallHistoryClient](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-CallHistoryClient)
-    *   [CallSettingsClient](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-CallSettingsClient)
+*   [Introduction](#introduction)
+*   [Importing Calling SDK](#importing-calling-sdk)
+    *   [NPM](#npm)
+    *   [CDN](#cdn)
+*   [Initialize Calling SDK](#initialize-calling-sdk)
+    *   [Option 1](#option-1)
+    *   [Option 2](#option-2)
+*   [Calling Configuration](#calling-configuration)
+    *   [Client Configuration](#client-configuration)
+    *   [Calling Client Configuration](#calling-client-configuration)
+    *   [Logger Configuration](#logger-configuration)
+
 
 Introduction
 ------------
 
-The Calling SDK helps in developing applications that leverage Webex Calling workflows across browsers. It comprises of a suite of modules that provide a host of features.
-
-*   Device Registration
-*   Inbound/outbound calls
-*   Supplementary services like hold/resume, call transfer(blind/consult)
-*   Voicemail
-*   Call Settings (Call forwarding, do not disturb, call waiting).
-*   Call History
-*   Contacts
-
-Details about these features are covered later in the document.
+Welcome to the Quick Start Guide for the Calling module. This guide is designed to provide developers with a concise walkthrough to swiftly set up, authorize, and test the core calling functionalities within the module. By following the sequential flow of this document and integrating the provided code snippets, you'll be able to authenticate your application and initiate your first calls. Whether you're new to Webex's Calling SDK or looking to brush up on the basics, this guide ensures a streamlined experience to get you up and running in no time. Let's dive in!
 
 Importing Calling SDK
 ---------------------
@@ -38,7 +23,7 @@ To import the latest stable version of the Calling SDK one can use NPM or CDN.
 
 ### NPM
 
-```java
+```javascript
 import Calling from '@webex/calling';
 ```
 
@@ -46,7 +31,7 @@ import Calling from '@webex/calling';
 
  A built, minified version of the Calling SDK is also provided. It can be accessed as mentioned below:
 
-```java
+```javascript
 <script src="../calling.min.js"></script>
 ```
 
@@ -59,22 +44,69 @@ To initialize Calling SDK, either a Webex object or Webex configuration is requi
 
 ##### Option 1
 
-1.  Initialize Webex object. (Refer to [Web SDK Wiki | Quick Start guide - TODO]() to find the steps)
+1.  Initialize Webex object. (Refer to [importing and initializing the Web SDK](https://github.com/webex/webex-js-sdk/wiki/Importing-and-Initializing-the-Web-SDK) to find the steps for this)
 2.  Register with Webex Device Manager (WDM) and establish mercury connection.
 3.  Pass Webex object and calling configuration as arguments and create new Calling instance which will initialize different client modules that it offers. (Refer to the table in the [Calling Configuration](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-CallingConfiguration) section to identify Calling Configuration attributes)
 
-```java
+```javascript
 const calling  = new Calling(webex, callingConfig);
 ```
 
 ##### Option 2
 
-1.  Pass Webex configuration and calling configuration and create new Calling instance. (Refer to [Web SDK Wiki | Quick Start guide](https://confluence-eng-gpk2.cisco.com/conf/display/WSDK/Web+SDK+Wiki+%7C+Quick+Start+guide) [](/conf/pages/createpage.action?spaceKey=WSDK&title=Quick+Start+guide&linkCreation=true&fromPageId=379352049)to identify **configuration attributes** for Webex Configuration)
+1.  Pass Webex configuration and calling configuration and create new Calling instance. (Refer to the [attribute section](https://github.com/webex/webex-js-sdk/wiki/Importing-and-Initializing-the-Web-SDK#default-attributes)to identify configuration attributes for Webex Configuration)
 2.  Wait for Calling instance to be ready by listening for the event.
 3.  Once the event is received, call the register API to trigger Webex Device Manager registration, establishing mercury connection and initializing the various client modules within Calling.
 
 
-```java
+```javascript
+// Set webex configuration
+const webexConfig = {
+    config: {
+      logger: {
+        level: 'debug', // set the desired log level
+      },
+      meetings: {
+        reconnection: {
+          enabled: true,
+        },
+        enableRtx: true,
+      },
+      encryption: {
+        kmsInitialTimeout: 8000,
+        kmsMaxTimeout: 40000,
+        batcherMaxCalls: 30,
+        caroots: null,
+      },
+      dss: {},
+    },
+    credentials: {
+      access_token: tokenElm.value
+    }
+  };
+
+// Set calling configuration
+
+const callingConfig = {
+  clientConfig : {
+    calling: true,
+    contact: true,
+    callHistory: true,
+    callSettings: true,
+    voicemail: true,
+  },
+  callingClientConfig: {
+    logger: {
+      level: 'info' <—
+    },
+  },
+  logger: {
+    level: 'info' <--
+  }
+}  
+
+// Create Calling object
+
 const calling  = new Calling({webexConfig, callingConfig});
 let callingClient;
 calling.on("ready", () => {
@@ -84,7 +116,9 @@ calling.on("ready", () => {
     });
 });
 
+
 // Listen to the registered event from callingClient
+
 callingClient.on("callingClient:registered", () => {
     console.log("Device registered");
 });
@@ -164,30 +198,7 @@ Public attribute?
 
 ### Calling Client Configuration
 
-| 
-[S.no](http://S.no)
-
- | 
-
-Attribute
-
- | 
-
-Description
-
- | 
-
-Data type
-
- | 
-
-Default attribute?
-
- | 
-
-Public attribute?
-
- |
+| [S.no](http://S.no)| Attribute | Description | Data type | Default attribute? | Public attribute? |
 | --- | --- | --- | --- | --- | --- |
 | 1. | discovery |   
  | Object | No | Yes |
@@ -198,6 +209,8 @@ Public attribute?
 | 2.a. | domain | Identifies which service is using Calling SDK | String | Yes | Yes |
 | 2.b. | indicator |   
  | String | No | No |
+
+
 | 3.  | logger | Logger Configuration | Object |   
  |   
  |
@@ -234,45 +247,3 @@ Public attribute?
 
   
 
-Client Modules
---------------
-
-There are multiple client modules available within the Calling Instance as mentioned in the introduction. They are created based on the configuration provided during initialization.
-
-##### CallingClient 
-
-This module provides functionalities for:
-
-*   Fetching line objects
-*   Line registration
-*   Inbound/outbound calls
-*   Supplementary services like hold/resume, call transfer(blind and consult)
-
-##### ContactClient
-
-This module is required for contact management. Functionalities available are:
-
-*   Fetch contacts
-*   Create contacts
-*   Create contact groups
-
-##### VoicemailClient
-
-This module is used to provide access to voicemail functionalities like:
-
-*   Fetching voicemails
-*   Marking voicemails read/unread
-*   Deleting voicemails
-*   Fetching transcript for voicemails
-
-##### CallHistoryClient
-
-This module helps in fetching call records across different types of calls and meetings in Webex. It also provides options to filter these records.
-
-##### CallSettingsClient
-
-This module allows user-specific setting changes. Some of them are listed below.
-
-*   Call Forwarding
-*   Call Waiting
-*   Do not Disturb(DND)
