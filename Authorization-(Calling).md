@@ -1,3 +1,6 @@
+* [Access Token](#Access token)
+* [Authorization with Webex Calling](#Authorization with Webex Calling)
+
 Authorization and device creation are crucial initial steps in leveraging the full capabilities of the SDK. Authorization ensures secure access and permissions for developers, while device creation establishes the necessary endpoint for enabling voice and video communication features in your application.
 
 ## Access token
