@@ -1,4 +1,3 @@
-# Table of Contents
 * [Access Token](#access-token)
 * [Calling](#calling)
 * [Calling Client](#calling-client)
