@@ -1,10 +1,9 @@
 # Table of Contents
-1. [Introduction](#introduction)
-2. [Access Token](#access-token)
-3. [Calling](#calling)
-4. [Calling Client](#calling-client)
-5. [Line](#line)
-6. [Call](#call)
+* [Access Token](#access-token)
+* [Calling](#calling)
+* [Calling Client](#calling-client)
+* [Line](#line)
+* [Call](#call)
 
 Prior to diving into the calling features of the Webex JS SDK, it's essential for developers to grasp a few fundamental concepts.
 
