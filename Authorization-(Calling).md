@@ -1,5 +1,5 @@
-* [Access Token](#Access token)
-* [Authorization with Webex Calling](#Authorization with Webex Calling)
+* [Access Token](#access-token)
+* [Authorization with Webex Calling](#authorization-with-webex-calling)
 
 Authorization and device creation are crucial initial steps in leveraging the full capabilities of the SDK. Authorization ensures secure access and permissions for developers, while device creation establishes the necessary endpoint for enabling voice and video communication features in your application.
 
@@ -21,6 +21,12 @@ curl -X POST https://webexapis.com/v1/access_token \
 Once you obtain the access token, it acts as the credential for secure API interactions with various Webex services, including the `CallingClient` module. The developer.webex.com website serves as a comprehensive resource throughout this OAuth 2.0 process, enabling you to seamlessly integrate Webex features into your application while mitigating security concerns.
 
 More details about logging in with Webex can be found [here](https://developer.webex.com/docs/login-with-webex).
+
+**Note**: In order to authorize with Webex Calling, a developer must select the appropriate scopes while creating the Integration, or pass these scopes if directly creating an access token. [Scopes](https://developer.webex.com/docs/integrations#scopes) define the level of access that an integration requires. Webex Calling requires these scopes:
+* spark:webrtc_calling
+* spark:calls_read
+* spark:calls_write
+* spark:xsi 
 
 ## Authorization with Webex Calling
 
