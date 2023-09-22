@@ -24,6 +24,12 @@ To import the latest stable version of the Calling SDK one can use NPM or CDN.
 ### NPM
 
 ```javascript
+npm install @webex/calling
+(or)
+yarn add @webex/calling
+```
+
+```javascript
 import Calling from '@webex/calling';
 ```
 
