@@ -38,10 +38,8 @@ import Calling from '@webex/calling';
  A built, minified version of the Calling SDK is also provided. It can be accessed as mentioned below:
 
 ```javascript
-<script src="../calling.min.js"></script>
+<script src="https://unpkg.com/webex@3.0.0-next.0/umd/calling.min.js"></script>
 ```
-
-// TODO: Add the location of the published calling SDK
 
 Initialize Calling SDK
 ----------------------
