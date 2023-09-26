@@ -113,21 +113,28 @@ const callingConfig = {
 
 // Create Calling object
 
-const calling  = new Calling({webexConfig, callingConfig});
+const calling  = Calling.init({webexConfig, callingConfig});
 let callingClient;
 calling.on("ready", () => {
     calling.register().then(() => {
-        let callingClient = calling.callingClient;
-        callingClient.register();	
+        callingClient = calling.callingClient;	
     });
 });
 
+// Get Line object from callingClient. Currently, only a single
+// line is supported in the Calling package
 
-// Listen to the registered event from callingClient
+const line = callingClient.getLines()[0];
 
-callingClient.on("callingClient:registered", () => {
-    console.log("Device registered");
+// Listen to the registered event from line
+
+line.on("registered", (lineInfo) => {
+    console.log("Line information: ", lineInfo);
 });
+
+
+line.register();
+
 ```
 
 **Note**: Client objects will be created based on calling configuration inside Calling instance.
@@ -214,39 +221,14 @@ Public attribute?
  | String | No | Yes |
 | 2.a. | domain | Identifies which service is using Calling SDK | String | Yes | Yes |
 | 2.b. | indicator |   
- | String | No | No |
-
-
+| String | No | No |
 | 3.  | logger | Logger Configuration | Object |   
- |   
- |
+|   
+|
 
 ### Logger Configuration
 
-| 
-[S.no](http://S.no)
-
- | 
-
-Attribute
-
- | 
-
-Description
-
- | 
-
-Data type
-
- | 
-
-Default attribute?
-
- | 
-
-Public attribute?
-
- |
+| [S.no](http://S.no)| Attribute | Description | Data type | Default attribute? | Public attribute?|
 | --- | --- | --- | --- | --- | --- |
 | 1. | level | Maximum log level that should be printed to the console. One of `silent|error|warn|log|info|debug|trace` | String |   
  | YES |
