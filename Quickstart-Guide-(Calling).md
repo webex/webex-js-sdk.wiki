@@ -85,7 +85,7 @@ const webexConfig = {
       dss: {},
     },
     credentials: {
-      access_token: tokenElm.value
+      access_token: "access_token"
     }
   };
 
@@ -101,11 +101,11 @@ const callingConfig = {
   },
   callingClientConfig: {
     logger: {
-      level: 'info' <—
+      level: 'info'
     },
   },
   logger: {
-    level: 'info' <--
+    level: 'info'
   }
 }  
 
