@@ -154,29 +154,55 @@ const call = line.makeCall({
   });
 ```
 As you navigate through the intricacies of initiating and managing calls, it's vital to note that the `Call` object is not just a static entity but a dynamic one, emitting various events during the course of a call. By actively listening to these events, developers can gain insights into the different transitions and states that a call might enter, be it ringing, connected, or ended. Monitoring these events allows for a more responsive and intuitive user experience, as your application can adjust in real-time based on the call's status. For instance, you might update the user interface to reflect when a call is on hold or when the other party has picked up. Incorporating this event-driven approach will ensure a robust and interactive calling experience for your users.
-```
-  call.on('progress', (correlationId) => {
-    console.log('Call is ringing at the remote end');
-  });
-  call.on('connect', (correlationId) => {
-    console.log('Call has been answered');
-  });
-  call.on('established', (correlationId) => {
-    console.log('Call is now established. Media flows both ways');
-  });
-  call.on('disconnect', (correlationId) => {
-   console.log('Call has been disconnected');
-  });
+```javascript
+call.on('progress', (correlationId) => {
+  console.log('Call is ringing at the remote end');
+});
 
-  call.on('remote_media', (track) => {
-    // Remote media information received on the SDK. This is relayed to the
-    // application using the remote_media event
-    document.getElementById('remote-audio').srcObject = new MediaStream([track]);
-  });
+call.on('connect', (correlationId) => {
+  console.log('Call has been answered');
+});
+
+call.on('established', (correlationId) => {
+  console.log('Call is now established. Media flows both ways');
+});
+
+call.on('disconnect', (correlationId) => {
+  console.log('Call has been disconnected');
+});
+
+call.on('remote_media', (track) => {
+  // Remote media information received on the SDK. This is relayed to the
+  // application using the remote_media event
+  document.getElementById('remote-audio').srcObject = new MediaStream([track]);
+});
 ```
+
 With the `Call` object ready, you can then utilize the `dial` method, incorporating the previously acquired microphone stream. This method combines the audio input with the call initiation, facilitating a communication link to your desired destination. This guide elucidates each step, providing you with a clear path to efficiently manage and initiate outgoing calls.
+```javascript
+await call.dial(localAudioStream);
 ```
-  await call.dial(localAudioStream);
+
+Handling incoming calls requires a similar approach. The first step involves listening for the incoming call event on the `Line`. This event signals the arrival of an incoming call and provides the initial alert to the application. Once this event is detected and an incoming call is acknowledged, the focus shifts to the `Call` object. Here, similar to outgoing calls, developers should actively listen to the set of events emitted by the `Call` object. These events provide real-time updates about the call's status, such as whether it's been answered, or disconnected. Once these listeners are ready, you can call the `answer` method to answer the call.
+
+```javascript
+let incomingCall;
+
+line.on("incoming_call", (incomingCall) => {
+    console.log('Incoming call arrived. Call information', incomingCall);
+});
+
+incomingCall.on('disconnect', (correlationId) => {
+  console.log('Call has been disconnected');
+});
+
+incomingCall.on('remote_media', (track) => {
+  // Remote media information received on the SDK. This is relayed to the
+  // application using the remote_media event
+  document.getElementById('remote-audio').srcObject = new MediaStream([track]);
+});
+
+incomingCall.answer();
 ```
 
 **Note**: Client objects will be created based on calling configuration inside Calling instance.
@@ -218,30 +244,7 @@ Following tables cover different configuration attributes present inside calling
 
 ### Client Configuration
 
-| 
-[S.no](http://S.no)
-
- | 
-
-Attribute
-
- | 
-
-Description
-
- | 
-
-Data type
-
- | 
-
-Default attribute?
-
- | 
-
-Public attribute?
-
- |
+| [S.no](http://S.no) | Attribute | Description | Data type | Default attribute? | Public attribute? |
 | --- | --- | --- | --- | --- | --- |
 | 1. | calling | Toggles the availability of the callingClient module  | Boolean | No | YES |
 | 2. | contact | Toggles the availability of the contactClient module | Boolean | No | YES |
@@ -255,25 +258,19 @@ Public attribute?
 
 | [S.no](http://S.no)| Attribute | Description | Data type | Default attribute? | Public attribute? |
 | --- | --- | --- | --- | --- | --- |
-| 1. | discovery |   
- | Object | No | Yes |
+| 1. | discovery |    | Object | No | Yes |
 | 1.a. | country | Country from where the device registration is triggered | String | No | Yes |
 | 1.b. | region | Region from where the device registration is triggered | String | No | Yes |
-| 2. | serviceIndicator |   
- | String | No | Yes |
+| 2. | serviceIndicator |    | String | No | Yes |
 | 2.a. | domain | Identifies which service is using Calling SDK | String | Yes | Yes |
-| 2.b. | indicator |   
-| String | No | No |
-| 3.  | logger | Logger Configuration | Object |   
-|   
-|
+| 2.b. | indicator |   | String | No | No |
+| 3.  | logger | Logger Configuration | Object |   |   |
 
 ### Logger Configuration
 
 | [S.no](http://S.no)| Attribute | Description | Data type | Default attribute? | Public attribute?|
 | --- | --- | --- | --- | --- | --- |
-| 1. | level | Maximum log level that should be printed to the console. One of `silent|error|warn|log|info|debug|trace` | String |   
- | YES |
+| 1. | level | Maximum log level that should be printed to the console. One of `silent|error|warn|log|info|debug|trace` | String |    | YES |
 
   
 
