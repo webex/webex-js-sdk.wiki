@@ -5,6 +5,8 @@
 *   [Initialize Calling SDK](#initialize-calling-sdk)
     *   [Option 1](#option-1)
     *   [Option 2](#option-2)
+*   [Authorize with Webex Calling](#authorize-with-webex-calling)
+*   [Calls](#calls)
 *   [Calling Configuration](#calling-configuration)
     *   [Client Configuration](#client-configuration)
     *   [Calling Client Configuration](#calling-client-configuration)
@@ -118,11 +120,17 @@ calling.on("ready", () => {
         callingClient = calling.callingClient;	
     });
 });
+```
 
+Authorize with Webex Calling
+----------------------------
+Initiating the authorization process with Webex Calling is the first step to harness the communication capabilities of the SDK. Before diving into call operations, you must first obtain the `Line` object from the `CallingClient`. Once you have the `Line` object in hand, you can easily invoke the `line.register()` function to create a device, laying the groundwork for initiating and managing voice calls. Before triggering the register method, however, it's crucial to listen for the "registered" event to ensure the device is successfully registered and ready for operations. This section will guide you through these steps.
+
+```javascript
 // Get Line object from callingClient. Currently, only a single
 // line is supported in the Calling package
 
-const line = callingClient.getLines()[0];
+const line = Object.values(callingClient.getLines())[0];
 
 // Listen to the registered event from line
 
@@ -130,9 +138,45 @@ line.on("registered", (lineInfo) => {
     console.log("Line information: ", lineInfo);
 });
 
-
 line.register();
+```
 
+Calls
+-----
+Starting an outgoing call to a designated destination involves a sequence of steps. Initially, capturing the microphone stream is paramount; this step ensures your application is set to transmit voice. Once the microphone stream is in place, you'll need to create the `Call` object from the `Line`. 
+
+```javascript
+const localAudioStream  = await Calling.createMicrophoneStream({audio: true});
+
+const call = line.makeCall({
+    type: 'uri',
+    address: 'destination',
+  });
+```
+As you navigate through the intricacies of initiating and managing calls, it's vital to note that the `Call` object is not just a static entity but a dynamic one, emitting various events during the course of a call. By actively listening to these events, developers can gain insights into the different transitions and states that a call might enter, be it ringing, connected, or ended. Monitoring these events allows for a more responsive and intuitive user experience, as your application can adjust in real-time based on the call's status. For instance, you might update the user interface to reflect when a call is on hold or when the other party has picked up. Incorporating this event-driven approach will ensure a robust and interactive calling experience for your users.
+```
+  call.on('progress', (correlationId) => {
+    console.log('Call is ringing at the remote end');
+  });
+  call.on('connect', (correlationId) => {
+    console.log('Call has been answered');
+  });
+  call.on('established', (correlationId) => {
+    console.log('Call is now established. Media flows both ways');
+  });
+  call.on('disconnect', (correlationId) => {
+   console.log('Call has been disconnected');
+  });
+
+  call.on('remote_media', (track) => {
+    // Remote media information received on the SDK. This is relayed to the
+    // application using the remote_media event
+    document.getElementById('remote-audio').srcObject = new MediaStream([track]);
+  });
+```
+With the `Call` object ready, you can then utilize the `dial` method, incorporating the previously acquired microphone stream. This method combines the audio input with the call initiation, facilitating a communication link to your desired destination. This guide elucidates each step, providing you with a clear path to efficiently manage and initiate outgoing calls.
+```
+  await call.dial(localAudioStream);
 ```
 
 **Note**: Client objects will be created based on calling configuration inside Calling instance.
