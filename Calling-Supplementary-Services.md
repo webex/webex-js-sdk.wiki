@@ -16,7 +16,7 @@
 <td>void</td></tr></tbody></table>
 <p class="auto-cursor-target"><br /></p>
 
-```
+```js
 // Assuming the call(inbound/outbound) is already established and we have the call instance.
 
 call.doHoldResume() // call is put on hold
@@ -27,7 +27,7 @@ call.doHoldResume() // call is resumed
 <p class="auto-cursor-target">Post this listen for events on the call object to track the further progress of the call.</p>
 <p class="auto-cursor-target">If hold action is successful Calling SDK emits a 'held' event. We can listen to this event on the call object.</p>
 
-```
+```js
 call.on("held",  (callId: CallId) => {
     // Add code to handle successful hold
 }); 
@@ -35,21 +35,21 @@ call.on("held",  (callId: CallId) => {
 
 <p class="auto-cursor-target">If hold action is not successful Calling SDK emits a 'hold_error' <ac:inline-comment-marker ac:ref="43099033-1a7b-49d2-ae04-6cf96f885a12">event</ac:inline-comment-marker>. We can listen to this event on the call object.</p>
 
-```
+```js
 call.on("hold_error", (error: CallError) => {
     // Add code to handle hold error
 });
 ```
 <p class="auto-cursor-target">If resume action is successful Calling SDK emits a 'resumed' event. We can listen to this event on the call object.</p>
 
-```
+```js
 call.on("resumed",  (callId: CallId) => {
     // Add code to handle successful resume
 });
 ```
 <p class="auto-cursor-target">if resume action is not successful Calling SDK emits a 'resume_error' event. We can listen to this event on the call object.</p>
 
-```
+```js
 call.on("resume_error", (error: CallError) => {
     // Add code to handle resume error
 }); 
@@ -104,7 +104,7 @@ call.on("resume_error", (error: CallError) => {
 <p>Blind transfer involves transferring a call to a destination without first consulting with the new user, to whom we are transferring the call to. <ac:inline-comment-marker ac:ref="ade6842f-07bf-45c1-912f-0297582f89b6">To initiate a blind transfer we need to set the transferType to 'BLIND' and provide the transferTarget. For blind transfer transferTarget is a mandatory argument, if not provided transfer will fail. transferCallId is not required for blind transfer.</ac:inline-comment-marker></p>
 <p><br /></p>
 
-```
+```js
 const call = line.makeCall()
 const destination = '123456789'
 call.completeTransfer(TransferType.BLIND, undefined, destination); // Note: transferCallId is used for consult transfer, should be undefined for blind transfer
@@ -123,7 +123,7 @@ call.completeTransfer(TransferType.BLIND, undefined, destination); // Note: tran
 <li>If the transfer is successful, UserA and UserC will be on a call and UserB will get disconnected from both the calls.</li></ol>
 <p><br /></p>
 
-```
+```js
 //callAB -> call between UserA and UserB
 //callBC -> call between UserB and UserC
 
@@ -142,7 +142,7 @@ callAB.completeTransfer(TransferType.CONSULT, CallBC.getCallId())
 
 <p class="auto-cursor-target">If transfer is not successful Calling SDK emits a 'transfer_error' event. We can listen to this event on the call object.</p>
 
-```
+```js
 call.on("transfer_error", (error: CallError) => {
     // Add code to handle transfer error
 }); 
