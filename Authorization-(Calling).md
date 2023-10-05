@@ -10,8 +10,8 @@
         *   [Deregistering a device](#deregistering-a-device)
         *   [How to know if the device de-registration was successful?](#how-to-know-if-the-device-de-registration-was-successful)
     *   [Other Device Registration related events](#other-device-registration-related-events)
-        *   [The connecting event](#the-connecting-event)
-        *   [The error event](#the-error-event)
+        *   [The "Connecting" event](#the-connecting-event)
+        *   [The "Error" event](#the-error-event)
 
 ## Introduction
 
@@ -140,7 +140,7 @@ With the help of this event, one can know the successful deregistration of the d
 Other Device Registration related events
 ----------------------------------------
 
-### The connecting event
+### The "Connecting" event
 
 By listening to this event, the app can know the status of the line whether it's connecting or not once the registration call is made. 
 
@@ -152,7 +152,7 @@ line.on('connecting', () => {
 
 This event does not have any payload. If the event listener is triggered, it means the line is connecting.
 
-### The error event
+### The "Error" event
 
 By listening to this event, the app can know the status of the line and whether an error has occurred during the registration process.
 
@@ -178,4 +178,29 @@ This event would be received with an error payload. If this event listener is tr
 
 Pseudocode for line registration implementation from the application side:
 
- [![](rest/documentConversion/latest/conversion/thumbnail/389528804/1)](/conf/download/attachments/382671232/registration_pseudocode.txt?version=1&modificationDate=1690561617472&api=v2)
+```
+let callingClient;
+let lines;
+const calling = new Calling(webexConfig, callingConfig);
+calling.on(“calling:ready”, () => {
+    calling.register().then(() => {
+        callingClient = calling.callingClient;
+        lines = callingClient.getLines();
+    });
+});
+{lines.map((line: ILine) => (
+    <RegisterLines line={line} />
+))};
+const RegisterLines: React.FunctionComponent<> = ({line}) => {
+    useEffect(() => {
+        line.register();
+        line.on(“line:registered”, handleRegisterSuccess);
+        line.on(“line:connecting”, handleRegisterInProgress);
+        line.on(“line:unregistered”, handleUnregister);
+        line.on(“line:incoming_call”, handleIncomingCall);
+        line.on(“line:error”, handleLineError);}, 
+    [line]);
+    return <div />
+}
+export default RegisterLines;
+```
