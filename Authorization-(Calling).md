@@ -62,7 +62,7 @@ const lines = callingClient.getLines();
 
 This `lines` would be an object with keys being the `lineId` of each line and values being the line Objects themselves.
 
-(**Note -** Please refer to [the getting started documentation](https://confluence-eng-gpk2.cisco.com/conf/x/8XOcFg) to know the creation & initialization of the Calling object. The above is just a pseudocode to indicate `callingClient` would be part of the main `calling` object)
+(**Note -** Please refer to [the getting started documentation](https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide-(Calling)) to know the creation & initialization of the Calling object. The above is just a pseudocode to indicate `callingClient` would be part of the main `calling` object)
 
 Each of the line objects would contain various information as listed below,
 
