@@ -1,6 +1,6 @@
 # Introduction
 
-This document helps in understanding the various call settings that are available in the Calling SDK. Calling SDK consists of various modules which are created at the time of its initialization, CallSettingsClient is one of these modules. Refer to the [Getting Started documentation](https://confluence-eng-gpk2.cisco.com/conf/x/8XOcFg) to understand how calling instance is created and different modules are instantiated. 
+This document helps in understanding the various call settings that are available in the Calling SDK. Calling SDK consists of various modules which are created at the time of its initialization, CallSettingsClient is one of these modules. Refer to the [Getting Started documentation](https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide-(Calling)) to understand how calling instance is created and different modules are instantiated. 
 
 CallSettingsClient allows to fetch and update user-specific settings for the following features:
 
