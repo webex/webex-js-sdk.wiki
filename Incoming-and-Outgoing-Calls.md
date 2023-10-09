@@ -1,5 +1,5 @@
-*   [Introduction](#WebSDKWiki|Inbound/OutboundCalls-Introduction)
-*   [Call Object](#WebSDKWiki|Inbound/OutboundCalls-CallObject)
+*   [Introduction](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#introduction)
+*   [Call Object](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#)
     *   [Call Methods](#WebSDKWiki|Inbound/OutboundCalls-CallMethods)
     *   [Call Events](#WebSDKWiki|Inbound/OutboundCalls-CallEvents)
 *   [Inbound Calls](#WebSDKWiki|Inbound/OutboundCalls-InboundCalls)
@@ -14,7 +14,7 @@
 Introduction
 ------------
 
-CallingClient module in Calling SDK provides inbound and outbound call functionality on registered lines. For every call, a call instance is created and then used to dial the call, listen for events. This document covers how we obtain the call instance and use it in inbound/outbound calls.
+CallingClient module in Calling SDK provides inbound and outbound call functionality on registered lines. A call instance is created for every call and then used to dial the call and listen for events. This document covers how we obtain the call instance and use it in inbound/outbound calls.
 
 Call Object
 -----------
