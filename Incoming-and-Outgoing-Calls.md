@@ -55,10 +55,6 @@ call_error | An error has occurred in the call | Error object (CallError)
 hold_error | An error has occurred while placing call on hold
 resume_error | An error has occurred while placing call on resume
 transfer_error | An error has occurred while transferring the call
-
-
-Error object (CallError)
-
   
 
 Inbound Calls
