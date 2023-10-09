@@ -40,15 +40,24 @@ completeTransfer | Initiates a transfer towards a target (Phase 2) | void | Publ
 
 #### Call Events
 
+Event | Description | Payload
+-- | -- | --
+incoming_call | Incoming call is received | Call Object (ICall)
+caller_id | Remote end calling information determined | CallId
+progress | Remote end is ringing or has provided a cut-through
+connect | The remote end has answered the call
+established | Two-way media has now been established
+remote_media | Remote media track received. Use this to play out remote media on client
+disconnect | Remote end has disconnected the call
+held | Remote end has been put on hold successfully
+resumed | Remote end has been put on hold successfully
+call_error | An error has occurred in the call | Error object (CallError)
+hold_error | An error has occurred while placing call on hold
+resume_error | An error has occurred while placing call on resume
+transfer_error | An error has occurred while transferring the call
 
-  
 
 Error object (CallError)
-
- |
-| hold\_error | An error has occurred while placing call on hold |
-| resume\_error | An error has occurred while placing call on resume |
-| transfer\_error | An error has occurred while transferring the call |
 
   
 
