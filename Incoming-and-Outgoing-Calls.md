@@ -19,10 +19,9 @@ CallingClient module in Calling SDK provides inbound and outbound call functiona
 
 Call Object
 -----------
+After the lines have been registered, you can utilize call functionality on any of these registered lines. To initiate a call, you can use the makeCall method when invoked on a specific line. When an inbound call is received by the client from Webex Calling, the Calling SDK dispatches an event, and within the event payload, a call instance is returned.
 
-Once the lines are registered, call functionality is available on any of the lines. Use the **makeCall** method is invoked on a line. For inbound call, when the client receives a call from Webex Calling, a call instance is returned within the payload of an event from the Calling SDK.
-
-The call instance provided by the Calling SDK is of type **ICall**. A call instance provides a variety of methods to the developer that take specific actions and move the call through various states.
+This call instance, provided by the Calling SDK, is of type **ICall**. It equips developers with a range of methods that enable them to perform specific actions and manage the call as it progresses through various states.
 
   
 #### Call Methods
@@ -44,13 +43,13 @@ Event | Description | Payload
 -- | -- | --
 incoming_call | Incoming call is received | Call Object (ICall)
 caller_id | Remote end calling information determined | CallId
-progress | Remote end is ringing or has provided a cut-through
-connect | The remote end has answered the call
-established | Two-way media has now been established
-remote_media | Remote media track received. Use this to play out remote media on client | MediaStreamTrack
-disconnect | Remote end has disconnected the call
-held | Remote end has been put on hold successfully
-resumed | Remote end has been put on hold successfully
+progress | Remote end is ringing or has provided a cut-through | CorrelationId(string)
+connect | The remote end has answered the call | CorrelationId(string)
+established | Two-way media has now been established | CorrelationId(string)
+remote_media | Remote media track received. Use this to play out remote media on client | Track object(MediaStreamTrack)
+disconnect | Remote end has disconnected the call | CorrelationId(string)
+held | Remote end has been put on hold successfully | CorrelationId(string)
+resumed | Remote end has been put on hold successfully | CorrelationId(string)
 call_error | An error has occurred in the call | Error object (CallError)
 hold_error | An error has occurred while placing call on hold | Error object (CallError)
 resume_error | An error has occurred while placing call on resume | Error object (CallError)
@@ -73,7 +72,7 @@ line.on("incoming_call", (call: ICall) => {
 Once the call is received at the application, we can use answer API available in Calling SDK to answer the call. API requires localAudioTrack to be passed. 
 
 ```java
-call.answer({localAudioTrack});
+call.answer({localAudioStream});
 ```
 
 Once the call is answered from the application side, listen for additional events received on call instance like remote media, call disconnect, caller ID update etc. More details on the events can be found in the Call Events section.
@@ -100,7 +99,7 @@ Trigger the dial() API available in SDK using that call instance to initiate the
   
 
 ```java
-call.dial({localAudioTrack});
+call.dial({localAudioStream});
 ```
 
 Post that listen for events on call object to track the further progress of the call and establish 2-way audio.
