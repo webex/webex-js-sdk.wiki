@@ -1,6 +1,3 @@
-
-/\*<!\[CDATA\[\*/ div.rbtoc1696826266785 {padding: 0px;} div.rbtoc1696826266785 ul {list-style: disc;margin-left: 0px;} div.rbtoc1696826266785 li {margin-left: 0px;padding-left: 0px;} /\*\]\]>\*/
-
 *   [Introduction](#WebSDKWiki|Inbound/OutboundCalls-Introduction)
 *   [Call Object](#WebSDKWiki|Inbound/OutboundCalls-CallObject)
     *   [Call Methods](#WebSDKWiki|Inbound/OutboundCalls-CallMethods)
