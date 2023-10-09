@@ -37,31 +37,9 @@ mute | Mutes the local track of this call instance | void | Public
 doHoldResume | Places the remote end of this call on hold/resume the call based on the current state of the call | void | Public
 completeTransfer | Initiates a transfer towards a target (Phase 2) | void | Public
 
-<p><br /></p></body></html>
 
 #### Call Events
 
-| Event | Description | Payload |
-| --- | --- | --- |
-| incoming\_call | Incoming call is received | Call Object (ICall) |
-| caller\_id | Remote end calling information determined | 
-  
-
-  
-
-             CallId
-
- |
-| progress | Remote end is ringing or has provided a cut-through |
-| connect | The remote end has answered the call |
-| established | Two-way media has now been established |
-| remote\_media | Remote media track received. Use this to play out remote media on client |
-| disconnect | Remote end has disconnected the call |
-| held | Remote end has been put on hold successfully |
-| resumed | Remote end has been put on hold successfully |
-| call\_error | An error has occurred in the call | 
-
-  
 
   
 
