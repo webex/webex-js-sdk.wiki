@@ -7,9 +7,9 @@
 *   [Call Disconnect](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#call-disconnect)
 *   [Error Handling](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#error-handling)
 *   [Call related public APIs](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#call-related-public-apis)
-    *   [getCall()](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#getcall())
-    *   [getConnectedCall()](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#getconnectedcall())
-    *   [getActiveCalls()](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#getactivecalls())
+    *   [getCall()](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#getcall)
+    *   [getConnectedCall()](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#getconnectedcall)
+    *   [getActiveCalls()](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#getactivecalls)
 
 
 Introduction
