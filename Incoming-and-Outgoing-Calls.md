@@ -24,7 +24,6 @@ Once the lines are registered, call functionality is available on any of the lin
 The call instance provided by the Calling SDK is of type **ICall**. A call instance provides a variety of methods to the developer that take specific actions and move the call through various states.
 
   
-
 #### Call Methods
 
 Method | Description | Returns | Visibility
@@ -52,9 +51,9 @@ disconnect | Remote end has disconnected the call
 held | Remote end has been put on hold successfully
 resumed | Remote end has been put on hold successfully
 call_error | An error has occurred in the call | Error object (CallError)
-hold_error | An error has occurred while placing call on hold
-resume_error | An error has occurred while placing call on resume
-transfer_error | An error has occurred while transferring the call
+hold_error | An error has occurred while placing call on hold | Error object (CallError)
+resume_error | An error has occurred while placing call on resume | Error object (CallError)
+transfer_error | An error has occurred while transferring the call | Error object (CallError)
   
 
 Inbound Calls
@@ -76,7 +75,7 @@ Once the call is received at the application, we can use answer API available in
 call.answer({localAudioTrack});
 ```
 
-Once the call is answered from the application side, listen for additional events received on call instance like remote media, call disconnect, caller ID update etc. More details on the events can be found in the Call Events section: [Call Events](https://confluence-eng-gpk2.cisco.com/conf/pages/viewpage.action?pageId=386033589#id-(Draft)WebSDKWiki|Inbound/OutboundCalls-CallEvents)
+Once the call is answered from the application side, listen for additional events received on call instance like remote media, call disconnect, caller ID update etc. More details on the events can be found in the Call Events section.
 
 ```java
 call.on("remote_media", (track: MediaStreamTrack) => {
