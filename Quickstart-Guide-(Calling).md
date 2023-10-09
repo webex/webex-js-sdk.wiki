@@ -32,7 +32,7 @@ yarn add @webex/calling
 ```
 
 ```javascript
-import Calling from '@webex/calling';
+import Calling from '@webex';
 ```
 
 ### CDN
@@ -55,7 +55,7 @@ To initialize Calling SDK, either a Webex object or Webex configuration is requi
 3.  Pass Webex object and calling configuration as arguments and create new Calling instance which will initialize different client modules that it offers. (Refer to the table in the [Calling Configuration](#WebSDKWiki|GettingStartedwiththePublicCallingSDK-CallingConfiguration) section to identify Calling Configuration attributes)
 
 ```javascript
-const calling  = new Calling(webex, callingConfig);
+const calling  = await Calling.init({webex, callingConfig});
 ```
 
 ##### Option 2
@@ -113,7 +113,7 @@ const callingConfig = {
 
 // Create Calling object
 
-const calling  = Calling.init({webexConfig, callingConfig});
+const calling  = await Calling.init({webexConfig, callingConfig});
 let callingClient;
 calling.on("ready", () => {
     calling.register().then(() => {
