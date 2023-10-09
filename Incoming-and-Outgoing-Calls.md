@@ -4,8 +4,8 @@
     *   [Call Events](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#call-events)
 *   [Inbound Calls](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#inbound-calls)
 *   [Outbound Calls](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#outbound-calls)
-*   [Call Disconnect](#WebSDKWiki|Inbound/OutboundCalls-CallDisconnect)
-*   [Error Handling](#WebSDKWiki|Inbound/OutboundCalls-ErrorHandling)
+*   [Call Disconnect](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#call-disconnect)
+*   [Error Handling](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#error-handling)
 *   [Call related public APIs](#WebSDKWiki|Inbound/OutboundCalls-CallrelatedpublicAPIs)
     *   [getCall()](#WebSDKWiki|Inbound/OutboundCalls-getCall())
     *   [getConnectedCall()](#WebSDKWiki|Inbound/OutboundCalls-getConnectedCall())
@@ -65,7 +65,7 @@ In order to receive incoming calls, listen for incoming call event on the line.�
 
 ```java
 line.on("incoming_call", (call: ICall) => {
-	//  Call object received. Store this object and listen for events on the call
+    //  Call object received. Store this object and listen for events on the call
 });
 ```
 
@@ -79,7 +79,7 @@ Once the call is answered from the application side, listen for additional event
 
 ```java
 call.on("remote_media", (track: MediaStreamTrack) => {
-	// store remote audio received and use it to open media channel 2-way
+    // store remote audio received and use it to open media channel 2-way
 });
 ```
 
@@ -108,19 +108,19 @@ Post that listen for events on call object to track the further progress of the 
 
 ```java
 call.on("progress", (correlationId: string) => {
-	// Process call progress, this event indicates that call is ringing on called party side
+    // Process call progress, this event indicates that call is ringing on called party side
 });
 ```
 
 ```java
 call.on("connect", (correlationId: string) => {
-	// Process connect event, this is received when call has been answered from the called party side
+    // Process connect event, this is received when call has been answered from the called party side
 });
 ```
 
 ```java
 call.on("remote_media", (track: MediaStreamTrack) => {
-	// Add code to store remote audio received and use it to open media channel 2-way
+    // Add code to store remote audio received and use it to open media channel 2-way
 });
 ```
 
@@ -159,7 +159,7 @@ Calls will occasionally experience errors. An error event is emitted by the call
 
 ```java
 call.on("call_error", (callError: CallError) => {
-	// Handle the error received for the ongoing call
+    // Handle the error received for the ongoing call
 });
 ```
 
@@ -243,7 +243,7 @@ Example for key-value pair which is returned by the above mentioned API:
 {
     "ca3a511e-81b4-3155-ab47-ff7bd8c0c189": [
         {
-            callId: "ce8badee-04cc-463f-a5cf-738b51157165",
+            callId: "ce8badee-04cc-463f-a5cf-738b51157165",
             callerInfo: {}
             connected: true,
             correlationId: "0fa25099-01f0-44bc-b988-230c6ba2d25f",
