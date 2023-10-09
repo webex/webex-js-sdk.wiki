@@ -35,7 +35,7 @@ end | Ends an ongoing call | void | Public
 sendDigit | Sends a DTMF digit on an established call | void | Public
 mute | Mutes the local track of this call instance | void | Public
 doHoldResume | Places the remote end of this call on hold/resume the call based on the current state of the call | void | Public
-completeTransfer | Initiates a transfer towards a target (Phase 2) | void | Public
+completeTransfer | Initiates a transfer towards a target | void | Public
 
 
 #### Call Events
