@@ -47,7 +47,7 @@ caller_id | Remote end calling information determined | CallId
 progress | Remote end is ringing or has provided a cut-through
 connect | The remote end has answered the call
 established | Two-way media has now been established
-remote_media | Remote media track received. Use this to play out remote media on client
+remote_media | Remote media track received. Use this to play out remote media on client | MediaStreamTrack
 disconnect | Remote end has disconnected the call
 held | Remote end has been put on hold successfully
 resumed | Remote end has been put on hold successfully
