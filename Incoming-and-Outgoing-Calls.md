@@ -143,7 +143,7 @@ Refer to the below examples:
     });
     ```
     
-2.  Caller triggers end() API available to initiate disconnect the call.
+2.  Developer triggers end() API available to initiate disconnect the call.
     
     ```java
     call.end();
@@ -165,9 +165,9 @@ call.on("call_error", (callError: CallError) => {
 
 CallError object contains the following members:
 
-*   message - Description of error in the callingClient
-*   type - Type of error in the callingClient. This error can be either call control error or media error.
-*   correlationId - Correlation ID of the call that faced the issue
+*   message - Description of error in the call.
+*   type - Type of error in the call. This error can be either call control error or media error.
+*   correlationId - Correlation ID of the call that faced the issue.
 
   
 
