@@ -242,68 +242,66 @@ Example for key-value pair which is returned by the above mentioned API:
 ```json
 {
     "ca3a511e-81b4-3155-ab47-ff7bd8c0c189": [
-        {
-            callId: "ce8badee-04cc-463f-a5cf-738b51157165",
-            callerInfo: {}
-            connected: true,
-            correlationId: "0fa25099-01f0-44bc-b988-230c6ba2d25f",
-            destination: {
-                type: 'uri',
-                address: 'tel:5954'
-            },
-            deviceId: "ca3a511e-81b4-3155-ab47-ff7bd8c0c189",
-            direction: "outbound",
-            earlyMedia: false,
-            held: true,
-            mobiusUrl: "https://mobius.aintm-m-5.int.infra.webex.com/api/v1/calling/web/",
-            muted: false,
-            origin: {
-                type: "uri",
-                address: "sip:alice@wonderland.com"
-            }, 
-        },
-        {
-            callId: "ce8badee-04cc-463f-a5cf-738b51157165",
-            callerInfo: {}
-            connected: false,
-            correlationId: "0fa25099-01f0-44bc-b988-230c6ba2d25f",
-            destination: {
-                type: 'uri',
-                address: 'tel:5954'
-            },
-            deviceId: "ca3a511e-81b4-3155-ab47-ff7bd8c0c189",
-            direction: "inbound",
-            earlyMedia: false,
-            held: false,
-            mobiusUrl: "https://mobius.aintm-m-5.int.infra.webex.com/api/v1/calling/web/",
-            muted: false,
-            origin: {
-                type: "uri",
-                address: "sip:alice@wonderland.com"
-            }, 
-        },
-    ],
+     {
+         callId: "ce8badee-04cc-463f-a5cf-738b51157165",
+         callerInfo: {}
+         connected: true,
+         correlationId: "0fa25099-01f0-44bc-b988-230c6ba2d25f",
+         destination: {
+             type: 'uri',
+             address: 'tel:5954'
+         },
+         deviceId: "ca3a511e-81b4-3155-ab47-ff7bd8c0c189",
+         direction: "outbound",
+         earlyMedia: false,
+         held: true,
+         mobiusUrl: "https://mobius.aintm-m-5.int.infra.webex.com/api/v1/calling/web/",
+         muted: false,
+         origin: {
+             type: "uri",
+             address: "sip:alice@wonderland.com"
+         }, 
+     },
+     {
+         callId: "ce8badee-04cc-463f-a5cf-738b51157165",
+         callerInfo: {}
+         connected: false,
+         correlationId: "0fa25099-01f0-44bc-b988-230c6ba2d25f",
+         destination: {
+             type: 'uri',
+             address: 'tel:5954'
+         },
+         deviceId: "ca3a511e-81b4-3155-ab47-ff7bd8c0c189",
+         direction: "inbound",
+         earlyMedia: false,
+         held: false,
+         mobiusUrl: "https://mobius.aintm-m-5.int.infra.webex.com/api/v1/calling/web/",
+         muted: false,
+         origin: {
+             type: "uri",
+             address: "sip:alice@wonderland.com"
+         }, 
+     },],
     "a1cff23f-b3b6-323c-b213-5e12371cfbd6": [
-        {
-            callId: "b951015c-4a93-428e-9c33-91d894807877",
-            callerInfo: {}
-            connected: true,
-            correlationId: "e16dac14-64dc-4317-8be5-8bc807da44eb",
-            destination: {
-                type: 'uri',
-                address: 'tel:5009'
-            },
-            deviceId: "a1cff23f-b3b6-323c-b213-5e12371cfbd6",
-            direction: "outbound",
-            earlyMedia: false,
-            held: false,
-            mobiusUrl: "https://mobius.aintm-m-5.int.infra.webex.com/api/v1/calling/web/",
-            muted: false,
-            origin: {
-                type: "uri",
-                address: "sip:alice@wonderland.com"
-            }, 
-        },
-    ],
+     {
+         callId: "b951015c-4a93-428e-9c33-91d894807877",
+         callerInfo: {}
+         connected: true,
+         correlationId: "e16dac14-64dc-4317-8be5-8bc807da44eb",
+         destination: {
+             type: 'uri',
+             address: 'tel:5009'
+         },
+         deviceId: "a1cff23f-b3b6-323c-b213-5e12371cfbd6",
+         direction: "outbound",
+         earlyMedia: false,
+         held: false,
+         mobiusUrl: "https://mobius.aintm-m-5.int.infra.webex.com/api/v1/calling/web/",
+         muted: false,
+         origin: {
+             type: "uri",
+             address: "sip:alice@wonderland.com"
+         }, 
+    },],
 }    
 ```
