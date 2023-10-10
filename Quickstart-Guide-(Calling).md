@@ -32,7 +32,7 @@ yarn add @webex/calling
 ```
 
 ```javascript
-import Calling from '@webex';
+const Calling = require('webex/calling');
 ```
 
 ### CDN
@@ -40,7 +40,7 @@ import Calling from '@webex';
  A built, minified version of the Calling SDK is also provided. It can be accessed as mentioned below:
 
 ```javascript
-<script src="https://unpkg.com/webex@3.0.0-next.0/umd/calling.min.js"></script>
+<script src="https://unpkg.com/webex@2.59.3-next.6/umd/calling.min.js"></script>
 ```
 
 Initialize Calling SDK
