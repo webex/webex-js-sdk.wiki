@@ -14,6 +14,9 @@ This document talks about **2. ii) Ad-hoc space meeting or the Instant meeting**
 # Prerequisites
 There is only one primary prerequisite. The Unified meetings should be enabled.
 
+From SDK, default values for ```enableUnifiedMeetings``` and ```enableAdhocMeetings``` have been set to true. 
+
+
 ## How to know if Unified Meetings is enabled?
 The Web SDK has the following configuration which should be true if the unified meetings are enabled.
 
