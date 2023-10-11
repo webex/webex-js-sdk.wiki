@@ -1,26 +1,28 @@
 # Introduction
 
-Webex Meeting Center today has three distinct meeting experiences: Personal Meeting Room (PMR), Scheduled Meetings, and Space Meetings. Each of these meeting types has distinct experiences, USM is to consolidate the experiences of Space Meetings with Webex Meetings and meld together the experiences. Get the single meetings experience in Webex App.
+Webex Meeting Center today has three distinct meeting experiences: Personal Meeting Room (PMR), Scheduled Meetings, and Space Meetings. Each of these meeting types has distinct experiences, USM is to consolidate the experiences of Space Meetings with Webex Meetings and meld together the experiences. Get the single meetings experience in the Webex App.
 
 This document explains how to enable USM, how to start an Ad-hoc meeting and also the complete flow for password and captcha support when using Unified Space Meetings is enabled.
 
-# What is an Ad-hoc space meeting?
+# Different types of meetings
 
 In Webex, the meetings can be broadly classified as below,
 
 1. Webex Meetings
     1. **Scheduled Webex Meetings** - In this, the meeting gets created first and then the meeting information like Meeting ID, passcode & unique meeting link is sent to the
 `invitees`
-    2. **PMR (personal meeting room) (aka instant meeting)** - This is a meeting with static URL which can be attached to a meeting schedule as well as sent out as a message for anyone to join
+    2. **PMR (personal meeting room) (aka instant meeting)** - This is a meeting with a static URL which can be attached to a meeting schedule as well as sent out as a message for anyone to join
 2. Space Meetings 
     1. **Scheduled Space Meetings** - In this, the meeting gets created first and then the meeting information like Meeting ID, passcode & meeting link is available to the `members of the space` in Webex
-    2. **Ad-hoc Space Meetings** - This type of meeting can be started from a team space, where the meeting gets started instantly without any pre-scheduled meeting links. Although these meetings are instant and does not have a meeting ID / URL at the time of starting, Webex creates a meeting ID & URL for it which can be obtained via the Meeting Info API.
+    2. **Ad-hoc Space Meetings** - This type of meeting can be started from a team space, where the meeting gets started instantly without any pre-scheduled meeting links. Although these meetings are instant and do not have a meeting ID / URL at the time of starting, Webex creates a meeting ID & URL for it which can be obtained via the Meeting Info API.
 
 This document is about Ad-hoc space meeting or the Instant space meeting. 
 
 # Prerequisites for USM
 
 There is only one primary prerequisite. The Unified meetings should be enabled.
+
+From SDK, default values for ```enableUnifiedMeetings``` and ```enableAdhocMeetings``` have been set to true. 
 
 ## How to know if Unified Meetings is enabled?
 The Web SDK has the following configuration, which should be true if the unified meetings are enabled.
@@ -41,7 +43,7 @@ webex.meetings._toggleUnifiedMeetings(changeState);
 | **Parameters**  | changeState<Boolean (true / false)> |
 | **Returns**  | undefined |
 
-We can also add the config by toggling below values
+We can also add the config by toggling the below values
 ```
 Meetings :{
  experimental: {
@@ -80,7 +82,7 @@ webex.meetings.create(ROOMID);
 | **Returns**  | A promise that gets resolved to give a Meeting object |
 
 # How to join a running Ad-hoc space meeting?
-When an Ad-hoc meeting is already started by someone, Webex creates a meeting for that and appropriate meeting ID / URL is generated, which then can be shared to others who could join through that meeting information.
+When an Ad-hoc meeting is already started by someone, Webex creates a meeting for that and an appropriate meeting ID / URL is generated, which then can be shared with others who could join through that meeting information.
 
 From SDK, the meeting information is available in the Meetings object as mentioned below,
 ```
@@ -91,7 +93,7 @@ These can be tested out from our public [Kitchen Sink app](https://webex.github.
 
 
 # Password and Captcha Support for USM
-As mentioned earlier, one primary prerequisite is unified meetings should be enabled. Please check how to enable unified meeting above.
+As mentioned earlier, one primary prerequisite is unified meetings should be enabled. Please check how to enable the unified meeting above.
 
 In USM, For scheduled Webex meeting, it will require a password only if you are not part of the space.
 
@@ -173,7 +175,7 @@ Code - [@webex/plugin-meetings/src/meeting-info/meeting-info-v2.js](https://git
 
 
 
-All the below error codes returns while getting the meeting info and wbxappapi -
+All the below error codes return while getting the meeting info and wbxappapi -
 
 
 > Error code and a message shown to the developer are depicted as first one in the Error table.
