@@ -13,13 +13,12 @@
     *   [Logger Configuration](#logger-configuration)
 
 
-Introduction
-------------
+# Introduction
+
 
 Welcome to the Quick Start Guide for the Calling module. This guide is designed to provide developers with a concise walkthrough to swiftly set up, authorize, and test the core calling functionalities within the module. By following the sequential flow of this document and integrating the provided code snippets, you'll be able to authenticate your application and initiate your first calls. Whether you're new to Webex's Calling SDK or looking to brush up on the basics, this guide ensures a streamlined experience to get you up and running in no time. Let's dive in!
 
-Importing Calling SDK
----------------------
+# Importing Calling SDK
 
 To import the latest stable version of the Calling SDK one can use NPM or CDN.
 
@@ -32,7 +31,7 @@ yarn add @webex/calling
 ```
 
 ```javascript
-const Calling = require('webex/calling');
+import Calling from 'webex/calling';
 ```
 
 ### CDN
@@ -43,12 +42,11 @@ const Calling = require('webex/calling');
 <script src="https://unpkg.com/webex@2.59.3-next.6/umd/calling.min.js"></script>
 ```
 
-Initialize Calling SDK
-----------------------
+# Initialize Calling SDK
 
 To initialize Calling SDK, either a Webex object or Webex configuration is required.
 
-##### Option 1
+#### Option 1
 
 1.  Initialize Webex object. (Refer to [importing and initializing the Web SDK](https://github.com/webex/webex-js-sdk/wiki/Importing-and-Initializing-the-Web-SDK) to find the steps for this)
 2.  Register with Webex Device Manager (WDM) and establish mercury connection.
@@ -58,7 +56,7 @@ To initialize Calling SDK, either a Webex object or Webex configuration is requi
 const calling  = await Calling.init({webex, callingConfig});
 ```
 
-##### Option 2
+#### Option 2
 
 1.  Pass Webex configuration and calling configuration and create new Calling instance. (Refer to the [attribute section](https://github.com/webex/webex-js-sdk/wiki/Importing-and-Initializing-the-Web-SDK#default-attributes)to identify configuration attributes for Webex Configuration)
 2.  Wait for Calling instance to be ready by listening for the event.
@@ -122,8 +120,8 @@ calling.on("ready", () => {
 });
 ```
 
-Authorize with Webex Calling
-----------------------------
+# Authorize with Webex Calling
+
 Initiating the authorization process with Webex Calling is the first step to harness the communication capabilities of the SDK. Before diving into call operations, you must first obtain the `Line` object from the `CallingClient`. Once you have the `Line` object in hand, you can easily invoke the `line.register()` function to create a device, laying the groundwork for initiating and managing voice calls. Before triggering the register method, however, it's crucial to listen for the "registered" event to ensure the device is successfully registered and ready for operations. This section will guide you through these steps.
 
 ```javascript
@@ -141,8 +139,8 @@ line.on("registered", (lineInfo) => {
 line.register();
 ```
 
-Calls
------
+# Calls
+
 Starting an outgoing call to a designated destination involves a sequence of steps. Initially, capturing the microphone stream is paramount; this step ensures your application is set to transmit voice. Once the microphone stream is in place, you'll need to create the `Call` object from the `Line`. 
 
 ```javascript
@@ -153,7 +151,9 @@ const call = line.makeCall({
     address: 'destination',
   });
 ```
+
 As you navigate through the intricacies of initiating and managing calls, it's vital to note that the `Call` object is not just a static entity but a dynamic one, emitting various events during the course of a call. By actively listening to these events, developers can gain insights into the different transitions and states that a call might enter, be it ringing, connected, or ended. Monitoring these events allows for a more responsive and intuitive user experience, as your application can adjust in real-time based on the call's status. For instance, you might update the user interface to reflect when a call is on hold or when the other party has picked up. Incorporating this event-driven approach will ensure a robust and interactive calling experience for your users.
+
 ```javascript
 call.on('progress', (correlationId) => {
   console.log('Call is ringing at the remote end');
@@ -179,6 +179,7 @@ call.on('remote_media', (track) => {
 ```
 
 With the `Call` object ready, you can then utilize the `dial` method, incorporating the previously acquired microphone stream. This method combines the audio input with the call initiation, facilitating a communication link to your desired destination. This guide elucidates each step, providing you with a clear path to efficiently manage and initiate outgoing calls.
+
 ```javascript
 await call.dial(localAudioStream);
 ```
@@ -207,8 +208,7 @@ incomingCall.answer();
 
 **Note**: Client objects will be created based on calling configuration inside Calling instance.
 
-Calling Configuration
----------------------
+# Calling Configuration
 
 This is the example of calling configuration.
 
@@ -242,7 +242,7 @@ callingConfig: {
 
 Following tables cover different configuration attributes present inside calling configuration.
 
-### Client Configuration
+## Client Configuration
 
 | [S.no](http://S.no) | Attribute | Description | Data type | Default attribute? | Public attribute? |
 | --- | --- | --- | --- | --- | --- |
@@ -254,7 +254,7 @@ Following tables cover different configuration attributes present inside calling
 
   
 
-### Calling Client Configuration
+## Calling Client Configuration
 
 | [S.no](http://S.no)| Attribute | Description | Data type | Default attribute? | Public attribute? |
 | --- | --- | --- | --- | --- | --- |
@@ -266,7 +266,7 @@ Following tables cover different configuration attributes present inside calling
 | 2.b. | indicator |   | String | No | No |
 | 3.  | logger | Logger Configuration | Object |   |   |
 
-### Logger Configuration
+## Logger Configuration
 
 | [S.no](http://S.no)| Attribute | Description | Data type | Default attribute? | Public attribute?|
 | --- | --- | --- | --- | --- | --- |
