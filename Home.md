@@ -28,10 +28,10 @@
 * [Quickstart guide](https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide-(Calling))
 * [Incoming and outgoing calls](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls)
 * [Supplementary services](https://github.com/webex/webex-js-sdk/wiki/Calling-Supplementary-Services)
-* [Voicemail](https://github.com/webex/webex-js-sdk/wiki/Calling-Voicemail)
-* [Contacts](https://github.com/webex/webex-js-sdk/wiki/Calling-Contacts)
+* [Voicemail](https://github.com/webex/webex-js-sdk/wiki/Voicemail)
+* [Contacts](https://github.com/webex/webex-js-sdk/wiki/Contacts)
 * [Call History](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-History)
-* [Call Settings](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-Settings)
+* [Call Settings](https://github.com/webex/webex-js-sdk/wiki/Call-Settings)
 
 
 **Basic Feature**
