@@ -26,7 +26,7 @@
 * [Voicemail](https://github.com/webex/webex-js-sdk/wiki/Voicemail)
 * [Contacts](https://github.com/webex/webex-js-sdk/wiki/Contacts)
 * [Call History](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-History)
-* [Call Settings](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-Settings)
+* [Call Settings](https://github.com/webex/webex-js-sdk/wiki/Call-Settings)
 
 
 **Basic Feature**
