@@ -1,3 +1,24 @@
+* [Introduction](#introduction)
+* [Instantiating the CallSettingsClient](#instantiating-the-callsettingsclient)
+* [Public APIs](#public-apis)
+  * [CallSettingResponse](#callSettingResponse)
+  * [Do no Disturb(DND)](#do-not-disturb-dnd)
+     * [Fetch DND status](#fetch-dnd-status)
+     * [ToggleSetting](#togglesetting)
+     * [Set DND status](#set-dnd-status)
+  * [CallForwarding](#call-forwarding)
+     * [Get call forwarding settings](#get-call-forwarding-settings)
+     * [Get call forward always settings](#get-call-forward-always-settings)
+     * [CallForwardAlwaysSetting](#callforwardalwayssetting)
+     * [Set call forwarding settings](#set-call-forwarding-settings) 
+     * [CallForwardSettting](#callforwardsetting)
+  * [Voicemail](#voicemail)
+     * [Fetch voicemail settings](#fetch-voicemail-settings)
+     * [Set voicemail settings](#set-voicemail-settings)
+     * [VoicemailSetting](#voicemailsetting)
+  * [Call Waiting](#call-waiting)
+     * [Get call waiting settings](#get-call-waiting-settings)
+
 # Introduction
 
 This document helps in understanding the various call settings that are available in the Calling SDK. Calling SDK consists of various modules which are created at the time of its initialization, CallSettingsClient is one of these modules. Refer to the [Getting Started documentation](https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide-(Calling)) to understand how calling instance is created and different modules are instantiated. 
