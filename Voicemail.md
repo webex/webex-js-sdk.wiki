@@ -1,5 +1,3 @@
-/\*<!\[CDATA\[\*/ div.rbtoc1697082296524 {padding: 0px;} div.rbtoc1697082296524 ul {list-style: disc;margin-left: 0px;} div.rbtoc1697082296524 li {margin-left: 0px;padding-left: 0px;} /\*\]\]>\*/
-
 *   [Introduction](#WebSDKWiki|Voicemail-Introduction)
 *   [Initializing the VoicemailClient](#WebSDKWiki|Voicemail-InitializingtheVoicemailClient)
 *   [Voicemail Information API](#WebSDKWiki|Voicemail-VoicemailInformationAPI)
@@ -12,27 +10,24 @@
     *   [Marking Voicemail As Unread](#WebSDKWiki|Voicemail-MarkingVoicemailAsUnread)
     *   [Deleting a Voicemail](#WebSDKWiki|Voicemail-DeletingaVoicemail)
 
-**Introduction**
-----------------
+# Introduction
 
-The Calling SDK consists of various modules which are created at the time of it's initialization. VoicemailClient is one of these modules. Refer to the [Getting Started documentation](https://confluence-eng-gpk2.cisco.com/conf/x/8XOcFg) to understand how calling instance is created and different modules are instantiated. VoicemailClient offers variety of functions which are covered below in this document in detail. 
+
+The `VoicemailClient` is one of these modules. Refer to the [Quickstart guide](https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide-(Calling)) to understand how calling instance is created and different modules are instantiated. `VoicemailClient` offers variety of functions which are covered below in this document in detail. 
 
 The voicemail client instance needs to be initialized in order to fetch the voicemail backend.
 
-Initializing the VoicemailClient 
----------------------------------
+# Initializing the VoicemailClient 
 
-  
 
 ```javascript
    const voicemailClient = calling.voicemailClient; 
    const initResponse = await voicemailClient.init();
 ```
 
-Voicemail Information API
--------------------------
+# Voicemail Information API
 
-### Voicemail Response Object
+## Voicemail Response Object
 
 This is the response type returned by the voicemail client for the various functionalities invoked. 
 
@@ -55,7 +50,7 @@ This is the response type returned by the voicemail client for the various funct
 };
 ```
 
-### **Fetching Voicemail List**
+## Fetching Voicemail List
 
 Retrieves the voicemails present in the voicemail box of the user.
 
@@ -65,12 +60,11 @@ Retrieves the voicemails present in the voicemail box of the user.
 
 <table class="relative-table wrapped confluenceTable" style="width: 56.4384%;"><colgroup><col style="width: 11.6618%;"><col style="width: 88.3382%;"></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd"><p class="auto-cursor-target">options</p><div class="table-wrap"><table class="wrapped confluenceTable"><tbody><tr><th colspan="1" class="confluenceTh">Name</th><th colspan="1" class="confluenceTh">Description</th><th colspan="1" class="confluenceTh">Values</th><th colspan="1" class="confluenceTh">Required</th></tr><tr><td class="confluenceTd">&nbsp;sort</td><td class="confluenceTd">&nbsp;Sorting order of voicemail list (ASC | DESC).<br>&nbsp;</td><td class="confluenceTd"><p><em><strong>String</strong></em></p><div class="table-wrap"><table class="wrapped confluenceTable"><tbody><tr><td class="confluenceTd"><em><strong>ASC</strong></em></td><td class="confluenceTd"><em><strong>DESC</strong></em></td></tr></tbody></table></div></td><td class="confluenceTd">yes</td></tr><tr><td class="confluenceTd">offset</td><td class="confluenceTd"><p>Number of records to skip.</p><p><br></p></td><td class="confluenceTd"><p><em><strong>Number</strong></em></p><p><br></p></td><td class="confluenceTd">yes</td></tr><tr><td class="confluenceTd">offsetLimit</td><td class="confluenceTd">&nbsp;Number of voicemail list to fetch from the offset.<br><br></td><td class="confluenceTd"><p><em><strong>String</strong></em></p></td><td class="confluenceTd">yes</td></tr><tr><td colspan="1" class="confluenceTd">refresh</td><td colspan="1" class="confluenceTd">&nbsp;Refresh the list of voicemails from backend.</td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">yes</td></tr></tbody></table></div></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" colspan="1" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td colspan="1" class="confluenceTd"><span style="color: rgb(0,51,102);"><span class="inline-comment-marker" data-ref="6156e8fb-0fb1-4f2a-98c9-658ece2eebfb"><strong>Promise&lt;VoicemailResponseEvent&gt;</strong></span></span><strong><br></strong></td></tr></tbody></table>
 
-### **Fetching Voicemail Summary**
+## Fetching Voicemail Summary
 
 Fetches the count for various categories of voicemails in the user's mailbox. This API response consists of counts for new voicemails received, new urgent voicemails received, old voicemail and old urgent voicemails.
 
   
-
 ```javascript
   const voicemailSummaryResponse = await voicemailClient.getVoicemailSummary();
 ```
@@ -96,7 +90,7 @@ An example of the response for voicemail Summary
 
   
 
-### **Fetching Voicemail Transcription**
+## Fetching Voicemail Transcription
 
 This API helps in fetching the transcript of a voicemail. The messageID of the voicemail is passed while calling this function.
 
@@ -128,10 +122,9 @@ An example of the response received while fetching the transcript
 
 **Note:** The transcript object will populate the string only when the transcription is complete and READY. FAILURE indicates that the voicemail service was unable to transcribe the voicemail, while PENDING indicates that transcription is in progress. NA indicates that transcription is not enabled for the user's voicemails.
 
-Voicemail Action APIs
----------------------
+# Voicemail Action APIs
 
-### **Marking Voicemail As Read**
+## Marking Voicemail As Read
 
 This API helps in marking the voicemail as Read for the given messageID..
 
@@ -153,7 +146,7 @@ An example of the response while marking a voicemail read.
 };
 ```
 
-### **Marking Voicemail As Unread**
+## **Marking Voicemail As Unread**
 
 This API helps in marking the voicemail as Unread for the given messageID.  
 
@@ -173,7 +166,7 @@ An example of the response received while marking the voicemail unread.
 };
 ```
 
-### **Deleting a** **Voicemail**
+## Deleting a Voicemail
 
  This API helps in deleting the voicemail for the given messageID.
 
@@ -191,7 +184,7 @@ An example of the response received while deleting a voicemail from the user's m
 
 ```javascript
 {
-	statusCode: 200,
+    statusCode: 200,
     data: {},
     message: SUCCESS,
 };
