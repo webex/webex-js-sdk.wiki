@@ -12,3 +12,5 @@ Use the links below to get started.
 * [Calls](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls)
 * [Supplementary Services](https://github.com/webex/webex-js-sdk/wiki/Calling-Supplementary-Services)
 * [Voicemail](https://github.com/webex/webex-js-sdk/wiki/Voicemail)
+* [Contacts](https://github.com/webex/webex-js-sdk/wiki/Contacts)
+* [Call Settings](https://github.com/webex/webex-js-sdk/wiki/Call-Settings)
