@@ -47,10 +47,10 @@ All APIs within the callSettingsClient return a standardized response type known
 
 The "callSettings" object, present in the "data" field, contains a variety of data types, each specific to the API invoked. These data types are as follows:
 
-*   [ToggleSetting](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-Settings#toggleSetting)
-*   [CallForwardSetting](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-Settings#callForwardSetting)
-*   [VoicemailSetting](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-Settings#voicemailSetting)
-*   [CallForwardAlwaysSetting](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-Settings#callForwardAlwaysSetting)
+*   [ToggleSetting](#toggleSetting)
+*   [CallForwardSetting](#callForwardSetting)
+*   [VoicemailSetting](#voicemailSetting)
+*   [CallForwardAlwaysSetting](#callForwardAlwaysSetting)
 
   
 
@@ -73,7 +73,7 @@ DND feature allows users to temporarily disable notifications or incoming commun
 
 #### Fetch DND status
 
-This API serves the purpose of retrieving the Do Not Disturb (DND) setting for a user. By default, DND is disabled for users. However, should a user choose to modify their DND setting, this API will provide the updated value, allowing developers to access the current status of DND for the user.  The API returns the [ToggleSetting](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-Settings#toggleSetting)
+This API serves the purpose of retrieving the Do Not Disturb (DND) setting for a user. By default, DND is disabled for users. However, should a user choose to modify their DND setting, this API will provide the updated value, allowing developers to access the current status of DND for the user.  The API returns the [ToggleSetting](#toggleSetting)
 
   
 
@@ -83,7 +83,7 @@ object in the callSetting object of the response.
 const response = await callSettings.getDoNotDisturbSetting();
 ```
 
-<table class="relative-table wrapped confluenceTable" style="width: 32.533%;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;&nbsp; --</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="https://github.com/webex/webex-js-sdk/wiki/Calling-Call-Settings#callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
+<table class="relative-table wrapped confluenceTable" style="width: 32.533%;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;&nbsp; --</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="#callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
 
 #### ToggleSetting
 
@@ -120,9 +120,9 @@ const response = await callSettings.setDoNotDisturbSetting(true);
 
   
 
-<table class="relative-table wrapped confluenceTable" style="width: 32.533%;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">Boolean</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="https://github.com/webex/webex-js-sdk/wiki/Calling-Call-Settings#callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
+<table class="relative-table wrapped confluenceTable" style="width: 32.533%;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">Boolean</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="#callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
 
-If the API is successful, the API returns the new [ToggleSetting](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-Settings#toggleSetting)  
+If the API is successful, the API returns the new [ToggleSetting](#toggleSetting)  
 
 object in the callSetting object of the response. An example of the response for set`DoNotDisturbSetting(flag) API`.  
 
@@ -147,13 +147,13 @@ Call forwarding feature that allows users to redirect incoming calls to a differ
 
  This API facilitates the retrieval of call-forwarding settings for a user. Within the Calling SDK, developers have the flexibility to configure call forwarding preferences, including settings for scenarios such as when the user is engaged in another call, when an incoming call remains unanswered, and even when the user wishes to forward all incoming calls.
 
-In the event of a successful API call, the response includes the [CallForwardSetting](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-Settings#callForwardSetting) in the callSetting object.  
+In the event of a successful API call, the response includes the [CallForwardSetting](#callForwardSetting) in the callSetting object.  
 
 ```js
 const response = await callSettings.getCallForwardSetting()
 ```
 
-<table class="relative-table wrapped confluenceTable"><colgroup><col style="width: 22.3721%;"><col style="width: 77.6556%;"></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;&nbsp; --</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="[#id-[DRAFT]WebSDKWiki|CallSettings-](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-Settings#)callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
+<table class="relative-table wrapped confluenceTable"><colgroup><col style="width: 22.3721%;"><col style="width: 77.6556%;"></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;&nbsp; --</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="#callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
 
 An example of the response for getCallForwardSetting`()` API successful retrieval of the call forwarding settings is given below.
 
@@ -194,14 +194,14 @@ An example of the response for getCallForwardSetting`()` API successful retrieva
 
 The Call Forwarding Always feature allows users to ensure that all incoming calls, regardless of their current status or availability, are automatically redirected to a designated destination. This API is designed for fetching the call forwarding always setting, with an added functionality to verify the call forwarding always setting for voicemail. In cases where call forwarding is configured to a specific destination, that destination takes precedence.
 
-The API accepts a directory number for which you wish to retrieve the settings. Upon a successful API call, the response will include the [CallForwardAlwaysSetting](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-Settings#callForwardAlwaysSetting) in the callSetting object.
+The API accepts a directory number for which you wish to retrieve the settings. Upon a successful API call, the response will include the [CallForwardAlwaysSetting](#callForwardAlwaysSetting) in the callSetting object.
 
 ```js
 const directoryNumber = '123456789'
 const response = await callSettings.getCallForwardAlwaysSetting(directoryNumber);
 ```
 
-<table class="relative-table wrapped confluenceTable"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;string</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="[#id-[DRAFT]WebSDKWiki|CallSettings-](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-Settings#)callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
+<table class="relative-table wrapped confluenceTable"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;string</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="#callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
 
 #### CallForwardAlwaysSetting
 
@@ -236,7 +236,7 @@ const response = await callSettings.setCallForwardSetting(callForwardingSettings
 
   
 
-<table class="relative-table wrapped confluenceTable"><colgroup><col style="width: 22.3721%;"><col style="width: 77.6556%;"></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;<span class="inline-comment-marker" data-ref="fce624a1-8767-4524-a551-9e82d7baec55"><a href="#id-[DRAFT]WebSDKWiki|CallSettings-callForwardSetting">CallForwardSetting</a></span></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="[#id-[DRAFT]WebSDKWiki|CallSettings-](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-Settings#)callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
+<table class="relative-table wrapped confluenceTable"><colgroup><col style="width: 22.3721%;"><col style="width: 77.6556%;"></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;<span class="inline-comment-marker" data-ref="fce624a1-8767-4524-a551-9e82d7baec55"><a href="#callForwardSetting">CallForwardSetting</a></span></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="#callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
 
 #### CallForwardSetting
 
@@ -312,13 +312,13 @@ An example of the response for `setCallForwardingSetting``(callForwardingSetting
 
 #### Fetch voicemail settings
 
-This API is used to retrieve the voicemail configuration settings for a user. In the event of a successful API call, it will provide the [VoicemailSetting](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-Settings#voicemailSetting) within the callSetting object.  
+This API is used to retrieve the voicemail configuration settings for a user. In the event of a successful API call, it will provide the [VoicemailSetting](#voicemailSetting) within the callSetting object.  
 
 ```js
 const response = await callSettings.getVoicemailSetting(); 
 ```
 
-<table class="relative-table wrapped confluenceTable" style="width: 32.533%;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;&nbsp; --</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="#id-[DRAFT]WebSDKWiki|CallSettings-callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
+<table class="relative-table wrapped confluenceTable" style="width: 32.533%;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;&nbsp; --</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="#callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
 
 An example of the response for getVoicemailSetting`()` API successful retrieval of the voicemail settings.
 
@@ -369,7 +369,7 @@ An example of the response for getVoicemailSetting`()` API successful retrieval 
 
 #### Set voicemail settings
 
-Developers can utilize this API to allow users to make choices regarding call handling: they can opt to route callers to voicemail when the user is occupied, when a call goes unanswered, or choose to direct all incoming calls to voicemail. If the API is successful it returns the [VoicemailSetting](#id-[DRAFT]WebSDKWiki|CallSettings-voicemailSetting) in the callSetting object.
+Developers can utilize this API to allow users to make choices regarding call handling: they can opt to route callers to voicemail when the user is occupied, when a call goes unanswered, or choose to direct all incoming calls to voicemail. If the API is successful it returns the [VoicemailSetting](#voicemailSetting) in the callSetting object.
 
 ```js
 const response = await callSettings.setVoicemailSetting(voicemailSetting);
@@ -377,7 +377,7 @@ const response = await callSettings.setVoicemailSetting(voicemailSetting);
 
   
 
-<table class="relative-table wrapped confluenceTable" style="width: 32.533%;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd"><a href="#id-[DRAFT]WebSDKWiki|CallSettings-voicemailSetting">VoicemailSetting</a></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd"><span class="inline-comment-marker" data-ref="3f48b933-5344-4f74-a114-71299ddad81d">Promise&lt;<a href="#id-[DRAFT]WebSDKWiki|CallSettings-callSettingResponse">CallSettingResponse</a>&gt;</span></td></tr></tbody></table>
+<table class="relative-table wrapped confluenceTable" style="width: 32.533%;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd"><a href="#voicemailSetting">VoicemailSetting</a></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd"><span class="inline-comment-marker" data-ref="3f48b933-5344-4f74-a114-71299ddad81d">Promise&lt;<a href="#callSettingResponse">CallSettingResponse</a>&gt;</span></td></tr></tbody></table>
 
 #### VoicemailSetting
 
@@ -460,7 +460,7 @@ Call waiting is a feature that allows a user to receive incoming calls while the
 const response = await callSettings.getCallWaitingSetting();
 ```
 
-<table class="relative-table wrapped confluenceTable" style="width: 32.533%;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;&nbsp; --</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="#id-[DRAFT]WebSDKWiki|CallSettings-callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
+<table class="relative-table wrapped confluenceTable" style="width: 32.533%;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;&nbsp; --</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="#callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
 
 An example of the response for getCallWaitingSetting`()` API successful retrieval of the call waiting settings.
 
