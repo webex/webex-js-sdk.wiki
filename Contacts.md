@@ -1,19 +1,18 @@
-*   [Introduction](#WebSDKWiki|Contacts-Introduction)
-*   [Instantiating the ContactClient](#WebSDKWiki|Contacts-InstantiatingtheContactClient)
-*   [Contact API](#WebSDKWiki|Contacts-ContactAPI)
-    *   [Fetching Contacts](#WebSDKWiki|Contacts-FetchingContacts)
-    *   [Create Contact](#WebSDKWiki|Contacts-CreateContact)
-    *   [Delete Contact](#WebSDKWiki|Contacts-DeleteContact)
-*   [Contacts Group API](#WebSDKWiki|Contacts-ContactsGroupAPI)
-    *   [Creating Contact Group](#WebSDKWiki|Contacts-CreatingContactGroup)
-    *   [Deleting Contact Group](#WebSDKWiki|Contacts-DeletingContactGroup)
+*   [Introduction](#introductoin)
+*   [Instantiating the ContactClient](#instantiating-the-contactclient)
+*   [Contact API](#contact-api)
+    *   [Fetching Contacts](#fetching-contacts)
+    *   [Create Contact](#create-contact)
+    *   [Delete Contact](#delete-contact)
+*   [Contacts Group API](#contacts-group-api)
+    *   [Creating Contact Group](#creating-contact-group)
+    *   [Deleting Contact Group](#deleting-contact-group)
 
 # Introduction
 
-The Calling SDK consists of various modules which are created at the time of its initialization. Among these integral modules, one noteworthy component is the ContactClient. To gain a comprehensive understanding of how to initiate a calling instance and instantiate these diverse modules, we strongly recommend consulting our "[Getting Started documentation](https://confluence-eng-gpk2.cisco.com/conf/x/8XOcFg)". This resource will walk you through the step-by-step process of creating a calling instance and provide insights into the instantiation of various modules. By the end of this document, you will have a solid grasp of how to leverage contactClient to enhance your application's calling capabilities and create a seamless user experience.
+The Calling SDK consists of various modules which are created at the time of its initialization. Among these integral modules, one noteworthy component is the `ContactClient`. To gain a comprehensive understanding of how to initiate a calling instance and instantiate these diverse modules, we strongly recommend consulting our [Quickstart guide](https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide-(Calling)). This resource will walk you through the step-by-step process of creating a calling instance and provide insights into the instantiation of various modules. By the end of this document, you will have a solid grasp of how to leverage `ContactClient` to enhance your application's calling capabilities and create a seamless user experience.
 
 # Instantiating the ContactClient
-
 
 ```javascript
  const contacts = calling.contactClient;
@@ -170,7 +169,7 @@ An example of the response upon successful creation of contact.
 }
 ```
 
-**Note** : If a `contact.group`   is not mentioned, the sdk will associate the contact with a default group: **Other contacts** 
+**Note** : If a `contact.group` is not mentioned, the sdk will associate the contact with a default group: **Other contacts** 
 
 ## Delete Contact
 
