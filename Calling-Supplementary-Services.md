@@ -1,3 +1,11 @@
+* [Intoduction](#intoduction)
+* [Public APIs](#public-apis)
+  * [doHoldResume](#doholdresume)
+  * [completeTransfer](#completetransfer)
+    * [Blind transfer](#blind-transfer)
+    * [Consult transfer](#consult-transfer)
+  * [sendDigit](#senddigit)
+
 # Introduction
 
 This document helps in understanding the supplementary services like hold, resume, blind transfer and consult transfer which are available in the Calling SDK.  
