@@ -38,7 +38,7 @@
 * [schedulemeeting](https://github.com/webex/webex-js-sdk/wiki/schedulemeeting)
 * [screenshare](https://github.com/webex/webex-js-sdk/wiki/screenshare)
 * [Token](https://github.com/webex/webex-js-sdk/wiki/token)
-* [trackmanagement](https://github.com/webex/webex-js-sdk/wiki/trackmanagement)
+* [Streams-and-Effects](https://github.com/webex/webex-js-sdk/wiki/Streams-and-Effects)
 * [Webex-Transcription](https://github.com/webex/webex-js-sdk/wiki/Webex-Transcription)
 * [trackmanagement](https://github.com/webex/webex-js-sdk/wiki/trackmanagement)
 * [Use phone audio](https://github.com/webex/webex-js-sdk/wiki/Use-phone-audio-for-SDK-meeting---Dial-IN-OUT)
