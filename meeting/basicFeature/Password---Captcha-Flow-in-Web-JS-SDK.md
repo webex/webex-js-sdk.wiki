@@ -22,10 +22,6 @@ https://github.com/webex/webex-js-sdk
 
 https://github.com/webex/webex-js-sdk/pull/2238 - PR
 
-https://wiki.cisco.com/display/HFWEB/MeetingInfo+API  - this is wbxappapi page for the meeting info API
-
-https://wiki.cisco.com/display/HFWEB/MeetingInfo+Captcha+case - MeetingInfo Captcha case
-
 <p><br /></p>
 
 ## Basic Flow
