@@ -100,7 +100,7 @@ const ADHOC_MEETING_DEFAULT_ERROR = 'Failed starting the adhoc meeting, Please c
 
 
 
-Code - [@webex/plugin-meetings/src/meeting-info/meeting-info-v2.js](https://github.com/webex/webex-js-sdk/blob/master/packages/node_modules/%40webex/plugin-meetings/src/meeting-info/meeting-info-v2.js)
+Code - [@webex/plugin-meetings/src/meeting-info/meeting-info-v2.js](https://github.com/webex/webex-js-sdk/blob/master/packages/%40webex/plugin-meetings/src/meeting-info/meeting-info-v2.js)
 
 
 
