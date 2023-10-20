@@ -1,5 +1,3 @@
-# USM Migration Guide
-
 - [What is USM (Unified Space Meeting)?](<#WebSDKWiki|USMMigrationGuide-WhatisUSM(UnifiedSpaceMeeting)?>)
 - [Migrating from Spark/Space meeting to USM](#WebSDKWiki|USMMigrationGuide-MigratingfromSpark/SpacemeetingtoUSM)
   - [Login user flow](#WebSDKWiki|USMMigrationGuide-Loginuserflow)
