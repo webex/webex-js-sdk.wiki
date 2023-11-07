@@ -1,17 +1,17 @@
-## Table of Contents
-*   [Introduction](#introduction)  
-*   [Access Token](#access-token)
-*   [Authorization with Webex Calling](#authorization-with-webex-calling)
-    *   [How to obtain a line object?](#how-to-obtain-a-line-object)
-    *   [Device Registration](#device-registration)
-        *   [Registering a device](#registering-a-device)
-        *   [How to know if the device registration was successful?](#how-to-know-if-the-device-registration-was-successful)
-    *   [Device De-Registration](#device-de-registration)
-        *   [Deregistering a device](#deregistering-a-device)
-        *   [How to know if the device de-registration was successful?](#how-to-know-if-the-device-de-registration-was-successful)
-    *   [Other Device Registration related events](#other-device-registration-related-events)
-        *   [The "Connecting" event](#the-connecting-event)
-        *   [The "Error" event](#the-error-event)
+> ### Table of Contents
+> *   [Introduction](#introduction)  
+> *   [Access Token](#access-token)
+> *   [Authorization with Webex Calling](#authorization-with-webex-calling)
+>     *   [How to obtain a line object?](#how-to-obtain-a-line-object)
+>     *   [Device Registration](#device-registration)
+>         *   [Registering a device](#registering-a-device)
+>         *   [How to know if the device registration was successful?](#how-to-know-if-the-device-registration-was-successful)
+>     *   [Device De-Registration](#device-de-registration)
+>         *   [Deregistering a device](#deregistering-a-device)
+>         *   [How to know if the device de-registration was successful?](#how-to-know-if-the-device-de-registration-was-successful)
+>     *   [Other Device Registration related events](#other-device-registration-related-events)
+>         *   [The "Connecting" event](#the-connecting-event)
+>         *   [The "Error" event](#the-error-event)
 
 ## Introduction
 
