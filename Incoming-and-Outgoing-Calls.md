@@ -69,7 +69,7 @@ line.on("incoming_call", (call: ICall) => {
 });
 ```
 
-Once the call is received at the application, we can use answer API available in Calling SDK to answer the call. API requires localAudioTrack to be passed. 
+Once the call is received at the application, we can use the answer API available in Calling SDK to answer the call. API requires localAudioStream to be passed. 
 
 ```java
 call.answer({localAudioStream});
@@ -94,7 +94,7 @@ call = line.makeCall();
 
   
 
-Trigger the dial() API available in SDK using that call instance to initiate the call. this API requires localAudioTrack to be passed.
+Trigger the dial() API available in SDK using that call instance to initiate the call. this API requires localAudioStream to be passed.
 
   
 
