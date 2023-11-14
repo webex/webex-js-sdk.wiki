@@ -73,7 +73,7 @@ await meeting.disconnectPhoneAudio();
 | **Parameters**  | None |
 | **Returns**  | A Promise which resolves once the phone audio disconnection has completed |
 
-SDK will disconnect a provisioned pstn device when above API is called while using phone audio.
+SDK will disconnect a provisioned PSTN device when above API is called while using phone audio.
 
 After disconnecting phone audio for meeting, if a user wants to enable computer audio if not enabled already or disconnected while using phone audio, call below API as discussed earlier:
 
