@@ -32,7 +32,7 @@ answer | Accepts or answers an incoming call from Webex Calling | void | Public
 dial | Dials the outgoing call to the destination | void | Public
 end | Ends an ongoing call | void | Public
 sendDigit | Sends a DTMF digit on an established call | void | Public
-mute | Mutes the local track of this call instance | void | Public
+mute | Mutes the local stream of this call instance | void | Public
 doHoldResume | Places the remote end of this call on hold/resume the call based on the current state of the call | void | Public
 completeTransfer | Initiates a transfer towards a target | void | Public
 
