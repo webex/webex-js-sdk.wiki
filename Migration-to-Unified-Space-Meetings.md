@@ -6,7 +6,7 @@
 - [SDK Changes](#WebSDKWiki|USMMigrationGuide-SDKChanges)
 - [Meeting Widgets changes](#WebSDKWiki|USMMigrationGuide-MeetingWidgetschanges)
 - [Space/Recent Widgets Changes](#WebSDKWiki|USMMigrationGuide-Space/RecentWidgetsChanges)
-- [Feature gaps FAQs](#WebSDKWiki|USMMigrationGuide-FeaturegapsFAQs)
+- [Known Issues](#WebSDKWiki|USMMigrationGuide-known-issues)
 
 This page gives a brief introduction to USM Meeting (also referred to as Enhanced Unified Space Meetings) and then walks through the affected areas followed by changes required in those affected areas in order to use USM Meeting.
 
@@ -152,8 +152,7 @@ Given that USM mandates a license for each user to participate in meetings, the 
 
 Please read through **step 1** from [SDK Changes](#sdk-changes) to distribute licenses among users.
 
-## Feature gaps FAQs
+## Known Issues
 
-Q. JoinLink for guest users asks for meeting credentials to allow joining.
-
-A. This is a feature gap between converged and non-converged sites. It will be fixed in the upcoming version v44.1.0
+1. JoinLink for guest users asks for meeting credentials to allow joining.
+This is a feature gap between converged and non-converged sites. It will be fixed in in Jan '24
