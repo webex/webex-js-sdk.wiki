@@ -2,7 +2,7 @@
 - [Migrating from Spark/Space meeting to USM](#WebSDKWiki|USMMigrationGuide-MigratingfromSpark/SpacemeetingtoUSM)
   - [Login user flow](#WebSDKWiki|USMMigrationGuide-Loginuserflow)
   - [Guest-only flow](#WebSDKWiki|USMMigrationGuide-Guest-onlyflow)
-- [What's getting affected](#WebSDKWiki|USMMigrationGuide-What'sgettingaffected)
+- [Code changes required](#WebSDKWiki|USMMigrationGuide-code-changes-required)
 - [SDK Changes](#WebSDKWiki|USMMigrationGuide-SDKChanges)
 - [Meeting Widgets changes](#WebSDKWiki|USMMigrationGuide-MeetingWidgetschanges)
 - [Space/Recent Widgets Changes](#WebSDKWiki|USMMigrationGuide-Space/RecentWidgetsChanges)
@@ -42,11 +42,9 @@ Users with a Webex account can acquire their access token from the [developer po
 For guest users, the access token can be obtained via the [Service App](https://developer.webex.com/docs/service-apps).
 
 
-## What's getting affected
+## Code changes required
 
-The support for direct use of `roomId/spaceId` is being deprecated in **webex-js-sdk** and **Meeting Widgets** to create or join a meeting.
-
-In order to create a meeting the user has to be a licensed user so, it is now required for developers to create a meeting using REST API before they come to use the SDK.
+The support for direct use of `roomId/spaceId` is being deprecated in **webex-js-sdk** and **Meeting Widgets** to create or join a meeting in favor of utilizing Meetings APIs to start an ad-hoc meeting. The Meetings APIs provide additional flexibility to developers. Once the meeting has been created using a licensed user/service-app, the Webex JS SDK can be utilized to join the meeting.
 
 ## SDK Changes
 
