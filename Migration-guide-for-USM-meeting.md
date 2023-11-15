@@ -2,14 +2,13 @@
 - [Migrating from Spark/Space meeting to USM](#WebSDKWiki|USMMigrationGuide-MigratingfromSpark/SpacemeetingtoUSM)
   - [Login user flow](#WebSDKWiki|USMMigrationGuide-Loginuserflow)
   - [Guest-only flow](#WebSDKWiki|USMMigrationGuide-Guest-onlyflow)
-  - [FAQ](#faq)
 - [What's getting affected](#WebSDKWiki|USMMigrationGuide-What'sgettingaffected)
 - [SDK Changes](#WebSDKWiki|USMMigrationGuide-SDKChanges)
 - [Meeting Widgets changes](#WebSDKWiki|USMMigrationGuide-MeetingWidgetschanges)
 - [Space/Recent Widgets Changes](#WebSDKWiki|USMMigrationGuide-Space/RecentWidgetsChanges)
 - [Feature gaps FAQs](#WebSDKWiki|USMMigrationGuide-FeaturegapsFAQs)
 
-This page gives a brief introduction to USM Meeting and then walks through the affected areas followed by changes required in those affected areas in order to use USM Meeting.
+This page gives a brief introduction to USM Meeting (also referred to as Enhanced Unified Space Meetings) and then walks through the affected areas followed by changes required in those affected areas in order to use USM Meeting.
 
 ## What is USM (Unified Space Meeting)?
 
@@ -41,16 +40,6 @@ Users with a Webex account can acquire their access token from the [developer po
 ### Guest-only flow 
 
 For guest users, the access token can be obtained via the [Service App](https://developer.webex.com/docs/service-apps).
-
-### FAQ
-
-1. How do I know I'm on spark/space meetings?
-
-2. What is going to change for me when I get migrated to USM?
-
-3. When am I going to be migrated?
-
-4. How do I revert it if anything goes wrong? (Contact Dev Support)
 
 
 ## What's getting affected
