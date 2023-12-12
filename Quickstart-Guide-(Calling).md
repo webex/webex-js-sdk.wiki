@@ -259,8 +259,8 @@ Following tables cover different configuration attributes present inside calling
 | [S.no](http://S.no)| Attribute | Description | Data type | Default attribute? | Public attribute? |
 | --- | --- | --- | --- | --- | --- |
 | 1. | discovery |    | Object | No | Yes |
-| 1.a. | country | Country from where the device registration is triggered | String | No | Yes |
-| 1.b. | region | Region from where the device registration is triggered | String | No | Yes |
+| 1.a. | country | Country from where the device registration is triggered. It has to be an Alpha-2 code as per ISO 3166-1 standards. Here's the list of [officially assigned Alpha-2 codes from wikipedia](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements). | String | No | Yes |
+| 1.b. | region | Region from where the device registration is triggered. It should be one of the following,<ul><li>US-WEST</li><li>AP-SOUTHEAST</li><li>US-EAST</li><li>EU</li><li>EU-CENTRAL etc.,</li></ul> | String | No | Yes |
 | 2. | serviceIndicator |    | String | No | Yes |
 | 2.a. | domain | Identifies which service is using Calling SDK | String | Yes | Yes |
 | 2.b. | indicator |   | String | No | No |
