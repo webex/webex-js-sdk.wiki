@@ -3,6 +3,7 @@
 
 # Webex Web SDK
 
+* [Introduction to Webex SDK](https://github.com/webex/webex-js-sdk/wiki/Introduction-to-Webex-SDK)
 * [License](#license)
 
 ## Calling
