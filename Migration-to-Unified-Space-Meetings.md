@@ -181,7 +181,7 @@ Please read through **step 1** from [SDK Changes](#sdk-changes) to distribute l
 
 ## Known Issues/ Limitation
 
-1. JoinLink for guest users asks for meeting credentials to allow joining.
+1. JoinLink for guest users asks for meeting credentials to allow joining.
 This is a feature gap between converged and non-converged sites. It will be fixed in Jan '24
 
 2. Limitation of consumer org user. In the new space, new Gmail users can initiate scheduled or instant meetings, while in the old space, neither new nor old Gmail users can start scheduled or instant meetings.
