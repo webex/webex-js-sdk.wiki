@@ -1,6 +1,6 @@
-
 ![webex by cisco](https://www.webex.com/content/dam/wbx/us/images/rebrand/nav-footer/white.png)
 
+# Introduction to Webex SDK
 
 The Webex Web SDK is a toolkit that consists of a series of JavaScript libraries. It's designed to help developers integrate Webex features such as messaging, calls, and meetings into their own web applications or websites. The SDK acts as an intermediary, interacting seamlessly with Webex backend services, while providing developers with intuitive interfaces to integrate into their applications.
 
