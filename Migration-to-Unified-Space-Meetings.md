@@ -92,6 +92,33 @@ If a `roomId/spaceId` is specified as the meeting destination, the SDK will gene
 
 **Note:** Using **_personId_** to create a meeting is still supported. Please use the type as **'PERSON_ID'**.
 
+
+## Join Meeting by Entering Password/Captcha
+
+If the user is not part of the space where the meeting is created then the user will be prompted for the password. On entering an incorrect password a few times, captcha information is provided along with the appropriate error code.
+
+[mwwtingverifypassword](https://webex.github.io/webex-js-sdk/api/#meetingverifypassword)
+
+[Password captcha flow](https://github.com/webex/webex-js-sdk/wiki/Password---Captcha-Flow-in-Web-JS-SDK)
+
+## Refresh captcha
+
+A new API is added for refreshing the meeting captcha code if present.
+
+[Meeting refresh captcha](https://webex.github.io/webex-js-sdk/api/#meetingrefreshcaptcha)
+As a result, the meeting will have new captcha id, image and audio. If the refresh operation fails, the meeting remains with the old captcha properties.
+
+## Make another participant host
+
+A participant can be made a host using the below API. Only a host can make another participant host. 
+
+
+## Invite another participant
+
+A participant can be invited to the meeting using the below API. Only a host can invite another participant. Participants can be invited using an email address.
+
+[Meeting invite](https://webex.github.io/webex-js-sdk/api/#meetinginvite)
+
 ## Meeting Widgets changes
 
 Please adhere to the guidelines below to transition from utilizing `roomId/spaceId` to `meetingId/sipUrl` within the Meetings Widget.
@@ -152,7 +179,11 @@ Given that USM mandates a license for each user to participate in meetings, the 
 
 Please read through **step 1** from [SDK Changes](#sdk-changes) to distribute licenses among users.
 
-## Known Issues
+## Known Issues/ Limitation
 
 1. JoinLink for guest users asks for meeting credentials to allow joining.
-This is a feature gap between converged and non-converged sites. It will be fixed in in Jan '24
+This is a feature gap between converged and non-converged sites. It will be fixed in Jan '24
+
+2. Limitation of consumer org user. In the new space, new Gmail users can initiate scheduled or instant meetings, while in the old space, neither new nor old Gmail users can start scheduled or instant meetings.
+
+3. Limitation in the Webex App, individuals not listed as invitees will be placed in the lobby and require admission (admit).
