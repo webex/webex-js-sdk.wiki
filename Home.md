@@ -11,6 +11,7 @@ The Webex Web SDK is a toolkit that consists of a series of JavaScript libraries
 - [Webhooks](#webhooks)
 - [Devices and Credentials](#devices-and-credentials)
 - [Browser support](#browser-support)
+- [License](#license)
 
 ## Messaging 
 
@@ -54,13 +55,20 @@ Please find detailed information on features and APIs [here](https://developer.w
 
 ## Devices and Credentials
 
+- [Devices](#devices)
+- [Credentials](#credentials)
+
 The Devices and Credentials features of the Webex Web SDK are designed to help developers manage devices and their associated credentials.
 
-**Devices**: This feature allows you to manage the different devices associated with a user’s Webex account. You can list the registered devices, register new devices, remove devices, and even update the settings of the devices.
+### Devices
+
+This feature allows you to manage the different devices associated with a user’s Webex account. You can list the registered devices, register new devices, remove devices, and even update the settings of the devices.
 
 To play around with the available features in the SDK, we recommend checking `webex.devicemanager` object in the browser console after initializing the `webex` object on the [Meetings samples page](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/).
 
-**Credentials**: Credentials are essential for authenticating the user and securing communication. The Webex Web SDK provides simple methods to generate and manage these credentials.
+### Credentials
+
+Credentials are essential for authenticating the user and securing communication. The Webex Web SDK provides simple methods to generate and manage these credentials.
 
 For instance, you can generate guest tokens, which are short-lived tokens for guest users. You can also list the credentials of the current user. This can be useful to manage access and privileges for different users and devices.
 
@@ -70,28 +78,11 @@ Please find detailed information on features and APIs [here](https://developer.w
 
 In essence, the Webex Web SDK is a very powerful tool that enables developers to incorporate and make use of Webex's capabilities within their applications, providing a streamlined communication and collaboration experience.
 
+---
+
 ## Browser support
 
 The Webex Web SDK works best on recent versions of Google Chrome, Mozilla Firefox, Safari, and Chromium-based Microsoft Edge. However, some features may not work on Safari due to browser restrictions. Always make sure to test your app in the environments you'll be using. And, you'll need to have JavaScript enabled in the browser for the SDK to work.
 
----
-
-* [License](#license)
-
-## Calling
-
-* [Introducing the Webex Web Calling SDK](https://github.com/webex/webex-js-sdk/wiki/Introducing-the-Webex-Web-Calling-SDK)
-* [Core Concepts](https://github.com/webex/webex-js-sdk/wiki/Core-Concepts-(Calling))
-* [Authorization](https://github.com/webex/webex-js-sdk/wiki/Authorization-(Calling))
-* [Quickstart guide](https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide-(Calling))
-* [Incoming and outgoing calls](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls)
-* [Background Noise Removal](https://github.com/webex/webex-js-sdk/wiki/Webex-Calling-%7C-Background-Noise-Removal)
-* [Supplementary services](https://github.com/webex/webex-js-sdk/wiki/Calling-Supplementary-Services)
-* [Voicemail](https://github.com/webex/webex-js-sdk/wiki/Voicemail)
-* [Contacts](https://github.com/webex/webex-js-sdk/wiki/Contacts)
-* [Call History](https://github.com/webex/webex-js-sdk/wiki/Calling-Call-History)
-* [Call Settings](https://github.com/webex/webex-js-sdk/wiki/Call-Settings)
-
-
 ## License
-All contents are licensed under the Cisco EULA. Read our License agreement [here](https://github.com/webex/webex-js-sdk/blob/master/LICENSE).
+All contents are licensed under the Cisco EULA. Read our License Agreement [here](https://github.com/webex/webex-js-sdk/blob/master/LICENSE).
