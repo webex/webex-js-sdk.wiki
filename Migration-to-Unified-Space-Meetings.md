@@ -97,7 +97,7 @@ If a `roomId/spaceId` is specified as the meeting destination, the SDK will gene
 
 If the user is not part of the space where the meeting is created then the user will be prompted for the password. On entering an incorrect password a few times, captcha information is provided along with the appropriate error code.
 
-[mwwtingverifypassword](https://webex.github.io/webex-js-sdk/api/#meetingverifypassword)
+[meetingverifypassword](https://webex.github.io/webex-js-sdk/api/#meetingverifypassword)
 
 [Password captcha flow](https://github.com/webex/webex-js-sdk/wiki/Password---Captcha-Flow-in-Web-JS-SDK)
 
