@@ -1,4 +1,4 @@
-![webex by cisco](https://www.webex.com/content/dam/wbx/us/images/rebrand/nav-footer/white.png)
+![Theme=Light, Style=Color, By Cisco=True, Orientation=Horizontal](https://github.com/webex/webex-js-sdk/assets/131742425/633b5c49-5b1f-40fe-a2b6-40ca3f1ae31c)
 
 # Introduction to Webex SDK
 
