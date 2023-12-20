@@ -1,4 +1,4 @@
-![Theme=Light, Style=Color, By Cisco=True, Orientation=Horizontal](https://github.com/webex/webex-js-sdk/assets/131742425/633b5c49-5b1f-40fe-a2b6-40ca3f1ae31c)
+![Theme=Light, Style=Color, By Cisco=True, Orientation=Horizontal](https://github.com/webex/webex-js-sdk/assets/131742425/455565ad-b76d-4679-91ef-bda03636cac0)
 
 # Introduction to Webex SDK
 
