@@ -27,9 +27,9 @@ To import the latest stable version of the Calling SDK one can use NPM or CDN.
 The Calling SDK is available to be consumed from [NPM](https://www.npmjs.com/package/@webex/calling/v/3.0.0-next.20).
 
 ```javascript
-npm install @webex/calling
+npm install @webex/calling@3.0.0-next.20
 (or)
-yarn add @webex/calling
+yarn add @webex/calling@3.0.0-next.20
 ```
 
 ```javascript
