@@ -6,6 +6,7 @@
 *   [Outbound Calls](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#outbound-calls)
 *   [Call Disconnect](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#call-disconnect)
 *   [Error Handling](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#error-handling)
+*   [Updating media](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#updating-media)
 *   [Call related public APIs](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#call-related-public-apis)
     *   [getCall()](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#getcall)
     *   [getConnectedCall()](https://github.com/webex/webex-js-sdk/wiki/Incoming-and-Outgoing-Calls#getconnectedcall)
@@ -35,6 +36,7 @@ sendDigit | Sends a DTMF digit on an established call | void | Public
 mute | Mutes the local stream of this call instance | void | Public
 doHoldResume | Places the remote end of this call on hold/resume the call based on the current state of the call | void | Public
 completeTransfer | Initiates a transfer towards a target | void | Public
+updateMedia | Updates the microphone stream used during the call | void | Public
 
 
 #### Call Events
@@ -169,7 +171,25 @@ CallError object contains the following members:
 *   type - Type of error in the call. This error can be either call control error or media error.
 *   correlationId - Correlation ID of the call that faced the issue.
 
-  
+Updating Media
+--------------
+
+While a call is in progress, it is possible to update media to allow a developer to switch from one device to another. In order to do this, the call object provides a function.
+
+First, create a microphone stream using the new device ID.
+```
+  const constraints = {
+    audio: true,
+    deviceId: "DEVICE_ID"
+  };
+
+  const newStream  = await Calling.createMicrophoneStream(constraints);
+```
+
+Then, use this new stream to update the media in the call object.
+```
+  call.updateMedia(newStream);
+```
 
 Call related public APIs
 ------------------------
