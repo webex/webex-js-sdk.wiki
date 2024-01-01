@@ -177,7 +177,7 @@ Updating Media
 While a call is in progress, it is possible to update media to allow a developer to switch from one device to another. In order to do this, the call object provides a function.
 
 First, create a microphone stream using the new device ID.
-```
+```javascript
   const constraints = {
     audio: true,
     deviceId: "DEVICE_ID"
@@ -187,7 +187,7 @@ First, create a microphone stream using the new device ID.
 ```
 
 Then, use this new stream to update the media in the call object.
-```
+```javascript
   call.updateMedia(newStream);
 ```
 
