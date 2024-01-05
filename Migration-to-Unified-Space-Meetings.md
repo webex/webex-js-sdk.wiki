@@ -1,20 +1,37 @@
-- [What is USM (Unified Space Meeting)?](<#WebSDKWiki|USMMigrationGuide-WhatisUSM(UnifiedSpaceMeeting)?>)
-- [Migrating from Spark/Space meeting to USM](#WebSDKWiki|USMMigrationGuide-MigratingfromSpark/SpacemeetingtoUSM)
-  - [Login user flow](#WebSDKWiki|USMMigrationGuide-Loginuserflow)
-  - [Guest-only flow](#WebSDKWiki|USMMigrationGuide-Guest-onlyflow)
-- [Code changes required](#WebSDKWiki|USMMigrationGuide-code-changes-required)
-- [SDK Changes](#WebSDKWiki|USMMigrationGuide-SDKChanges)
-- [Meeting Widgets changes](#WebSDKWiki|USMMigrationGuide-MeetingWidgetschanges)
-- [Space/Recent Widgets Changes](#WebSDKWiki|USMMigrationGuide-Space/RecentWidgetsChanges)
-- [Known Issues](#WebSDKWiki|USMMigrationGuide-known-issues)
+- [Introduction](<#Introduction>)
+- [Pre-Migration Checklist](<#pre-migration-checklist>)
+- [What is USM (Unified Space Meeting)?](<#what-is-usm-unified-space-meeting>)
+- [Migrating from Spark/Space meeting to USM](#migrating-from-sparkspace-meeting-to-usm)
+  - [Login user flow](#login-user-flow)
+  - [Guest-only flow](#Guest-only-flow)
+- [Migration Steps](#migration-steps)
+  - [SDK Changes](#SDK-Changes)
+    - [Code changes required](#code-changes-required)
+    - [Join Meeting by Entering Password/Captcha](#join-meeting-by-entering-passwordcaptcha)
+    - [Refresh captcha](#Refresh-captcha)
+    - [Make another participant host](#make-another-participant-host)
+    - [Invite another participant](#Invite-another-participant)
+  - [Meeting Widgets changes](#meeting-widgets-changes)
+    - [Space/Recent Widgets Changes](#spacerecent-widgets-changes)
+- [Troubleshooting](#troubleshooting)
+  - [Known Issues](#known-issues)
+  - [Limitations](#limitations)
+- [Conclusion](#Conclusion)
 
-This page gives a brief introduction to USM Meeting (also referred to as Enhanced Unified Space Meetings) and then walks through the affected areas followed by changes required in those affected areas in order to use USM Meeting.
+## Introduction
+This guide provides an overview of the USM (also known as Unified Space Meetings) and outlines the impacted areas, along with the necessary adjustments in these areas for the adoption of the USM.
+The goal of these improved meetings in a space is to provide a unified experience which is a superset of Webex Meetings and Space Meetings. The meeting experience would be the same regardless of how the meeting is joined or where it is scheduled.
+
+## Pre-Migration Checklist
+
+Please ensure the SDK version is webex-js-sdk@2.60.0 or above.
+
 
 ## What is USM (Unified Space Meeting)?
 
 USM is the combined experience of **Webex Meetings** (Scheduled Webex Meetings, PMR) and **Space Meetings** (Scheduled Space Meetings, Instant Space Meetings).
 
-So in coalition, it provides the following features:
+Thus, it offers the following features:
 
 - Allows to schedule a meeting where all the members of the space will have the meeting information and the same meeting could be sent to other invitees as well.
 - A meeting could be instantly started in a space without pre-scheduling it.
@@ -23,9 +40,9 @@ Please read through [this comprehensive guide](<https://github.com/webex/webex-j
 
 ## Migrating from Spark/Space meeting to USM
 
-Earlier in the case of spark/space meeting, not every user was required to have a license in order to create a meeting, instead when a user without the license would create a meeting the meeting would be created on behalf of the licensed user who created the space.
+Earlier in the case of spark/space meeting, not every user was required to have a license to create a meeting, instead when a user without the license would create a meeting the meeting would be created on behalf of the licensed user who created the space.
 
-For USM meetings every user needs to have a license in order to create a meeting. In the case of guest users, a Service App (Machine account) will create the meeting for guests to join.
+For USM meetings every user needs to have a license to create a meeting. In the case of guest users, a Service App (Machine account) will create the meeting for guests to join.
 
 Therefore, the initial stage of transitioning from space to USM involves the management of user licenses:
 
@@ -42,13 +59,14 @@ Users with a Webex account can acquire their access token from the [developer po
 For guest users, the access token can be obtained via the [Service App](https://developer.webex.com/docs/service-apps).
 
 
-## Code changes required
-
-The support for direct use of `roomId/spaceId` is being deprecated in **webex-js-sdk** and **Meeting Widgets** to create or join a meeting in favor of utilizing Meetings APIs to start an ad-hoc meeting. The Meetings APIs provide additional flexibility to developers. Once the meeting has been created using a licensed user/service-app, the Webex JS SDK can be utilized to join the meeting.
-
+## Migration Steps
 ## SDK Changes
 
 Please adhere to the guidelines below to transition from utilizing `roomId/spaceId` to `meetingId/sipUrl` within the SDK.
+
+### Code changes required
+
+The support for direct use of `roomId/spaceId` is being deprecated in **webex-js-sdk** and **Meeting Widgets** to create or join a meeting in favor of utilizing Meetings APIs to start an ad-hoc meeting. The Meetings APIs provide additional flexibility to developers. Once the meeting has been created using a licensed user/service-app, the Webex JS SDK can be utilized to join the meeting.
 
 **Before**
 
@@ -99,14 +117,14 @@ If the user is not part of the space where the meeting is created then the user 
 
 [meetingverifypassword](https://webex.github.io/webex-js-sdk/api/#meetingverifypassword)
 
-[Password captcha flow](https://github.com/webex/webex-js-sdk/wiki/Password---Captcha-Flow-in-Web-JS-SDK)
+[Password captcha flow](https://github.com/webex/webex-js-sdk/wiki/Password-Captcha-Flow-in-Web-JS-SDK)
 
 ## Refresh captcha
 
 A new API is added for refreshing the meeting captcha code if present.
 
 [Meeting refresh captcha](https://webex.github.io/webex-js-sdk/api/#meetingrefreshcaptcha)
-As a result, the meeting will have new captcha id, image and audio. If the refresh operation fails, the meeting remains with the old captcha properties.
+As a result, the meeting will have a new captcha ID, image and audio. If the refresh operation fails, the meeting remains with the old captcha properties.
 
 ## Make another participant host
 
@@ -179,11 +197,16 @@ Given that USM mandates a license for each user to participate in meetings, the 
 
 Please read through **step 1** from [SDK Changes](#sdk-changes) to distribute licenses among users.
 
-## Known Issues/ Limitation
-
-1. JoinLink for guest users asks for meeting credentials to allow joining.
+## Troubleshooting
+### Known Issues
+- JoinLink for guest users asks for meeting credentials to allow joining.
 This is a feature gap between converged and non-converged sites. It will be fixed in Jan '24
 
-2. Limitation of consumer org user. In the new space, new Gmail users can initiate scheduled or instant meetings, while in the old space, neither new nor old Gmail users can start scheduled or instant meetings.
+### Limitations
+- Limitation of consumer org user. In the new space, new Gmail users can initiate scheduled or instant meetings, while in the old space, neither new nor old Gmail users can start scheduled or instant meetings.
 
-3. Limitation in the Webex App, individuals not listed as invitees will be placed in the lobby and require admission (admit).
+- Limitation in the Webex App, individuals not listed as invitees will be placed in the lobby and require admission (admit).
+
+## Conclusion
+This wiki summarizes the migration process and highlights actions or considerations.
+
