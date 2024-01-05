@@ -2,8 +2,6 @@
 - [Pre-Migration Checklist](<#pre-migration-checklist>)
 - [What is USM (Unified Space Meeting)?](<#what-is-usm-unified-space-meeting>)
 - [Migrating from Spark/Space meeting to USM](#migrating-from-sparkspace-meeting-to-usm)
-  - [Login user flow](#login-user-flow)
-  - [Guest-only flow](#Guest-only-flow)
 - [Migration Steps](#migration-steps)
   - [SDK Changes](#SDK-Changes)
     - [Code changes required](#code-changes-required)
@@ -50,11 +48,7 @@ Therefore, the initial stage of transitioning from space to USM involves the man
 - Create a [Service App](https://developer.webex.com/docs/service-apps) for end-to-end provisioning of users and other features.
 - As part of USM, creating a guest user through [Guest Issuer](https://developer.webex.com/docs/guest-issuer) is being deprecated. Now the way to create a guest user would be through a [Service App](https://developer.webex.com/docs/service-apps) tied to a guest site.
 
-### Login user flow
-
 Users with a Webex account can acquire their access token from the [developer portal](https://developer.webex.com/docs/getting-started) by logging in with their authentication details (username/password).
-
-### Guest-only flow 
 
 For guest users, the access token can be obtained via the [Service App](https://developer.webex.com/docs/service-apps).
 
