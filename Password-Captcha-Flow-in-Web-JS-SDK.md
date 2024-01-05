@@ -7,7 +7,7 @@
 
 ## Introduction 
 
-This document outlines the comprehensive process for password and captcha flow. Refer to the Principal Operations and Operational Flowchart sections.
+This document outlines the comprehensive process for password and captcha flow. Refer to the Operational Flowchart sections.
 
 ## Basic Flow
 
