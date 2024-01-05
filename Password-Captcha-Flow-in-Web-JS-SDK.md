@@ -1,43 +1,27 @@
+- [Introduction](<#Introduction>)
+- [Basic Flow](<#basic-flow>)
+- [Error Identifiers](<#error-identifiers>)
+  - [Verify Password Error Identifiers](<#verify-password-error-identifiers>)
+  - [Verify Captcha Error Identifiers](<#verify-captcha-error-identifiers>)
+- [Operational Flowchart](<#operational-flowchart>)
+
 ## Introduction 
 
-
-
-
-This document explains the complete flow for password flow captcha. Basic Flow and Flow Diagram below.
-
-> Please check the knowledge base recording for more information.
-
-
-<p><br /></p>
-
-## Branch & Usage
-Repository
-
-https://github.com/webex/webex-js-sdk
-
-<p><br /></p>
-
-## Important links & References
-
-
-https://github.com/webex/webex-js-sdk/pull/2238 - PR
-
-<p><br /></p>
+This document outlines the comprehensive process for password and captcha flow. Refer to the Principal Operations and Operational Flowchart sections.
 
 ## Basic Flow
 
 Password/Captcha Flow,
 
-If, SDK config is
+If the SDK configuration is as follows:
 
 ```js
 meetings.experimental.enableUnifiedMeetings=true
 ```
 
-→ then SDK uses wbxappapi to get the meeting info (instead of Locus) and wbxappapi returns an error code that says 403xxx and 423xxx 
+SDK then utilizes the Webex API to obtain meeting details (rather than Locus) and Webex API returns an error code that says 403xxx and 423xxx 
 
-Below mentioned error messages are shown to the developer
-
+Developers are shown the following error messages:
 
 ```js
 Password required. Call fetchMeetingInfo() with password argument
@@ -49,25 +33,22 @@ or
 Captcha required. Call fetchMeetingInfo() with captchaInfo argument
 ```
 
-or both and
+or both, and then,
 
-→ then the Developer has to supply a password/captcha and
-
-→ then we can call fetchMeetingInfo again and get the info
-
+* The Developer has to provide a password/captcha and
+* fetchMeetingInfo can be called again to retrieve the information
 
 
+If there's a scheduled space meeting and you're neither a member nor invited, a password will be required.
 
-We will be asked for a password if there is a scheduled space meeting, and you're not a member and not invited
-
-Also, we will be asked for a captcha if we try the wrong password a few times.
+Also, after several incorrect password attempts, a captcha will be required.
 
 KS App URL - https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/
 
 
-### Captcha Response looks like below
+### A typical Captcha Response appears as follows:
 
-fetch captcha image audio also refresh captcha URL
+Fetching captcha image and audio, also refreshing captcha URL
 
 ```js
 {
@@ -80,17 +61,11 @@ fetch captcha image audio also refresh captcha URL
 }
 ```
 
-<p><br /></p>
+## Error Identifiers
 
-## Error Codes
+This doesn't encompass all error identifiers returned by the Webex API.
 
-This is not the full list of all error codes wbxappapi can return. 
-
-
-> Please refer to wbxappapi page for the [meeting info API](https://wiki.cisco.com/display/HFWEB/MeetingInfo+API).
-
-In the SDK code, we check 403xxx and 423xxx without listing all possible values because these can change over time.
-
+In the SDK code, we check for 403xxx and 423xxx without specifying all possible values since these can vary over time.
 
 ```js
 const PASSWORD_ERROR_DEFAULT_MESSAGE = 'Password required. Call fetchMeetingInfo() with password argument'; 
@@ -98,20 +73,15 @@ const CAPTCHA_ERROR_DEFAULT_MESSAGE = 'Captcha required. Call fetchMeetingInfo()
 const ADHOC_MEETING_DEFAULT_ERROR = 'Failed starting the adhoc meeting, Please contact support team ';
 ```
 
-
-
 Code - [@webex/plugin-meetings/src/meeting-info/meeting-info-v2.js](https://github.com/webex/webex-js-sdk/blob/master/packages/%40webex/plugin-meetings/src/meeting-info/meeting-info-v2.js)
 
 
+All the error identifiers mentioned below are returned when fetching meeting info and Webex API -
+
+> The first in the Error table shows the error identifier and the message displayed to the developer.
 
 
-All the below error codes returns while getting the meeting info and wbxappapi -
-
-
-> Error code and a message shown to the developer are depicted as first one in the Error table.
-
-
-### Verify Password Error Codes
+### Verify Password Error Identifiers
 
 Error Code | Error Message | Description
 -- | -- | --
@@ -120,12 +90,11 @@ Error Code | Error Message | Description
 403028 | Meeting is not allow to access since password error | If the user provides an invalid or wrong password
 
 
-### Verify Captcha Error Codes
+### Verify Captcha Error Identifiers
 
 ```js
 const CAPTCHA_ERROR_REQUIRES_PASSWORD_CODES = [423005, 423006];
 ```
-
 
 Error Code | Error Message | Description
 -- | -- | --
@@ -133,28 +102,14 @@ Error Code | Error Message | Description
 423001 | Too many requests access,please input captcha code | If the user provides an invalid or wrong password many times - Captcha Required
 423005 | PasswordError too many time,please input captcha code | If the user provides an invalid or wrong password many times. password error more than three-time.
 
-<p><br /></p>
 
-## Flow Diagram
+## Operational Flowchart
 
-This covers Password Required and Captcha Flow along with refresh captcha. 
-
+This encompasses the need for a Password and Captcha Flow in addition to captcha refresh.
 
 ![Password Captcha Flow](https://user-images.githubusercontent.com/3918217/179780542-9f52c442-360e-4a0b-955f-603ab28489c3.png)
 
-<p><br /></p>
-
 ## Knowledge Base / Recordings
 
-Vidcast demo -
+Vidcast demo - https://app.vidcast.io/share/d3427f5e-c9ed-47e3-8730-a3983b0ac7a3
 
-Web Team - Password & Captcha support for USM
-https://app.vidcast.io/share/d3427f5e-c9ed-47e3-8730-a3983b0ac7a3
-
-
-
-<p><br /></p>
-
-> __Please feel free to add/edit/delete anything, if required.
-
-<p><br /></p>
