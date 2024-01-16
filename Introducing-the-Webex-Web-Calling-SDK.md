@@ -4,7 +4,8 @@ With the Webex Calling SDK, you can effortlessly integrate fundamental audio cal
 
 Elevate your applications with the Webex Calling SDK and redefine the way your users connect and collaborate.
 
-Use the links below to get started.
+Use the links below to get started. Our [Kitchen Sink app](https://webex.github.io/webex-js-sdk/samples/calling/) is a quick way to get hands-on with the features available.
+It's your playground to discover and learn!
 
 * [Core Concepts](https://github.com/webex/webex-js-sdk/wiki/Core-Concepts-(Calling))
 * [Authorization](https://github.com/webex/webex-js-sdk/wiki/Authorization-(Calling))
