@@ -4,7 +4,7 @@
   * [Virtual Background Effect](#Virtual-Background-Effect)
     * [Applying the virtual background effect](#Applying-the-virtual-background-effect)
   * [Noise Reduction Effect](#Noise-Reduction-Effect)
-    * [Microphone stream and noise reduction effect](#Microphone-stream-and-noise-reduction-effect)
+    * [Applying the Noise Reduction Effect](#Applying-the-Noise-Reduction-Effect)
 *   [Helper Methods for Effects](#Helper-Methods-for-Effects)
 
 # Introduction
