@@ -9,7 +9,7 @@
 
 # Introduction
 
-Meetings SDK 3.0 introduces new APIs designed to facilitate the management of local media streams for audio, video, and screen sharing. This document explains how Streams function with two newly added effects: **VirtualBackgroundEffect** and **NoiseReductionEffect**. These effects and corresponding methods are available in the plugin-meetings package. Developers can explore and play around with these effects in the Kitchen sink app [here](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings).
+Meetings SDK 3.0 introduces new APIs designed to facilitate the management of local media streams for audio, video, and screen sharing. This document explains how Streams function with two newly added effects: VirtualBackgroundEffect and NoiseReductionEffect. These effects and corresponding methods are available in the plugin-meetings package. Developers can explore and play around with these effects in the Kitchen sink app [here](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings).
 
 # Streams
 
@@ -17,16 +17,16 @@ Meetings SDK 3.0 introduces new APIs designed to facilitate the management of lo
 
 The classes that have been introduced are below.
 
-1.  **[LocalCameraStream](https://github.com/webex/webrtc-core/blob/main/src/media/local-camera-stream.ts)**
-2.  **[LocalMicrophone](https://github.com/webex/webrtc-core/blob/main/src/media/local-microphone-track.ts#L6)[Stream](https://github.com/webex/webrtc-core/blob/main/src/media/local-microphone-stream.ts)**
-3.  **[LocalDisplay](https://github.com/webex/webrtc-core/blob/main/src/media/local-display-track.ts#L11)[Stream](https://github.com/webex/webrtc-core/blob/main/src/media/local-display-stream.ts)**
-4.  **[LocalSystemAudioStream](https://github.com/webex/webrtc-core/blob/main/src/media/local-system-audio-stream.ts)**
+1.  [LocalCameraStream](https://github.com/webex/webrtc-core/blob/main/src/media/local-camera-stream.ts)
+2.  [LocalMicrophone](https://github.com/webex/webrtc-core/blob/main/src/media/local-microphone-track.ts#L6)[Stream](https://github.com/webex/webrtc-core/blob/main/src/media/local-microphone-stream.ts)
+3.  [LocalDisplay](https://github.com/webex/webrtc-core/blob/main/src/media/local-display-track.ts#L11)[Stream](https://github.com/webex/webrtc-core/blob/main/src/media/local-display-stream.ts)
+4.  [LocalSystemAudioStream](https://github.com/webex/webrtc-core/blob/main/src/media/local-system-audio-stream.ts)
 
 Use these methods to create Streams for various devices.
-1.  **createCameraStream**
-2.  **createMicrophoneStream**
-3.  **createDisplayStream**
-4.  **createDisplayStreamWithAudio**
+1.  createCameraStream
+2.  createMicrophoneStream
+3.  createDisplayStream
+4.  createDisplayStreamWithAudio
 
 Import Streams into your applications via plugin-meetings package as shown in the code snippet below.
 
@@ -80,14 +80,14 @@ const audioConstraints = {
 
 Meetings 3.0 SDK introduces two media effects:
 
-1.  **VirtualBackgroundEffect**
-2.  **NoiseReductionEffect**
+1.  VirtualBackgroundEffect
+2.  NoiseReductionEffect
 
 ## Virtual Background Effect
 
 The virtual background can take the form of an image, an MP4 video, or the user's background with applied blur. The blur option offers flexibility with adjustable strength and quality levels, with higher settings demanding greater computational resources.
 
-We have following API to create the effect. Access this API via the **meetings** object as mentioned below:
+We have following API to create the effect. Access this API via the meetings object as mentioned below:
 
 ```js
 await webex.meetings.createVirtualBackgroundEffect(options);
@@ -117,13 +117,13 @@ Follow these steps to apply the virtual background effect to your camera stream.
 3.  Then, create the virtual background effect using createVirtualBackgroundEffect()
     
     ```js
-    const effect = await webex.meetings.createVirtualBackgroundEffect();   //we're not passing any optional parameters as default mode is BLUR
+    const effect = await webex.meetings.createVirtualBackgroundEffect();
     ```
     
 4.  After creating the blur background effect, we will utilize the addEffect method of the local camera stream to apply the newly created effect to the camera stream.
     
     ```js
-    const effect = await cameraStream.addEffect("blur-background", effect);
+    const effect = await cameraStream.addEffect(effect);
     ```
     
 5.  Now that we've added the effect to the camera stream, we need to enable the effect to observe it in action on the video. 
@@ -158,7 +158,7 @@ const effect = await webex.meetings.createNoiseReductionEffect();
                
 meetingStreamsLocalAudio.srcObject = microphoneStream.outputStream;
 
-const effect = await microphoneStream.addEffect("noise-reduction", effect);
+const effect = await microphoneStream.addEffect(effect);
 
 await effect.enable();
 
@@ -168,9 +168,9 @@ await effect.enable();
 
 Both effects offer generic helper methods for various purposes.
 
-*   effect.**disable()** - disables the effect
-*   effect.**dispose()** - tears down the effect
-*   effect.**setEnabled(**enable**)** \- single method to enable or disable the effect    // pass true to enable the effect and false for disable
-*   stream.**getEffectByName('**effectName**')** \- get the effect added on the stream
-*   stream.**getAllEffects(****)** \- get all the effects added on the stream
-*   stream.**disposeEffects()** \- tears down all the effects from the stream
+*   effect.disable() - disables the effect
+*   effect.dispose() - tears down the effect
+*   effect.setEnabled(enable) \- single method to enable or disable the effect    // pass true to enable the effect and false for disable
+*   stream.getEffectByKind('effectName') \- get the effect added on the stream (noise-reduction-effect / virtual-background-effect)
+*   stream.getEffects() \- get all the effects added on the stream
+*   stream.disposeEffects() \- tears down all the effects from the stream
