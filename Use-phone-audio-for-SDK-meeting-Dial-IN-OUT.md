@@ -6,17 +6,17 @@ As a meeting SDK User, when I'm connected to a meeting(Scheduled or PMR), I want
 * **Dial In** - Call in to Webex and use my phone as the audio input/output device for a meeting
 * Use the SDK to remotely end the phone call in the two contexts above
 
-All of the above 3 scenarios can be achieved by using following APIs available in meeting SDK. Let's jump on the details how to use them.
+All of the above 3 scenarios can be achieved by using the following APIs available in meeting SDK. Let's jump on the details of how to use them.
 
 ## APIs
 
-To know about all the other APIs in the Webex JS SDK, please visit → https://webex.github.io/webex-js-sdk/api
+To learn about all the other APIs in the Webex JS SDK, please visit → https://webex.github.io/webex-js-sdk/api
 
-When user wants to **use phone audio for input/output instead of computer audio** then we have the following API provisioned:
+When a user wants to **use phone audio for input/output instead of computer audio** then we have the following API provisioned:
 
 ### [Use Phone Audio](https://webex.github.io/webex-js-sdk/api/#meetingusephoneaudio)
 
-User can access above API via the meeting object as mentioned below,
+User can access the above API via the meeting object as mentioned below,
 
 ```js
  await meeting.usePhoneAudio(phoneNumber);
@@ -34,7 +34,7 @@ User can access above API via the meeting object as mentioned below,
 | **Parameters**  | phoneNumber:string (Optional) |
 | **Returns**  | A Promise which resolves once the dial-in or dial-out request has completed, or rejects if it failed |
 
-When a call is made to this API with optional parameter which is phoneNumber then SDK provision a device for calling out which is called _dial out_ on given phone number. Once the user answers the phone call, meeting audio input/output connects on the phone device. If phone number is not provided then SDK provision a device for calling in which is called _dial in_. 
+When a call is made to this API with an optional parameter which is phoneNumber then SDK provision a device for calling out which is called _dial out_ on given phone number. Once the user answers the phone call, meeting audio input/output connects to the phone device. If phone number is not provided then SDK provision a device for calling in which is called _dial in_. 
 
 SDK provision only 1 device for dialing in and 1 device for dialing out. Once provisioned, further repeated calls to `usePhoneAudio()` will do nothing. 
 
