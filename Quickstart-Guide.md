@@ -1,6 +1,5 @@
+Welcome to the Quick Start Guide for the Meetings module. This guide is designed to provide developers with a concise walkthrough to swiftly set up webex in their project and utilize the webex package. Let's dive in!
 
-<p><ac:structured-macro ac:name="toc" ac:schema-version="1" ac:macro-id="7fb414cc-8e3a-439e-8117-58e304a219e3" /></p>
-<p>This Wiki contains a quick start guide for Web SDK that includes:</p>
 <ul>
 <li><strong>How to include the SDK?</strong><br />
 <ul>
@@ -108,7 +107,7 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
     </tr>
     <tr>
       <td colspan="1">1.</td>
-      <td colspan="1">credetials</td>
+      <td colspan="1">credentials</td>
       <td colspan="1">
         <br/>
       </td>
