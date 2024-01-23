@@ -34,7 +34,7 @@ User can access the above API via the meeting object as mentioned below,
 | **Parameters**  | phoneNumber:string (Optional) |
 | **Returns**  | A Promise which resolves once the dial-in or dial-out request has completed, or rejects if it failed |
 
-When a call is made to this API with an optional parameter which is phoneNumber then SDK provision a device for calling out which is called _dial out_ on given phone number. Once the user answers the phone call, meeting audio input/output connects to the phone device. If phone number is not provided then SDK provision a device for calling in which is called _dial in_. 
+When a call is made to this API with an optional parameter which is phoneNumber then SDK provision a device for calling out which is called _dial out_ on the given phone number. Once the user answers the phone call, meeting audio input/output connects to the phone device. If phone number is not provided then SDK provision a device for calling in which is called _dial in_. 
 
 SDK provision only 1 device for dialing in and 1 device for dialing out. Once provisioned, further repeated calls to `usePhoneAudio()` will do nothing. 
 
@@ -61,7 +61,7 @@ options ([Object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Gl
 
 ## [Disconnect Phone Audio](https://webex.github.io/webex-js-sdk/api/#meetingdisconnectphoneaudio)
 
-User can access above API via the meeting object as mentioned below,
+Users can access the above API via the meeting object as mentioned below,
 
 ```js
 await meeting.disconnectPhoneAudio();
@@ -85,6 +85,6 @@ await meeting.updateAudio({
 });
 ```
 
-User will be able to use computer audio for input/output after calling above API.
+Users will be able to use computer audio for input/output after calling the above API.
 
 And the use cases could keep going this way.
