@@ -71,7 +71,7 @@ await meeting.disconnectPhoneAudio();
 | **Parameters**  | None |
 | **Returns**  | A Promise which resolves once the phone audio disconnection has completed |
 
-he SDK will automatically disconnect a provisioned PSTN device.
+The SDK will automatically disconnect a provisioned PSTN device.
 If, after disconnecting the phone audio for a meeting, a user wishes to enable computer audio (assuming it was not already enabled or was disconnected during the use of phone audio), they should call the API outlined below:
 
 ```js
