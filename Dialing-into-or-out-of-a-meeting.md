@@ -32,6 +32,7 @@ The SDK is designed to provision only one device each for 'dialing in' and 'dial
 
 After the usePhoneAudio function successfully completes, the user will be connected to the meeting through both the browser and the dial-in/dial-out device. Consequently, the subsequent step involves updating the meeting object to disable sending and receiving audio via the browser. The process for this update can be followed as demonstrated in the example below.
 
+### Beta & 3.x:
 ```js
 await meeting.updateMedia({
   audioEnabled: false,
@@ -54,6 +55,31 @@ The [updateMedia](https://webex.github.io/webex-js-sdk/api/#meetingupdatemedia) 
 | **videoEnabled**  | [optional] enables/disables receiving and sending of main video in the meeting |
 | **shareEnabled**  | [optional] enables/disables receiving and sending of screen share in the meeting |
 
+### SDK 2.x
+
+```js
+await meeting.updateAudio({
+  sendAudio: false,
+  receiveAudio: false,
+  stream
+});
+```
+The [updateAudio](https://webex.github.io/webex-js-sdk/api/#meetingupdateaudio) API definition can be found below.
+
+|        |       |
+| ------------- | ------------- |
+| **Asynchronous**  | Yes  |
+| **Parameters**  | options |
+| **Returns**  | A Promise |
+**options**
+
+| **Name**  | **Description**  |
+| ------------- | ------------- |
+| **sendAudio**  | boolean - whether to connect/disconnect audio input  |
+| **receiveAudio**  | boolean - whether to connect/disconnect audio output|
+| **stream**  | Media stream - Stream that contains the audio track to update |
+
+
 ## Disconnecting the dial-in or dial-out call
 
 A user can disconnect the dial-in or dial-out using the [disconnectPhoneAudio](https://webex.github.io/webex-js-sdk/api/#meetingdisconnectphoneaudio) function within the meeting object.
@@ -72,8 +98,18 @@ await meeting.disconnectPhoneAudio();
 The SDK will automatically disconnect a provisioned PSTN device.
 If, after disconnecting the phone audio for a meeting, a user wishes to enable computer audio (assuming it was not already enabled or was disconnected during the use of phone audio), they should call the API outlined below:
 
+### Beta & SDK 3.x
 ```js
 await meeting.updateMedia({
   audioEnabled: true,
+});
+```
+
+### SDK 2.x
+```js
+await meeting.updateAudio({
+  sendAudio: true,
+  receiveAudio: true,
+  stream
 });
 ```
