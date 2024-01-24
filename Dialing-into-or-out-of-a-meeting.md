@@ -33,14 +33,12 @@ The SDK is designed to provision only one device each for 'dialing in' and 'dial
 After the usePhoneAudio function successfully completes, the user will be connected to the meeting through both the browser and the dial-in/dial-out device. Consequently, the subsequent step involves updating the meeting object to disable sending and receiving audio via the browser. The process for this update can be followed as demonstrated in the example below.
 
 ```js
-await meeting.updateAudio({
-  sendAudio: false,
-  receiveAudio: false,
-  stream
+await meeting.updateMedia({
+  audioEnabled: false,
 });
 ```
 
-The [updateAudio](https://webex.github.io/webex-js-sdk/api/#meetingupdateaudio) API definition can be found below.
+The [updateMedia](https://webex.github.io/webex-js-sdk/api/#meetingupdatemedia) API definition can be found below.
 
 |        |       |
 | ------------- | ------------- |
@@ -52,9 +50,9 @@ The [updateAudio](https://webex.github.io/webex-js-sdk/api/#meetingupdateaudio) 
 
 | **Name**  | **Description**  |
 | ------------- | ------------- |
-| **sendAudio**  | boolean - whether to connect/disconnect audio input  |
-| **receiveAudio**  | boolean - whether to connect/disconnect audio output|
-| **stream**  | Media stream - Stream that contains the audio track to update 
+| **audioEnabled**  | [optional] enables/disables receiving and sending of main audio in the meeting  |
+| **videoEnabled**  | [optional] enables/disables receiving and sending of main video in the meeting |
+| **shareEnabled**  | [optional] enables/disables receiving and sending of screen share in the meeting |
 
 ## Disconnecting the dial-in or dial-out call
 
@@ -75,9 +73,7 @@ The SDK will automatically disconnect a provisioned PSTN device.
 If, after disconnecting the phone audio for a meeting, a user wishes to enable computer audio (assuming it was not already enabled or was disconnected during the use of phone audio), they should call the API outlined below:
 
 ```js
-await meeting.updateAudio({
-  sendAudio: true,
-  receiveAudio: true,
-  stream
+await meeting.updateMedia({
+  audioEnabled: true,
 });
 ```
