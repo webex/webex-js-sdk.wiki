@@ -111,7 +111,7 @@ If the user is not part of the space where the meeting is created then the user 
 
 [meetingverifypassword](https://webex.github.io/webex-js-sdk/api/#meetingverifypassword)
 
-[Password captcha flow](https://github.com/webex/webex-js-sdk/wiki/Password-Captcha-Flow-in-Web-JS-SDK)
+[Implementing Password and Captcha flows](https://github.com/webex/webex-js-sdk/wiki/Implementing-Password-and-Captcha-Verification-Flows)
 
 ## Refresh captcha
 
