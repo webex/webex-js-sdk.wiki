@@ -62,7 +62,7 @@ A typical captcha response includes fetching the captcha image and audio, as wel
 
 ### Refreshing a Captcha
 
-The `[refreshCaptcha](https://webex.github.io/webex-js-sdk/api/#meetingrefreshcaptcha)` function within a meeting object can be used to refresh the captcha currently presented to the user while challenging a join. If the refresh operation fails, the meeting remains with the old captcha properties.
+The [refreshCaptcha](https://webex.github.io/webex-js-sdk/api/#meetingrefreshcaptcha) function within a meeting object can be used to refresh the captcha currently presented to the user while challenging a join. If the refresh operation fails, the meeting remains with the old captcha properties.
 
 ## Identifying Errors
 
