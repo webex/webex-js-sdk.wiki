@@ -109,7 +109,7 @@ A participant can be invited to the meeting using the [invite](https://webex.git
 
 A participant can reclaim host privileges in the meeting by using the [assignRoles](https://webex.github.io/webex-js-sdk/api/#membersassignroles) function within the members object. The code snippet below illustrates its use.
 
-```
+```js
   const selfId = meeting.members.selfId;
   const role = {
     type: 'MODERATOR',
