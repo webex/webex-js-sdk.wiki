@@ -2,6 +2,7 @@
 - [Understanding the Basic Flow](#Understanding-the-Basic-Flow)
   - [Password and Captcha Verification Process](#Password-and-Captcha-Verification-Process)
   - [Example of a Captcha Response](#Example-of-a-Captcha-Response)
+  - [Refreshing a Captcha](#refreshing-a-captcha)
 - [Identifying Errors](#Identifying-Errors)
   - [Error Code Recognition](#Error-Code-Recognition)
   - [Password Error Identifiers](#password-error-identifiers)
@@ -58,6 +59,10 @@ A typical captcha response includes fetching the captcha image and audio, as wel
 "refreshURL": "https://train.qa.webex.com/captchaservice/v1/captchas/refresh?siteurl=train&captchaID=Captcha_8f7ecfce-541f-4f22-9ff7-a42d6a323336"
 }
 ```
+
+### Refreshing a Captcha
+
+The [meetingRefreshCaptcha](https://webex.github.io/webex-js-sdk/api/#meetingrefreshcaptcha) API can be used to refresh the captcha currently presented to the user while challenging a join. If the refresh operation fails, the meeting remains with the old captcha properties.
 
 ## Identifying Errors
 
