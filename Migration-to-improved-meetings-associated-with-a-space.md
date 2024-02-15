@@ -8,6 +8,7 @@
     - [Join Meeting by Entering Password or Captcha](#join-meeting-by-entering-password-or-captcha)
     - [Make another participant the host](#make-another-participant-the-host)
     - [Invite another participant](#Invite-another-participant)
+    - [Reclaim the host role](#Reclaim-the-host-role)
   - [Meetings Widget changes](#meetings-widget-changes)
     - [Space/Recent Widgets Changes](#spacerecent-widgets-changes)
 - [Troubleshooting](#troubleshooting)
@@ -98,14 +99,26 @@ Refer to the [Implementing Password and Captcha flows](https://github.com/webex/
 
 ## Make another participant the host
 
-A participant can be made a host using the below API. Only a host can make another participant host. 
-
+A participant can be made a host using the [transfer](https://webex.github.io/webex-js-sdk/api/#meetingtransfer) function within a meeting object. Only a host can make another participant host. 
 
 ## Invite another participant
 
-A participant can be invited to the meeting using the below API. Only a host can invite another participant. Participants can be invited using an email address.
+A participant can be invited to the meeting using the [invite](https://webex.github.io/webex-js-sdk/api/#meetinginvite) function within the meeting object. Only a host can invite another participant. Participants can be invited using an email address.
 
-[Meeting invite](https://webex.github.io/webex-js-sdk/api/#meetinginvite)
+## Reclaim the host role
+
+A participant can reclaim host privileges in the meeting by using the [assignRoles](https://webex.github.io/webex-js-sdk/api/#membersassignroles) function within the members object. The code snippet below illustrates its use.
+
+```
+  const selfId = meeting.members.selfId;
+  const role = {
+    type: 'MODERATOR',
+    hasRole: true,
+    hostKey,
+  };
+
+  meeting.members.assignRoles(selfId, [role])
+```
 
 ## Meetings Widget changes
 
