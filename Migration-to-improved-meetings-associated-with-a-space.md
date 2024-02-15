@@ -11,9 +11,7 @@
     - [Reclaim the host role](#Reclaim-the-host-role)
   - [Meetings Widget changes](#meetings-widget-changes)
     - [Space/Recent Widgets Changes](#spacerecent-widgets-changes)
-- [Troubleshooting](#troubleshooting)
-  - [Known Issues](#known-issues)
-  - [Limitations](#limitations)
+- [Limitations](#limitations)
 
 # Introduction
 This guide provides an overview of the improved meeting experience associated with spaces and outlines the impacted areas, along with the necessary adjustments in these areas for the adoption of these improved flows. 
@@ -178,12 +176,7 @@ In this context, you lack the ability to choose the ID for creating or joining a
 
 Please refer to the initial section in this document to distribute licenses among users.
 
-# Troubleshooting
-## Known Issues
-- JoinLink for guest users asks for meeting credentials to allow joining.
-This is a feature gap between converged and non-converged sites. It will be fixed in Jan '24
-
-## Limitations
+# Limitations
 - In the improved meeting experience associated with new spaces, Gmail users can initiate scheduled or instant meetings, while in the classic meeting experience, Gmail users are restricted from starting scheduled or instant meetings.
 
 - In the Webex App, participants not listed as invitees will be placed in the lobby and require admission into the meeting.
