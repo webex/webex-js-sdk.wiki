@@ -21,7 +21,7 @@
 - [Introduction](https://github.com/webex/webex-js-sdk/wiki/Introduction-to-Webex-Meetings)
 - [Quickstart Guide](https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide)
 - [Unified Space Meetings (USM)](https://github.com/webex/webex-js-sdk/wiki/Unified-Space-Meetings-(USM))
-- [Migration to Unified Space Meetings](https://github.com/webex/webex-js-sdk/wiki/Migration-to-Unified-Space-Meetings)
+- [[Migration to improved meetings associated with a space](https://github.com/webex/webex-js-sdk/wiki/Migration-to-improved-meetings-associated-with-a-space)](https://github.com/webex/webex-js-sdk/wiki/Migration-to-improved-meetings-associated-with-a-space)
 - [Password Captcha Flow](https://github.com/webex/webex-js-sdk/wiki/Implementing-Password-and-Captcha-Verification-Flows)
 - [Joining a meeting](https://github.com/webex/webex-js-sdk/wiki/Joining-a-Meeting)
 - [Streams and Effects](https://github.com/webex/webex-js-sdk/wiki/Streams-and-Effects)
