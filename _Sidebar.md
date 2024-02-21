@@ -29,6 +29,6 @@
 - [Video Resolution](https://github.com/webex/webex-js-sdk/wiki/Video-Resolution)
 - [Layout](https://github.com/webex/webex-js-sdk/wiki/Layout)
 - [Advanced Meeting Controls](https://github.com/webex/webex-js-sdk/wiki/Advanced-Meeting-Controls)
-- [Closed Captions](https://github.com/webex/webex-js-sdk/wiki/Webex-Meetings-&-Closed-Captions)
+- [Closed Captions](https://github.com/webex/webex-js-sdk/wiki/Closed-Captions)
 
 
