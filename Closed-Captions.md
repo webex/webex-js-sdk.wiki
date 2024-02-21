@@ -173,7 +173,7 @@ In this API, the `selectedLanguage` will be the language code chosen by the user
 During the meeting, if the caption language needs to be changed, this API needs to be called,
 
 ```javascript
-await meeting.setCaptionLanguage(selectedLanguage);
+const currentCaptionLanguage = await meeting.setCaptionLanguage(selectedLanguage);
 ```
 
 In this API, the `selectedLanguage` will be the language code chosen by the user that was received at the time of starting transcription. When the caption language is chosen, no matter in what language the user speaks, it will be translated to this language
