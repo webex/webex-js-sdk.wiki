@@ -1,4 +1,4 @@
-> ### Table of Contents
+> #### Table of Contents
 > *   [Introduction](#introduction)
 > *   [Prerequisites](#prerequisites)
 > *   [Start Transcription](#start-transcription)
