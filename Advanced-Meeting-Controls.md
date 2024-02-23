@@ -113,50 +113,142 @@ await meeting.sendDTMF(DTMFStringToBeSent);
 
 The meeting transcription happens at the backend and this transcription can be received by listening to an event on the meetings SDK. To start receiving transcription,
 
-- The Webex Assistant needs to be enabled in a meeting
-- The Meeting should also be enabled to receive transcription
+* The meeting host should have the Webex Assistant enabled
+* The user should have joined the meeting
 
-### How to enable a meeting to receive transcription?
+### Start Transcription
 
-A meeting shall be enabled to receive transcription at the time of [joining a meeting](https://github.com/webex/webex-js-sdk/wiki/Joining-a-Meeting) as shown below,
+To start receiving transcription while in a meeting, use the code snippet below.
 
 ```js
-await meeting.join({ receiveTranscription: true });
+await meeting.startTranscription(options);
 ```
+
+### Set Caption & Spoken Languages
+
+When you start the transcription, you will receive the event highlighted below. The payload contains a list of supported Spoken and Caption Languages.
+```js
+meeting.on('meeting:receiveTranscription:started', (payload) => {
+      console.log(payload.captionLanguages);
+      console.log(payload.spokenLanguages);
+});
+```
+The captionLanguages and spokenLanguages are two arrays that contain the language code for the supported languages. The Language Codes are in-match with the [ISO 639 language code](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes).
 
 ### Start Receiving Transcription
 
-A meeting can start receiving transcription information from the Webex backend by subscribing to the following event,
+Listen to the event highlighted below. The payload contains the captions from the meeting audio.
 
 ```js
-const transcriptionContent = document.getElementById('transcript-content');
-meeting.on('meeting:receiveTranscription:started', (payload) => {
-  transcriptionContent.innerHTML += `\n${JSON.stringify(payload)}`;
+meeting.on('meeting:caption-received', (payload) => {
+      //use payload to display captions
 });
 ```
 
-In this event, the payload we receive is a transcription string.
+#### Example of a payload
+
+Here's the example of the payload received from the meeting audio.
+``js
+{
+    "captions": [
+        {
+            "id": "88e1b0c9-7483-b865-f0bd-a685a5234943",
+            "isFinal": true,
+            "text": "Hey, everyone.",
+            "currentSpokenLanguage": "en",
+            "timestamp": "1:22",
+            "speaker": {
+                "speakerId": "8093d335-9b96-4f9d-a6b2-7293423be88a",
+                "name": "Name"
+            }
+        },
+        {
+            "id": "e8fd9c60-1782-60c0-92e5-d5b22c80df2b",
+            "isFinal": true,
+            "text": "That's awesome.",
+            "currentSpokenLanguage": "en",
+            "timestamp": "1:26",
+            "speaker": {
+                "speakerId": "8093d335-9b96-4f9d-a6b2-7293423be88a",
+                "name": "Name"
+            }
+        },
+        {
+            "id": "be398e11-cf08-92e7-a42d-077ecd60aeea",
+            "isFinal": true,
+            "text": "आपका नाम क्या है?",
+            "currentSpokenLanguage": "hi",
+            "timestamp": "1:55",
+            "speaker": {
+                "speakerId": "8093d335-9b96-4f9d-a6b2-7293423be88a",
+                "name": "Name"
+            }
+        },
+        {
+            "id": "84adc1a7-b3c3-5a49-0588-aa787b1437eb",
+            "isFinal": true,
+            "translations": {
+                "en": "What is your name?"
+            },
+            "text": "आपका नाम क्या है?",
+            "currentSpokenLanguage": "hi",
+            "timestamp": "2:11",
+            "speaker": {
+                "speakerId": "8093d335-9b96-4f9d-a6b2-7293423be88a",
+                "name": "Name"
+            }
+        },
+        {
+            "id": "84c89387-cd5d-ce15-1867-562c0a91155f",
+            "isFinal": true,
+            "translations": {
+                "hi": "तुम्हारा नाम क्या है?"
+            },
+            "text": "What's your name?",
+            "currentSpokenLanguage": "en",
+            "timestamp": "2:46",
+            "speaker": {
+                "speakerId": "8093d335-9b96-4f9d-a6b2-7293423be88a",
+                "name": "Name"
+            }
+        }
+    ],
+    "interimCaptions": {
+        "88e1b0c9-7483-b865-f0bd-a685a5234943": [],
+        "e8fd9c60-1782-60c0-92e5-d5b22c80df2b": [],
+        "be398e11-cf08-92e7-a42d-077ecd60aeea": [],
+        "84adc1a7-b3c3-5a49-0588-aa787b1437eb": [],
+        "84c89387-cd5d-ce15-1867-562c0a91155f": []
+    }
+}
+```
+
+### Change the Spoken Language TODO
+
+During the meeting, if you'd like to change the spoken language, use the function below.
+
+```js
+const currentSpokenLanguage = await meeting.setSpokenLanguage(selectedLanguage);
+```
+
+The selectedLanguage is the language code you choose at the time of starting transcription. When the spoken language is chosen and if the user speaks in that language, the caption is displayed in that language itself. 
+At any point, if the caption language is set by the user to a different language, the user who speaks in this language will see the caption in a different language.
+
+### Changing the Caption Language TODO
+
+During the meeting, if the caption language needs to be changed, this API needs to be called,
+
+const currentCaptionLanguage = await meeting.setCaptionLanguage(selectedLanguage);
+In this API, the selectedLanguage will be the language code chosen by the user that was received at the time of starting transcription. When the caption language is chosen, no matter in what language the user speaks, it will be translated to this language
 
 ### Stop Receiving Transcription
 
-A meeting transcription can be stopped as mentioned below,
+To stop receiving the transcription from the SDK, use the function below.
 
 ```js
-meeting.stopReceivingTranscription();
+meeting.stopTranscription();
 ```
 
-<table class="wrapped confluenceTable" style="letter-spacing: 0.0px;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Asynchronous</strong></td><td class="confluenceTd">No</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">None</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">undefined</td></tr></tbody></table>
-
-When the Webex backend stops sending transcription, the `meeting:receiveTranscription:stopped` event will be triggered and it can be listened to as shown below:
-
-```js
-const transcriptionContent = document.getElementById('transcript-content');
-meeting.on('meeting:receiveTranscription:stopped', () => {
-  transcriptionContent.innerHTML = '';
-});
-```
-
-(**Note -** The transcription sending is understood to be stopped only after the above event is received)
 
 ## Using Phone Audio
 
