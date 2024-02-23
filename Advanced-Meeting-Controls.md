@@ -237,7 +237,7 @@ const currentSpokenLanguage = await meeting.setSpokenLanguage(selectedLanguage);
 You choose the selectedLanguage as the language code when you start the transcription. If you select the spoken language and speak in that language, the system displays the caption in the same language. 
 If you set the caption language to a different language at any point, a user speaking in this new language will see the caption in that different language.
 
-### Changing the Caption Language
+### Change the Caption Language
 
 During the meeting, if you'd like to change the caption language, use the function below.
 
