@@ -10,15 +10,18 @@
   - [Unlocking a meeting](#unlocking-a-meeting)
 - [Sending DTMF Tones](#sending-dtmf-tones)
 - [Transcription](#transcription)
-  - [How to enable a meeting to receive transcription?](#how-to-enable-a-meeting-to-receive-transcription)
+  - [Enable Transcription](#enable-transcription)
+  - [Set Caption & Spoken Languages](#set-caption-&-spoken-language)
   - [Start Receiving Transcription](#start-receiving-transcription)
+  - [Change the Spoken Language](#change-the-spoken-language)
+  - [Change the Caption Language](#change-the-caption-language)
   - [Stop Receiving Transcription](#stop-receiving-transcription)
 - [Using Phone Audio](#using-phone-audio)
 - [Effects: Meeting Audio \& Video](#effects-meeting-audio--video)
 
 ## Introduction
 
-This is a wiki that discusses some of the advanced meeting controls available in the Webex Web SDK for Meetings.
+This wiki discusses some of the advanced meeting controls available in the Webex Web SDK for Meetings.
 
 ## Available Controls
 
@@ -116,7 +119,7 @@ The meeting transcription happens at the backend and this transcription can be r
 * The meeting host should have the Webex Assistant enabled
 * The user should have joined the meeting
 
-### Start Transcription
+### Enable Transcription
 
 To start receiving transcription while in a meeting, use the code snippet below.
 
@@ -133,7 +136,7 @@ meeting.on('meeting:receiveTranscription:started', (payload) => {
       console.log(payload.spokenLanguages);
 });
 ```
-The captionLanguages and spokenLanguages are two arrays that contain the language code for the supported languages. The Language Codes are in-match with the [ISO 639 language code](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes).
+The captionLanguages and spokenLanguages are two arrays that contain the language code for the supported languages. The Language Codes conform with the [ISO 639 language code](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes).
 
 ### Start Receiving Transcription
 
@@ -148,7 +151,7 @@ meeting.on('meeting:caption-received', (payload) => {
 #### Example of a payload
 
 Here's the example of the payload received from the meeting audio.
-``js
+```js
 {
     "captions": [
         {
@@ -223,7 +226,7 @@ Here's the example of the payload received from the meeting audio.
 }
 ```
 
-### Change the Spoken Language TODO
+### Change the Spoken Language
 
 During the meeting, if you'd like to change the spoken language, use the function below.
 
@@ -231,15 +234,18 @@ During the meeting, if you'd like to change the spoken language, use the functio
 const currentSpokenLanguage = await meeting.setSpokenLanguage(selectedLanguage);
 ```
 
-The selectedLanguage is the language code you choose at the time of starting transcription. When the spoken language is chosen and if the user speaks in that language, the caption is displayed in that language itself. 
-At any point, if the caption language is set by the user to a different language, the user who speaks in this language will see the caption in a different language.
+You choose the selectedLanguage as the language code when you start the transcription. If you select the spoken language and speak in that language, the system displays the caption in the same language. 
+If you set the caption language to a different language at any point, a user speaking in this new language will see the caption in that different language.
 
-### Changing the Caption Language TODO
+### Changing the Caption Language
 
-During the meeting, if the caption language needs to be changed, this API needs to be called,
+During the meeting, if you'd like to change the caption language, use the function below.
 
+```js
 const currentCaptionLanguage = await meeting.setCaptionLanguage(selectedLanguage);
-In this API, the selectedLanguage will be the language code chosen by the user that was received at the time of starting transcription. When the caption language is chosen, no matter in what language the user speaks, it will be translated to this language
+```
+
+In this API, the user chooses the selectedLanguage as the language code, which the system receives at the start of the transcription. When you choose the caption language, the system will translate any speech, no matter the language, into this selected language.
 
 ### Stop Receiving Transcription
 
@@ -248,7 +254,6 @@ To stop receiving the transcription from the SDK, use the function below.
 ```js
 meeting.stopTranscription();
 ```
-
 
 ## Using Phone Audio
 
