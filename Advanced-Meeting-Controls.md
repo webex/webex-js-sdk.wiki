@@ -129,9 +129,9 @@ await meeting.startTranscription(options);
 
 This table covers details about the options.
 
-| Parameter Name | Description                                                           | Required | Type   | Value                        | 
-|----------------|-----------------------------------------------------------------------|----------|--------|------------------------------|
-| options        | Configuration object to be provided<br>while starting transcription   | No       | Object | `{ spokenLanguage?: String}` |
+| Parameter Name | Description                                                      | Required | Type   | Value                        | 
+|----------------|------------------------------------------------------------------|----------|--------|------------------------------|
+| options        | Configuration object to be provided while starting transcription | No       | Object | `{ spokenLanguage?: String}` |
 
 
 ### Set Caption & Spoken Languages
