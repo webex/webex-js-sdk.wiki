@@ -127,6 +127,13 @@ To start receiving transcription while in a meeting, use the code snippet below.
 await meeting.startTranscription(options);
 ```
 
+This table covers details about the options.
+
+| Parameter Name    | Description | Mandatory? | Type | Value                                   | 
+|---------------|------------|------------|-------------------------------------------------------|
+| options  | Confuguration object to be provided while starting transcription  | No         |  Object |  `{ spokenLanguage?: String}` |
+
+
 ### Set Caption & Spoken Languages
 
 When you start the transcription, you will receive the event highlighted below. The payload contains a list of supported Spoken and Caption Languages.
