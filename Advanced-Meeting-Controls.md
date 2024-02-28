@@ -10,6 +10,7 @@
   - [Unlocking a meeting](#unlocking-a-meeting)
 - [Sending DTMF Tones](#sending-dtmf-tones)
 - [Transcription](#transcription)
+  - [Transcription Socket Connection](#transcription-socket-connection)
   - [Enable Transcription](#enable-transcription)
   - [Set Caption & Spoken Languages](#set-caption-&-spoken-language)
   - [Start Receiving Transcription](#start-receiving-transcription)
@@ -116,8 +117,29 @@ await meeting.sendDTMF(DTMFStringToBeSent);
 
 The meeting transcription happens at the backend and this transcription can be received by listening to an event on the meetings SDK. To start receiving transcription,
 
+* The user should initialise the Webex object with `enableAutomaticLLM` meeting config
 * The meeting host should have the Webex Assistant enabled
 * The user should have joined the meeting
+
+### Transcription Socket Connection
+The Webex Meetings SDK will automatically establish this socket connection when a user initialises the Webex object with the following config,
+```
+webex.init({
+    meetings: {
+       enableAutomaticLLM: true
+    }
+});
+```
+When this is set, when the user joins a meeting, a web socket connection is established between the Browser and the Webex Transcription backend.
+
+#### Transcription Connected Event
+To know if the socket connection is successfully established, the following event should be listened to,
+```
+meeting.on('meeting:transcription:connected', () => {
+    console.log('Transcription Websocket is connected');
+});
+```
+This event will be useful for any apps that wants to turn on transcription by default. (i.e), the app can start the transcription after receiving this event.
 
 ### Enable Transcription
 
