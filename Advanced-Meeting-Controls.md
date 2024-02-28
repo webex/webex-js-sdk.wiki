@@ -122,7 +122,8 @@ The meeting transcription happens at the backend and this transcription can be r
 * The user should have joined the meeting
 
 ### Transcription Socket Connection
-The Webex Meetings SDK will automatically establish this socket connection when a user initialises the Webex object with the following config,
+When a user initializes the Webex object with the provided configuration, the Webex Meetings SDK will automatically establish this socket connection between the browser and the transcription backend
+
 ```
 webex.init({
     meetings: {
@@ -130,16 +131,15 @@ webex.init({
     }
 });
 ```
-When this is set, when the user joins a meeting, a web socket connection is established between the Browser and the Webex Transcription backend.
 
 #### Transcription Connected Event
-To know if the socket connection is successfully established, the following event should be listened to,
+Listen for the following event to determine if the socket connection has been successfully established.
 ```
 meeting.on('meeting:transcription:connected', () => {
     console.log('Transcription Websocket is connected');
 });
 ```
-This event will be useful for any apps that wants to turn on transcription by default. (i.e), the app can start the transcription after receiving this event.
+Apps that wish to enable transcription by default can utilize this event. (i.e) The app can enable transcription right after receiving this event.
 
 ### Enable Transcription
 
