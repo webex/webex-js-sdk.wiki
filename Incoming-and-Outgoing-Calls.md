@@ -252,7 +252,7 @@ Example key-value pair returned by the `getActiveCalls()` method:
     "ca3a511e-81b4-3155-ab47-ff7bd8c0c189": [
      {
          callId: "ce8badee-04cc-463f-a5cf-738b51157165",
-         callerInfo: {}
+         callerInfo: {},
          connected: true,
          correlationId: "0fa25099-01f0-44bc-b988-230c6ba2d25f",
          destination: {
@@ -293,7 +293,7 @@ Example key-value pair returned by the `getActiveCalls()` method:
     "a1cff23f-b3b6-323c-b213-5e12371cfbd6": [
      {
          callId: "b951015c-4a93-428e-9c33-91d894807877",
-         callerInfo: {}
+         callerInfo: {},
          connected: true,
          correlationId: "e16dac14-64dc-4317-8be5-8bc807da44eb",
          destination: {
