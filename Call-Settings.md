@@ -1,60 +1,56 @@
-* [Introduction](#introduction)
-* [Instantiating the CallSettingsClient](#instantiating-the-callsettingsclient)
-* [Public APIs](#public-apis)
-  * [CallSettingResponse](#callSettingResponse)
-  * [Do no Disturb(DND)](#do-not-disturb-dnd)
-     * [Fetch DND status](#fetch-dnd-status)
-     * [ToggleSetting](#togglesetting)
-     * [Set DND status](#set-dnd-status)
-  * [CallForwarding](#call-forwarding)
-     * [Get call forwarding settings](#get-call-forwarding-settings)
-     * [Get call forward always settings](#get-call-forward-always-settings)
-     * [CallForwardAlwaysSetting](#callforwardalwayssetting)
-     * [Set call forwarding settings](#set-call-forwarding-settings) 
-     * [CallForwardSettting](#callforwardsetting)
-  * [Voicemail](#voicemail)
-     * [Fetch voicemail settings](#fetch-voicemail-settings)
-     * [Set voicemail settings](#set-voicemail-settings)
-     * [VoicemailSetting](#voicemailsetting)
-  * [Call Waiting](#call-waiting)
-     * [Get call waiting settings](#get-call-waiting-settings)
+- [Instantiating the CallSettingsClient](#instantiating-the-callsettingsclient)
+- [CallSettingResponse Object](#callsettingresponse-object)
+  - [CallSettingResponse Example](#callsettingresponse-example)
+- [Do Not Disturb (DND)](#do-not-disturb-dnd)
+  - [Fetch DND Status Method](#fetch-dnd-status-method)
+  - [ToggleSetting Object](#togglesetting-object)
+  - [Set DND Status Method](#set-dnd-status-method)
+- [Call Forwarding](#call-forwarding)
+  - [Get Call Forwarding Settings Method](#get-call-forwarding-settings-method)
+  - [Get Call Forward Always Settings Method](#get-call-forward-always-settings-method)
+  - [CallForwardAlwaysSetting Object](#callforwardalwayssetting-object)
+  - [Set Call Forwarding Settings Method](#set-call-forwarding-settings-method)
+  - [CallForwardSetting Object](#callforwardsetting-object)
+- [Voicemail](#voicemail)
+  - [Fetch Voicemail Settings Method](#fetch-voicemail-settings-method)
+  - [Set Voicemail Settings Method](#set-voicemail-settings-method)
+  - [VoicemailSetting Object](#voicemailsetting-object)
+- [Call Waiting](#call-waiting)
+  - [Get Call Waiting Settings Method](#get-call-waiting-settings-method)
 
-# Introduction
+# Webex Calling Web SDK Call Settings
 
-This document helps in understanding the various call settings that are available in the Calling SDK. Calling SDK consists of various modules which are created at the time of its initialization, CallSettingsClient is one of these modules. Refer to the [Getting Started documentation](https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide-(Calling)) to understand how calling instance is created and different modules are instantiated. 
+This article explains the various call settings that are available in the Calling SDK. The Calling SDK consists of various modules which are created at the time of its initialization--`CallSettingsClient` is one of those modules. Refer to the [Getting Started documentation](<https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide-(Calling)>) to understand how a calling instance is created and different modules are instantiated.
 
-CallSettingsClient allows to fetch and update user-specific settings for the following features:
+The `CallSettingsClient` lets you fetch and update user-specific settings for the following features:
 
-1.  Do not disturb (DND)
-2.  Call Forwarding
-3.  Voicemail
-4.  Call waiting
+- Do not disturb (DND)
+- Call Forwarding
+- Voicemail
+- Call Waiting
 
 ## Instantiating the CallSettingsClient
 
+To instantiate a new `CallSettingsClient`:
+
 ```js
-const callSettings = calling.callSettingsClient
+const callSettings = calling.callSettingsClient;
 ```
 
-Public APIs
------------
+Developers have the option to select from multiple backends when working with the Calling SDK, including UCM, Broadworks, and WXCalling. Those backends share similar APIs and implementation methodologies, ensuring a consistent development experience. However, it's important to be aware that certain APIs are specific to particular backends, such as `getCallForwardAlways`, which is exclusive to the UCM backend.
 
-Developers have the option to select from multiple backends when working with the CallingSDK, including UCM, Broadworks, and WXCalling. These backends share similar APIs and implementation methodologies, ensuring a consistent development experience. However, it's important to be aware that certain APIs are specific to particular backends, such as "getCallForwardAlways," which is exclusive to the UCM backend. 
+## CallSettingResponse Object
 
-### CallSettingResponse
+All methods within `callSettingsClient` return a standardized response type known as the `CallSettingResponse`. This response type encompasses three key components: the status code, data, and message. The `data` component of this response object serves as a container for either the `callSettings` object or the `error` object, depending on whether the API call was successful or encountered an issue.
 
-All APIs within the callSettingsClient return a standardized response type known as the "CallSettingResponse". This response type encompasses three key components: the status code, data, and message. The "data" component of this response object serves as a container for either the "callSettings" object or the "error" object, depending on whether the API call was successful or encountered an issue.
+The `callSettings` object, present in the `data` field, contains a variety of data types, each specific to the API invoked. These data types are as follows:
 
-The "callSettings" object, present in the "data" field, contains a variety of data types, each specific to the API invoked. These data types are as follows:
+- [ToggleSetting](#toggleSetting)
+- [CallForwardSetting](#callForwardSetting)
+- [VoicemailSetting](#voicemailSetting)
+- [CallForwardAlwaysSetting](#callForwardAlwaysSetting)
 
-*   [ToggleSetting](#toggleSetting)
-*   [CallForwardSetting](#callForwardSetting)
-*   [VoicemailSetting](#voicemailSetting)
-*   [CallForwardAlwaysSetting](#callForwardAlwaysSetting)
-
-  
-
-**CallSettingResponse**
+### CallSettingResponse Example
 
 ```js
 {
@@ -67,35 +63,35 @@ The "callSettings" object, present in the "data" field, contains a variety of da
 };
 ```
 
-### Do not disturb (DND)
+## Do Not Disturb (DND)
 
-DND feature allows users to temporarily disable notifications or incoming communication on their devices. This feature comprises two available APIs: getDoNotDisturbSetting() and setDoNotDisturbSetting(), each of which is elaborated upon in the following sections.
+The DND feature allows users to temporarily disable notifications or incoming communication on their devices. This feature comprises two available methods: `getDoNotDisturbSetting()` and `setDoNotDisturbSetting()`.
 
-#### Fetch DND status
+### Fetch DND Status Method
 
-This API serves the purpose of retrieving the Do Not Disturb (DND) setting for a user. By default, DND is disabled for users. However, should a user choose to modify their DND setting, this API will provide the updated value, allowing developers to access the current status of DND for the user.  The API returns the [ToggleSetting](#toggleSetting)
-
-  
-
-object in the callSetting object of the response.  
+This method retrieves the Do Not Disturb (DND) setting for a user. By default, DND is disabled for users. However, should a user choose to modify their DND setting, this method returns the updated value. The method returns a [ToggleSetting](#toggleSetting) object in the `callSetting` object of the response.
 
 ```js
 const response = await callSettings.getDoNotDisturbSetting();
 ```
 
-<table class="relative-table wrapped confluenceTable" style="width: 32.533%;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;&nbsp; --</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="#callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
+|                |                                                      |
+| -------------- | ---------------------------------------------------- |
+| **Parameters** | --                                                   |
+| **Returns**    | Promise<[CallSettingResponse](#callSettingResponse)> |
 
-#### ToggleSetting
+### ToggleSetting Object
 
-When the API response is successful, it includes a specific data structure called "ToggleSetting" within the "callSettings" object. The "ToggleSetting" object contains various attributes that provide information related to the Do Not Disturb (DND) setting.
+When the API response is successful, it includes a specific data structure called `ToggleSetting` within the `callSettings` object. The `ToggleSetting` object contains various attributes that provide information related to the Do Not Disturb (DND) setting.
 
-The following table covers the attributes present in the ToggleSetting object.
+The following table covers the attributes present in the `ToggleSetting` object.
 
-<table class="relative-table wrapped confluenceTable"><colgroup><col style="width: 21.7167%;"><col style="width: 57.4905%;"><col style="width: 8.06618%;"><col style="width: 12.7198%;"></colgroup><tbody><tr><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey"><strong>Name</strong></td><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey"><strong>Description</strong></td><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey"><strong>Type</strong></td><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey"><strong>Required</strong></td></tr><tr><td class="confluenceTd">enabled</td><td class="confluenceTd"><code>true</code> if the Do Not Disturb feature is enabled.</td><td class="confluenceTd"><p><em><strong>Boolean</strong></em></p></td><td class="confluenceTd"><p>Yes</p></td></tr><tr><td class="confluenceTd">ringSplashEnabled</td><td class="confluenceTd">Enables a Ring Reminder to play a brief tone on your desktop phone when you receive incoming calls.</td><td class="confluenceTd"><p><em><strong>Boolean</strong></em></p></td><td class="confluenceTd">Yes</td></tr></tbody></table>
+| **Name** | **Description** | **Type** | **Required** |
+| --- | --- | --- | --- |
+| `enabled` | `true` if the Do Not Disturb feature is enabled. | `Boolean` | Yes |
+| `ringSplashEnabled` | Enables a Ring Reminder to play a brief tone on a desktop phone when an incoming call is received. | `Boolean` | Yes |
 
-  
-
- An example of the response for `getDoNotDisturbSetting()` API successful retrieval of the DND settings.
+Here's an example of a response for a successful `getDoNotDisturbSetting()` retrieval of the DND settings:
 
 ```js
 {
@@ -110,21 +106,22 @@ The following table covers the attributes present in the ToggleSetting object.
 }
 ```
 
-#### Set DND status
+### Set DND Status Method
 
-This API serves the purpose of configuring the Do Not Disturb (DND) status for a user. Through this API, users can adjust their DND status as needed. It accepts a boolean parameter: when set to "true," it activates DND, and when set to "false," it deactivates DND for the user. 
+The `setDoNotDisturbSetting()` method configures the Do Not Disturb (DND) status for a user. Using this method, you can let users adjust their DND status as needed. The method accepts a `boolean` parameter which, when to `true`, activates DND, and when set to `false`, deactivates DND.
 
 ```java
 const response = await callSettings.setDoNotDisturbSetting(true);
 ```
 
-  
+|                |                                                      |
+| -------------- | ---------------------------------------------------- |
+| **Parameters** | `Boolean`                                            |
+| **Returns**    | Promise<[CallSettingResponse](#callSettingResponse)> |
 
-<table class="relative-table wrapped confluenceTable" style="width: 32.533%;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">Boolean</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="#callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
+If method call is successful, it returns a new [ToggleSetting](#toggleSetting) object in the `callSetting` object of the response.
 
-If the API is successful, the API returns the new [ToggleSetting](#toggleSetting)  
-
-object in the callSetting object of the response. An example of the response for set`DoNotDisturbSetting(flag) API`.  
+Here's an example of the response for the `setDoNotDisturbSetting(flag)` method:
 
 ```js
 {
@@ -139,23 +136,26 @@ object in the callSetting object of the response. An example of the response for
 }
 ```
 
-### Call Forwarding
+## Call Forwarding
 
-Call forwarding feature that allows users to redirect incoming calls to a different phone number or extension, ensuring they never miss important calls. This feature comprises two available APIs:getCallForwardSetting() and setCallForwardSetting(), each of which is elaborated upon in the following sections.
+The Call Forwarding feature allows you to redirect incoming calls to a different phone number or extension, ensuring users never miss important calls. This feature comprises two methods `getCallForwardSetting()` and `setCallForwardSetting()`.
 
-#### Get call forwarding settings
+### Get Call Forwarding Settings Method
 
- This API facilitates the retrieval of call-forwarding settings for a user. Within the Calling SDK, developers have the flexibility to configure call forwarding preferences, including settings for scenarios such as when the user is engaged in another call, when an incoming call remains unanswered, and even when the user wishes to forward all incoming calls.
+The `getCallForwardSetting()` method facilitates the retrieval of call-forwarding settings for a user. Within the Calling SDK, developers have the flexibility to configure call forwarding preferences, including settings for scenarios such as when the user is engaged in another call, when an incoming call remains unanswered, and even when the user wishes to forward all incoming calls.
 
-In the event of a successful API call, the response includes the [CallForwardSetting](#callForwardSetting) in the callSetting object.  
+Upon a successful method call, the response includes the [CallForwardSetting](#callForwardSetting) in the `callSetting` object.
 
 ```js
-const response = await callSettings.getCallForwardSetting()
+const response = await callSettings.getCallForwardSetting();
 ```
 
-<table class="relative-table wrapped confluenceTable"><colgroup><col style="width: 22.3721%;"><col style="width: 77.6556%;"></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;&nbsp; --</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="#callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
+|                |                                                      |
+| -------------- | ---------------------------------------------------- |
+| **Parameters** | --                                                   |
+| **Returns**    | Promise<[CallSettingResponse](#callSettingResponse)> |
 
-An example of the response for getCallForwardSetting`()` API successful retrieval of the call forwarding settings is given below.
+Here's an example of the response for a successful `getCallForwardSetting()` method call:
 
 ```js
 {
@@ -190,24 +190,34 @@ An example of the response for getCallForwardSetting`()` API successful retrieva
 
 ```
 
-#### Get call forward always settings
+### Get Call Forward Always Settings Method
 
-The Call Forwarding Always feature allows users to ensure that all incoming calls, regardless of their current status or availability, are automatically redirected to a designated destination. This API is designed for fetching the call forwarding always setting, with an added functionality to verify the call forwarding always setting for voicemail. In cases where call forwarding is configured to a specific destination, that destination takes precedence.
+The `getCallForwardAlwaysSetting()` method allows users to ensure that all incoming calls, regardless of their current status or availability, are automatically redirected to a designated destination. This API is designed for fetching the call forwarding always setting, with an added functionality to verify the call forwarding always setting for voicemail. In cases where call forwarding is configured to a specific destination, that destination takes precedence.
 
-The API accepts a directory number for which you wish to retrieve the settings. Upon a successful API call, the response will include the [CallForwardAlwaysSetting](#callForwardAlwaysSetting) in the callSetting object.
+The method accepts a directory number for which you wish to retrieve the settings. On success, the response includes the [CallForwardAlwaysSetting](#callForwardAlwaysSetting) in the `callSetting` object.
 
 ```js
-const directoryNumber = '123456789'
-const response = await callSettings.getCallForwardAlwaysSetting(directoryNumber);
+const directoryNumber = '123456789';
+const response = await callSettings.getCallForwardAlwaysSetting(
+  directoryNumber
+);
 ```
 
-<table class="relative-table wrapped confluenceTable"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;string</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="#callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
+|                |                                                      |
+| -------------- | ---------------------------------------------------- |
+| **Parameters** | `string`                                             |
+| **Returns**    | Promise<[CallSettingResponse](#callSettingResponse)> |
 
-#### CallForwardAlwaysSetting
+### CallForwardAlwaysSetting Object
 
-GetCallForwardAlwaysSetting returns CallForwardAlwaysSetting object in callSetting object. The following table covers the attributes in the CallForwardAlwaysSetting object. Followed by the example code block.
+The `getCallForwardAlwaysSetting()` method returns a `CallForwardAlwaysSetting` object in a `callSetting` object. The following table describes the attributes in the `CallForwardAlwaysSetting` object, followed by an example code block:
 
-<table class="relative-table wrapped confluenceTable"><colgroup><col><col style="width: 21.7167%;"><col style="width: 57.4905%;"><col style="width: 8.06618%;"><col style="width: 12.7198%;"></colgroup><tbody><tr><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey">S.no</td><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey"><strong>Name</strong></td><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey"><strong>Description</strong></td><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey"><strong>Type</strong></td><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey"><strong>Required</strong></td></tr><tr><td colspan="1" class="confluenceTd">1.</td><td class="confluenceTd">enabled</td><td class="confluenceTd">'Always' call forwarding is enabled/disabled</td><td class="confluenceTd"><p><em><strong>Object</strong></em></p></td><td class="confluenceTd"><p>Yes</p></td></tr><tr><td colspan="1" class="confluenceTd">2.</td><td class="confluenceTd">ringReminderEnabled</td><td class="confluenceTd">If <code>true</code>, a brief tone will be played on the person's phone when a call has been forwarded.</td><td class="confluenceTd"><p><em><strong>Boolean</strong></em></p></td><td class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">3.</td><td class="confluenceTd">destinationVoicemailEnabled</td><td class="confluenceTd">Indicates the enabled or disabled state of sending incoming calls to voicemail when the destination is an internal phone number and that number has the voicemail service enabled.</td><td class="confluenceTd"><p><em><strong>Boolean<br></strong></em></p></td><td class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">4.</td><td class="confluenceTd">destination</td><td class="confluenceTd">Destination for 'always' call forwarding</td><td class="confluenceTd"><p><em><strong>string</strong></em></p></td><td class="confluenceTd">No</td></tr></tbody></table>
+| **S.no** | **Name** | **Description** | **Type** | **Required** |
+| --- | --- | --- | --- | --- |
+| 1. | `enabled` | 'Always' call forwarding is enabled/disabled. | `Object` | Yes |
+| 2. | `ringReminderEnabled` | If `true`, a brief tone will be played on the person's phone when a call has been forwarded. | `Boolean` | No |
+| 3. | `destinationVoicemailEnabled` | Indicates the enabled or disabled state of sending incoming calls to voicemail when the destination is an internal phone number and that number has the voicemail service enabled. | `Boolean` | No |
+| 4. | `destination` | Destination for 'always' call forwarding | `String` | No |
 
 ```js
 {
@@ -226,50 +236,74 @@ GetCallForwardAlwaysSetting returns CallForwardAlwaysSetting object in callSetti
 };
 ```
 
-#### Set call forwarding settings
+### Set Call Forwarding Settings Method
 
-This API serves the purpose of configuring call forwarding settings for a specific user. Upon successful execution, it will provide the CallForwardSetting within the callSetting object. The CallForwardSetting comprises individual objects for three scenarios: busy, no answer, and always. Developers can utilize this object to indicate their preferences for call forwarding in these specific situations. Additionally, the API supports business continuity by enabling users to forward calls even when they are not currently connected to any network.
+This API configures call-forwarding settings for a specific user. Upon successful execution, it provides a `CallForwardSetting` object within the `callSetting` object. The `CallForwardSetting` object comprises individual objects for three scenarios, "Always", "Busy", and "No Answer". Developers can use this object to indicate their preferences for call forwarding in those specific situations. Additionally, the API supports business continuity by enabling users to forward calls even when they are not currently connected to any network.
 
 ```js
-const response = await callSettings.setCallForwardSetting(callForwardingSettings);
+const response = await callSettings.setCallForwardSetting(
+  callForwardingSettings
+);
 ```
 
-  
+|                |                                                      |
+| -------------- | ---------------------------------------------------- |
+| **Parameters** | [CallForwardSetting](#callForwardSetting)            |
+| **Returns**    | Promise<[CallSettingResponse](#callSettingResponse)> |
 
-<table class="relative-table wrapped confluenceTable"><colgroup><col style="width: 22.3721%;"><col style="width: 77.6556%;"></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;<span class="inline-comment-marker" data-ref="fce624a1-8767-4524-a551-9e82d7baec55"><a href="#callForwardSetting">CallForwardSetting</a></span></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="#callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
+### CallForwardSetting Object
 
-#### CallForwardSetting
+The `setCallForwarding()` method accepts a `CallForwardSetting` object. The following table covers the attributes in the `CallForwardSetting` object:
 
-SetCallForwarding accepts a CallForwardSetting object. The following table covers the attributes in the CallForwardSetting object.
+| **S.no** | **Name** | **Description** | **Type** | **Required** |
+| --- | --- | --- | --- | --- |
+| 1. | `callForwarding` | Settings related to "Always", "Busy", and "No Answer" call forwarding. | `Object` | Yes |
+| 1.1 | `always` | Settings for forwarding all incoming calls. | `Object` | Yes |
+| 1.1.a | `enabled` | "Always" call forwarding is enabled/disabled. | `Boolean` | Yes |
+| 1.1.b | `destination` | Destination for "Always" call forwarding. | `String` | No |
+| 1.1.c | `ringReminderEnabled` | If `true`, a brief tone will be played on the person's phone when a call has been forwarded. | `Boolean` | No |
+| 1.1.d | `destinationVoicemailEnabled` | Indicates the enabled or disabled state of sending incoming calls to voicemail when the destination is an internal phone number and that number has the voicemail service enabled. | `Boolean` | No |
+| 1.2 | `busy` | Setting for forwarding incoming calls when a person is busy. | `Object` | Yes |
+| 1.2.a | `enabled` | "Busy" call forwarding enabled/disabled. | `Boolean` | Yes |
+| 1.2.b | `destination` | Destination for "Busy" call forwarding. | `String` | No |
+| 1.2.c | `destinationVoicemailEnabled` | Indicates the enabled or disabled state of sending incoming calls to voicemail when the destination is an internal phone number and that number has the voicemail service enabled. | `Boolean` | No |
+| 1.3 | `noAnswer` | Settings for forwarding when the call is not answered. | `Object` | Yes |
+| 1.3.a | `enabled` | "No Answer" call forwarding enabled/disabled. | `Boolean` | Yes |
+| 1.3.b | `destination` | Destination for "No Answer" call forwarding. | `String` | No |
+| 1.3.c | `numberOfRings` | The number of rings before the call will be forwarded if unanswered. | `Number` | No |
+| 1.3.d | `systemMaxNumberOfRings` | System-wide maximum number of rings allowed for `numberOfRings` setting. | `Number` | No |
+| 1.3.e | `destinationVoicemailEnabled` | Indicates the enabled or disabled state of sending incoming calls to voicemail when the destination is an internal phone number and that number has the voicemail service enabled. | `Boolean` | No |
+| 2. | `businessContinuity` | Settings for sending calls to a destination of your choice if your phone is not connected to the network. | `Object` | Yes |
+| 2.1 | `enabled` | Business Continuity is enabled or disabled. | `Boolean` | Yes |
+| 2.2 | `destination` | Destination for Business Continuity. | `String` | No |
+| 2.3 | `destinationVoicemailEnabled` | Indicates the enabled or disabled state of sending incoming calls to the destination number's voicemail if the destination is an internal phone number and that number has the voicemail service enabled. | `Boolean` | No |
 
-<table class="relative-table wrapped confluenceTable" style="width: 75.566%;"><colgroup><col><col style="width: 21.7167%;"><col style="width: 57.4905%;"><col style="width: 8.06618%;"><col style="width: 12.7198%;"></colgroup><tbody><tr><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey">S.no</td><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey" title="Background color : "><strong>Name</strong></td><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey" title="Background color : "><strong>Description</strong></td><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey" title="Background color : "><strong>Type</strong></td><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey" title="Background color : "><strong>Required</strong></td></tr><tr><td colspan="1" class="confluenceTd">1.</td><td class="confluenceTd"><span class="inline-comment-marker" data-ref="51cc1fb3-e62f-4e81-b047-f39c0a28991a">callForwarding</span></td><td class="confluenceTd">Settings related to "Always", "Busy", and "No Answer" call forwarding.</td><td class="confluenceTd"><p><em><strong>Object</strong></em></p></td><td class="confluenceTd"><p>Yes</p></td></tr><tr><td colspan="1" class="confluenceTd">1.1</td><td class="confluenceTd"><span class="inline-comment-marker" data-ref="deabf274-edd1-4cea-935a-b887c59d8029">always</span></td><td class="confluenceTd">Settings for forwarding all incoming calls</td><td class="confluenceTd"><p><em><strong>Object</strong></em></p></td><td class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">1.1.a</td><td class="confluenceTd">enabled</td><td class="confluenceTd">'always' call forwarding is enabled/disabled</td><td class="confluenceTd"><p><em><strong>Boolean<br></strong></em></p></td><td class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">1.1.b</td><td class="confluenceTd">destination</td><td class="confluenceTd">Destination for 'always' call forwarding</td><td class="confluenceTd"><p><em><strong>string</strong></em></p></td><td class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">1.1.c</td><td class="confluenceTd">&nbsp;ringReminderEnabled</td><td class="confluenceTd"><p>If <code>true</code>, a brief tone will be played on the person's phone when a call has been forwarded.</p></td><td class="confluenceTd"><p><em><strong>Boolean</strong></em></p></td><td class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">1.1.d</td><td colspan="1" class="confluenceTd">destinationVoicemailEnabled</td><td colspan="1" class="confluenceTd">Indicates the enabled or disabled state of sending incoming calls to voicemail when the destination is an internal phone number and that number has the voicemail service enabled.</td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">1.2</td><td colspan="1" class="confluenceTd">busy</td><td colspan="1" class="confluenceTd">Setting for forwarding incoming calls when a person is busy</td><td colspan="1" class="confluenceTd"><em><strong>Object</strong></em></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">1.2.a</td><td colspan="1" class="confluenceTd">enabled</td><td colspan="1" class="confluenceTd">'busy' call forwarding enabled/disabled</td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">1.2.b</td><td colspan="1" class="confluenceTd">destination</td><td colspan="1" class="confluenceTd">Destination for 'busy' call forwarding</td><td colspan="1" class="confluenceTd"><em><strong>string</strong></em></td><td colspan="1" class="confluenceTd"><p>No</p></td></tr><tr><td colspan="1" class="confluenceTd">1.2.c</td><td colspan="1" class="confluenceTd">destinationVoicemailEnabled</td><td colspan="1" class="confluenceTd">Indicates the enabled or disabled state of sending incoming calls to voicemail when the destination is an internal phone number and that number has the voicemail service enabled.</td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">1.3</td><td colspan="1" class="confluenceTd">noAnswer</td><td colspan="1" class="confluenceTd">Settings for forwarding when the call is not answered</td><td colspan="1" class="confluenceTd"><em><strong>Object</strong></em></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">1.3.a</td><td colspan="1" class="confluenceTd">enabled</td><td colspan="1" class="confluenceTd">'noAnswer' call forwarding enabled/disabled</td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">1.3.b</td><td colspan="1" class="confluenceTd">destination</td><td colspan="1" class="confluenceTd">Destination for 'noAnswer' call forwarding</td><td colspan="1" class="confluenceTd"><em><strong>string</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">1.3.c</td><td colspan="1" class="confluenceTd">numberOfRings</td><td colspan="1" class="confluenceTd">The number of rings before the call will be forwarded if unanswered.</td><td colspan="1" class="confluenceTd"><em><strong>number</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">1.3.d</td><td colspan="1" class="confluenceTd">systemMaxNumberOfRings</td><td colspan="1" class="confluenceTd">System-wide maximum number of rings allowed for <code>numberOfRings</code> setting.</td><td colspan="1" class="confluenceTd"><em><strong>number</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">1.3.e</td><td colspan="1" class="confluenceTd">destinationVoicemailEnabled</td><td colspan="1" class="confluenceTd">Indicates the enabled or disabled state of sending incoming calls to voicemail when the destination is an internal phone number and that number has the voicemail service enabled.</td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">2.</td><td colspan="1" class="confluenceTd">businessContinuity</td><td colspan="1" class="confluenceTd">Settings for sending calls to a destination of your choice if your phone is not connected to the network.</td><td colspan="1" class="confluenceTd"><em><strong>Object</strong></em></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">2.1</td><td colspan="1" class="confluenceTd">enabled</td><td colspan="1" class="confluenceTd">Business Continuity is enabled or disabled.</td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">2.2</td><td colspan="1" class="confluenceTd">destination</td><td colspan="1" class="confluenceTd">Destination for Business Continuity.</td><td colspan="1" class="confluenceTd"><em><strong>string</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">2.3</td><td colspan="1" class="confluenceTd">destinationVoicemailEnabled</td><td colspan="1" class="confluenceTd"><p>Indicates the enabled or disabled state of sending incoming calls to the destination number's voicemail if the destination is an internal phone number and that number has the voicemail service enabled.</p></td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr></tbody></table>
-
-An example of a CallForwardSetting object is given below
+Here's an example of a `CallForwardSetting` object:
 
 ```js
 const callForwardingSettings = {
   callForwarding: {
     always: {
-      enabled: false,
+      enabled: false
     },
     busy: {
-      enabled: false,
+      enabled: false
     },
     noAnswer: {
       enabled: true,
       destination: '123123',
-      numberOfRings: 3,
-    },
+      numberOfRings: 3
+    }
   },
   businessContinuity: {
     enabled: true,
-	destination: '321321',
- 	destinationVoicemailEnabled: false
-  },
-}
+    destination: '321321',
+    destinationVoicemailEnabled: false
+  }
+};
 ```
 
-An example of the response for `setCallForwardingSetting``(callForwardingSettings)` api.
+Here's an example of a response for the `setCallForwardingSetting()` method:
 
 ```js
 {
@@ -308,19 +342,22 @@ An example of the response for `setCallForwardingSetting``(callForwardingSetting
 
 ```
 
-### Voicemail
+## Voicemail
 
-#### Fetch voicemail settings
+### Fetch Voicemail Settings Method
 
-This API is used to retrieve the voicemail configuration settings for a user. In the event of a successful API call, it will provide the [VoicemailSetting](#voicemailSetting) within the callSetting object.  
+The `getVoicemailSetting()` method is used to retrieve the voicemail configuration settings for a user. If the method call is successful, it returns a [VoicemailSetting](#voicemailSetting) object within a `callSetting` object.
 
 ```js
-const response = await callSettings.getVoicemailSetting(); 
+const response = await callSettings.getVoicemailSetting();
 ```
 
-<table class="relative-table wrapped confluenceTable" style="width: 32.533%;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;&nbsp; --</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="#callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
+|                |                                                      |
+| -------------- | ---------------------------------------------------- |
+| **Parameters** | --                                                   |
+| **Returns**    | Promise<[CallSettingResponse](#callSettingResponse)> |
 
-An example of the response for getVoicemailSetting`()` API successful retrieval of the voicemail settings.
+Here's an example of a response for a successful `getVoicemailSetting()` method call:
 
 ```js
 {
@@ -355,7 +392,7 @@ An example of the response for getVoicemailSetting`()` API successful retrieval 
             "messageStorage": {
                 "mwiEnabled": true,
                 "storageType": "INTERNAL",
-                "externalEmail": "atlas.test.wxcwebrtc.user50+client5@gmail.com"
+                "externalEmail": "atlas.test.wxcwebrtc.user50+client5@example.com"
             },
             "faxMessage": {
                 "enabled": false
@@ -367,58 +404,92 @@ An example of the response for getVoicemailSetting`()` API successful retrieval 
 }
 ```
 
-#### Set voicemail settings
+### Set Voicemail Settings Method
 
-Developers can utilize this API to allow users to make choices regarding call handling: they can opt to route callers to voicemail when the user is occupied, when a call goes unanswered, or choose to direct all incoming calls to voicemail. If the API is successful it returns the [VoicemailSetting](#voicemailSetting) in the callSetting object.
+The `setVoicemailSetting()` method lets you make choices regarding call handling: you can route callers to voicemail when a user is occupied, when a call goes unanswered, or choose to direct all incoming calls to voicemail. If the method call is successful it returns a [VoicemailSetting](#voicemailSetting) object in the `callSetting` object.
 
 ```js
 const response = await callSettings.setVoicemailSetting(voicemailSetting);
 ```
 
-  
+|                |                                                      |
+| -------------- | ---------------------------------------------------- |
+| **Parameters** | [VoicemailSetting](#voicemailSetting)                |
+| **Returns**    | Promise<[CallSettingResponse](#callSettingResponse)> |
 
-<table class="relative-table wrapped confluenceTable" style="width: 32.533%;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd"><a href="#voicemailSetting">VoicemailSetting</a></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd"><span class="inline-comment-marker" data-ref="3f48b933-5344-4f74-a114-71299ddad81d">Promise&lt;<a href="#callSettingResponse">CallSettingResponse</a>&gt;</span></td></tr></tbody></table>
+### VoicemailSetting Object
 
-#### VoicemailSetting
+`SetVoicemailSetting()` accepts a `VoicemailSetting` object. The following table covers the attributes in the `VoicemailSetting` object:
 
-SetVoicemailSetting accepts a VoicemailSetting object. The following table covers the attributes in the VoicemailSetting object.
+| **S.no** | **Name** | **Description** | **Type** | **Required** |
+| --- | --- | --- | --- | --- |
+| 1. | `enabled` | Voicemail is enabled or disabled. | `Boolean` | Yes |
+| 2. | `sendAllCalls` | Settings for sending all calls to voicemail. | `Object` | Yes |
+| 2. a | `enabled` | All calls will be sent to voicemail. | `Boolean` | Yes |
+| 3. | `sendBusyCalls` | Settings for sending calls to voicemail when the line is busy. | `Object` | Yes |
+| 3. a | `enabled` | Calls will be sent to voicemail when busy. | `Boolean` | Yes |
+| 3. b | `greeting` | Type of greeting to be played, 'default' or 'custom'. | `String` | No |
+| 3. c | `greetingUploaded` | True if a custom greeting is uploaded. | `Boolean` | No |
+| 4. | `sendUnansweredCalls` | Settings for sending calls to voicemail when the line is busy. | `Object` | Yes |
+| 4. a | `enabled` | Unanswered call sent to voicemail is enabled or disabled. | `Boolean` | Yes |
+| 4. b | `greeting` | Type of greeting to be played, 'default' or 'custom'. | `String` | No |
+| 4. c | `greetingUploaded` | True if a custom greeting is uploaded. | `Boolean` | No |
+| 4. d | `numberOfRings` | The number of rings before an unanswered call will be sent to voicemail. | `Number` | Yes |
+| 4. e | `systemMaxNumberOfRings` | System-wide maximum number of rings allowed for the `numberOfRings` setting. | `Number` | No |
+| 5. | `notifications` | Settings for notifications when there are any new voicemails. | `Object` | Yes |
+| 5. a | `enabled` | Notifications for voicemails will be sent. | `Boolean` | Yes |
+| 5. b | `destination` | Email address to which the notification will be sent. | `String` | No |
+| 6. | `transferToNumber` | Settings for voicemail caller to transfer to a different number by pressing zero (0). | `Object` | No |
+| 6. a | `enabled` | Enable or disable voicemail caller transfer to a destination by pressing zero (0). | `Boolean` | No |
+| 6. b | `destination` | The number voicemail caller will be transferred to when they press zero (0). | `String` | No |
+| 7. | `emailCopyOfMessage` | Settings for sending a copy of new voicemail message audio via email. | `Object` | Yes |
+| 7. a | `enabled` | When `true` copy of the new voicemail message audio will be sent to the designated email. | `Boolean` | Yes |
+| 7. b | `emailId` | Email address to which the new voicemail audio will be sent. | `String` | No |
+| 8. | `messageStorage` | Settings for storage for new voicemails. | `Object` | Yes |
+| 8. a | `mwiEnabled` | When `true` desktop phone will indicate there are new voicemails. | `Boolean` | Yes |
+| 8. b | `storageType` | Designates which type of voicemail message storage is used, 'internal' or 'external'. | `String` | Yes |
+| 8. c | `externalEmail` | External email address to which the new voicemail audio will be sent. | `String` | No |
+| 9. | `faxMessage` | Settings for FAX messages for new voicemails. | `Object` | No |
+| 9. a | `enabled` | When `true` FAX messages for new voicemails will be sent to the designated number. | `Boolean` | No |
+| 9. b | `phoneNumber` | Designates phone number for FAX. | `String` | No |
+| 9. c | `extension` | Designates optional extension for FAX. | `String` | No |
+| 10. | `voiceMessageForwardingEnabled` | If `true` voicemail forwarding is enabled. | `Boolean` | No |
 
-<table class="relative-table wrapped confluenceTable" style="width: 80.2498%;"><colgroup><col><col style="width: 19.5067%;"><col style="width: 54.9821%;"><col style="width: 13.2392%;"><col style="width: 12.2655%;"></colgroup><tbody><tr><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey">S.no</td><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey"><strong>Name</strong></td><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey"><strong>Description</strong></td><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey"><strong>Type</strong></td><td class="highlight-grey confluenceTd" colspan="1" data-highlight-colour="grey"><strong>Required</strong></td></tr><tr><td colspan="1" class="confluenceTd">1.</td><td class="confluenceTd">enabled</td><td class="confluenceTd">Voicemail is enabled or disabled.</td><td class="confluenceTd"><p><em><strong>Boolean</strong></em></p></td><td class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">2.</td><td class="confluenceTd">sendAllCalls</td><td class="confluenceTd">Settings for sending all calls to voicemail.</td><td class="confluenceTd"><strong>Object</strong></td><td class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">2. a</td><td class="confluenceTd"><span class="inline-comment-marker" data-ref="b7286252-2dbe-425b-a05d-76634d6989e5">enabled</span></td><td class="confluenceTd">All calls will be sent to voicemail.</td><td class="confluenceTd"><em><strong>Boolean</strong></em></td><td class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">3.</td><td class="confluenceTd">sendBusyCalls</td><td class="confluenceTd">Settings for sending calls to voicemail when the line is busy.</td><td class="confluenceTd"><em><strong>Object</strong></em></td><td class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">3. a</td><td class="confluenceTd">enabled</td><td class="confluenceTd">Calls will be sent to voicemail when busy.</td><td class="confluenceTd"><em><strong>Boolean</strong></em></td><td class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">3. b</td><td colspan="1" class="confluenceTd">&nbsp;greeting</td><td colspan="1" class="confluenceTd">Type of greeting to be played, 'default' or 'custom'</td><td colspan="1" class="confluenceTd"><p><em><strong>string</strong></em></p></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">3. c</td><td colspan="1" class="confluenceTd">greetingUploaded</td><td colspan="1" class="confluenceTd">True if a custom greeting is uploaded</td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">4.</td><td colspan="1" class="confluenceTd">sendUnansweredCalls</td><td colspan="1" class="confluenceTd">Settings for sending calls to voicemail when the line is busy.</td><td colspan="1" class="confluenceTd"><em><strong>Object</strong></em></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">4. a</td><td colspan="1" class="confluenceTd">enabled</td><td colspan="1" class="confluenceTd">Unanswered call sent to voicemail is enabled or disabled.</td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">4. b</td><td colspan="1" class="confluenceTd">greeting</td><td colspan="1" class="confluenceTd">Type of greeting to be played, 'default' or 'custom'</td><td colspan="1" class="confluenceTd"><em><strong>string</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">4. c</td><td colspan="1" class="confluenceTd">greetingUploaded</td><td colspan="1" class="confluenceTd">True if a custom greeting is uploaded</td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">4. d</td><td colspan="1" class="confluenceTd">numberOfRings</td><td colspan="1" class="confluenceTd">The number of rings before an unanswered call will be sent to voicemail.</td><td colspan="1" class="confluenceTd"><em><strong>number</strong></em></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">4. e</td><td colspan="1" class="confluenceTd">systemMaxNumberOfRings</td><td colspan="1" class="confluenceTd">System-wide maximum number of rings allowed for <code>numberOfRings</code> setting</td><td colspan="1" class="confluenceTd"><em><strong>number</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">5.</td><td colspan="1" class="confluenceTd">notifications</td><td colspan="1" class="confluenceTd">Settings for notifications when there are any new voicemails.</td><td colspan="1" class="confluenceTd"><em><strong>Object</strong></em></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">5. a</td><td colspan="1" class="confluenceTd">enabled</td><td colspan="1" class="confluenceTd">Notifications for voicemails will be sent.</td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">5. b</td><td colspan="1" class="confluenceTd">destination</td><td colspan="1" class="confluenceTd">Email address to which the notification will be sent.</td><td colspan="1" class="confluenceTd"><em><strong>string</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">6.</td><td colspan="1" class="confluenceTd">transferToNumber</td><td colspan="1" class="confluenceTd">Settings for voicemail caller to transfer to a different number by pressing zero (0).</td><td colspan="1" class="confluenceTd"><em><strong>Object</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">6. a</td><td colspan="1" class="confluenceTd">enabled</td><td colspan="1" class="confluenceTd">Enable or disable voicemail caller transfer to a destination by pressing zero (0).</td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">6. b</td><td colspan="1" class="confluenceTd">destination</td><td colspan="1" class="confluenceTd">The number voicemail caller will be transferred to when they press zero (0).</td><td colspan="1" class="confluenceTd"><em><strong>string</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">7.</td><td colspan="1" class="confluenceTd">emailCopyOfMessage</td><td colspan="1" class="confluenceTd">Settings for sending a copy of new voicemail message audio via email.</td><td colspan="1" class="confluenceTd"><em><strong>Object</strong></em></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">7. a</td><td colspan="1" class="confluenceTd">enabled</td><td colspan="1" class="confluenceTd">When <code>true</code> copy of the new voicemail message audio will be sent to the designated email.</td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">7. b</td><td colspan="1" class="confluenceTd">emailId</td><td colspan="1" class="confluenceTd">Email address to which the new voicemail audio will be sent.</td><td colspan="1" class="confluenceTd"><em><strong>string</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">8.</td><td colspan="1" class="confluenceTd">messageStorage</td><td colspan="1" class="confluenceTd">Settings for storage for new voicemails</td><td colspan="1" class="confluenceTd"><em><strong>Object</strong></em></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">8. a</td><td colspan="1" class="confluenceTd">mwiEnabled</td><td colspan="1" class="confluenceTd">When <code>true</code> desktop phone will indicate there are new voicemails.</td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">8. b</td><td colspan="1" class="confluenceTd">storageType</td><td colspan="1" class="confluenceTd">Designates which type of voicemail message storage is used, 'internal' or 'external'</td><td colspan="1" class="confluenceTd"><em><strong>string</strong></em></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">8. c</td><td colspan="1" class="confluenceTd">externalEmail</td><td colspan="1" class="confluenceTd">External email address to which the new voicemail audio will be sent.</td><td colspan="1" class="confluenceTd"><em><strong>string</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">9.</td><td colspan="1" class="confluenceTd">faxMessage</td><td colspan="1" class="confluenceTd">Settings for fax messages for new voicemails</td><td colspan="1" class="confluenceTd"><em><strong>Object</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">9. a</td><td colspan="1" class="confluenceTd">enabled</td><td colspan="1" class="confluenceTd">When <code>true</code> fax messages for new voicemails will be sent to the designated number.</td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">9. b</td><td colspan="1" class="confluenceTd">phoneNumber</td><td colspan="1" class="confluenceTd">Designates phone number for fax.</td><td colspan="1" class="confluenceTd"><em><strong>string</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">9. c</td><td colspan="1" class="confluenceTd">extension</td><td colspan="1" class="confluenceTd">Designates optional extension for fax.</td><td colspan="1" class="confluenceTd"><em><strong>string</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr><tr><td colspan="1" class="confluenceTd">10.</td><td colspan="1" class="confluenceTd">voiceMessageForwardingEnabled</td><td colspan="1" class="confluenceTd"><br></td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">No</td></tr></tbody></table>
+Here's an example of a configured `VoiceMailSetting` object along with a call to the `setVoicemailSetting()` method:
 
 ```js
 const voicemailSetting = {
-      enabled: true,
-      sendAllCalls: {
-        enabled: false,
-      },
-      sendBusyCalls: {
-        enabled: true,
-      },
-      sendUnansweredCalls: {
-        enabled: true,
-        numberOfRings: 3,
-      },
-      notifications: {
-        enabled: true,
-        destination: dummyEmail,
-      },
-      emailCopyOfMessage: {
-        enabled: true,
-        emailId: dummyEmail,
-      },
-      messageStorage: {
-        mwiEnabled: true,
-        storageType: 'INTERNAL',
-        externalEmail: dummyEmail,
-      },
-      voiceMessageForwardingEnabled: false,
-    };
-
+  enabled: true,
+  sendAllCalls: {
+    enabled: false
+  },
+  sendBusyCalls: {
+    enabled: true
+  },
+  sendUnansweredCalls: {
+    enabled: true,
+    numberOfRings: 3
+  },
+  notifications: {
+    enabled: true,
+    destination: dummyEmail
+  },
+  emailCopyOfMessage: {
+    enabled: true,
+    emailId: dummyEmail
+  },
+  messageStorage: {
+    mwiEnabled: true,
+    storageType: 'INTERNAL',
+    externalEmail: dummyEmail
+  },
+  voiceMessageForwardingEnabled: false
+};
 
 const response = await callSettingsClient.setVoicemailSetting(voicemailSetting);
 ```
 
-An example of the successful response for setVoicemailSetting`()` API is given below.
+Here's an example of a response for a successful `setVoicemailSetting()` call:
 
 ```js
 {
@@ -450,19 +521,22 @@ An example of the successful response for setVoicemailSetting`()` API is given b
 }
 ```
 
-### Call Waiting
+## Call Waiting
 
-#### Get call waiting settings
+### Get Call Waiting Settings Method
 
-Call waiting is a feature that allows a user to receive incoming calls while they are already on an active call. When call waiting is enabled, the user is notified of an incoming call and given the option to put the current call on hold temporarily to answer the new call. This API is used to get the call waiting settings for a user.
+Call waiting allows users to receive incoming calls while they are already on an active call. When call waiting is enabled, the user is notified of an incoming call and given the option to put the current call on hold temporarily to answer the new call. The `getCallWaitingSetting()` method retrieves the call waiting settings for a user.
 
 ```js
 const response = await callSettings.getCallWaitingSetting();
 ```
 
-<table class="relative-table wrapped confluenceTable" style="width: 32.533%;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">&nbsp;&nbsp; --</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;<a href="#callSettingResponse">CallSettingResponse</a>&gt;</td></tr></tbody></table>
+|                |                                                      |
+| -------------- | ---------------------------------------------------- |
+| **Parameters** | --                                                   |
+| **Returns**    | Promise<[CallSettingResponse](#callSettingResponse)> |
 
-An example of the response for getCallWaitingSetting`()` API successful retrieval of the call waiting settings.
+Here's an example of a response for a successful `getCallWaitingSetting()` method call:
 
 ```js
 {
