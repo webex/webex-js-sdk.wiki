@@ -65,7 +65,7 @@ const calling = await Calling.init({ webex, callingConfig });
 
 ### Option 2
 
-1.  Pass the `webex` and `callingConfig` objects as arguments and create a new `Calling` instance. (Refer to the [attribute section](<https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide-(Calling)#default-attributes>) for Webex configuration attributes).
+1.  Pass the `webex` and `callingConfig` objects as arguments and create a new `Calling` instance. (Refer to the [attribute section](<https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide-(Calling)#client-configuration>) for Webex configuration attributes).
 2.  Wait for the Calling instance to be ready by listening for the `ready` event.
 3.  Once the `ready` event is received, call the `register()` method to trigger Webex Device Manager registration, which establishes a mercury connection and initializes the various client modules within the Calling object.
 
