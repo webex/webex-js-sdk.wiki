@@ -52,9 +52,7 @@ The constant, `lines`, is an object where the keys are the `lineId` of each line
 
 <div><Callout type="info">Please refer to [the getting started documentation](https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide-(Calling)) for information on the creation and initialization of the `Calling` object. The example above is just pseudocode indicating that `callingClient` is a part of the main `calling` object).</Callout></div>
 
-Each of the line objects contain the following information:
-
-//#REVIEW In other pages, the Type column is at end of the table.
+Each of the line objects contains the following information:
 
 | **Properties** | **Description** | **Type** |
 | --- | --- | --- |
