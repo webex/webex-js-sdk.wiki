@@ -247,7 +247,7 @@ Example key-value pair returned by the `getActiveCalls()` method:
 
 #### LineToCallMap Example
 
-```json
+```js
 {
     "ca3a511e-81b4-3155-ab47-ff7bd8c0c189": [
      {
