@@ -23,14 +23,15 @@
 
 - [Introduction](https://github.com/webex/webex-js-sdk/wiki/Introduction-to-Webex-Meetings)
 - [Quickstart Guide](https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide)
-- [Unified Space Meetings (USM)](https://github.com/webex/webex-js-sdk/wiki/Unified-Space-Meetings-(USM))
-- [Migration to improved meetings associated with a space](https://github.com/webex/webex-js-sdk/wiki/Migration-to-improved-meetings-associated-with-a-space)
-- [Password Captcha Flow](https://github.com/webex/webex-js-sdk/wiki/Implementing-Password-and-Captcha-Verification-Flows)
-- [Joining a meeting](https://github.com/webex/webex-js-sdk/wiki/Joining-a-Meeting)
-- [Streams and Effects](https://github.com/webex/webex-js-sdk/wiki/Streams-and-Effects)
-- [Dialing into or out of a meeting](https://github.com/webex/webex-js-sdk/wiki/Dialing-into-or-out-of-a-meeting)
-- [Video Resolution](https://github.com/webex/webex-js-sdk/wiki/Video-Resolution)
-- [Layout](https://github.com/webex/webex-js-sdk/wiki/Layout)
-- [Advanced Meeting Controls](https://github.com/webex/webex-js-sdk/wiki/Advanced-Meeting-Controls)
-
+- **Basic Features**
+  - [Joining a meeting](https://github.com/webex/webex-js-sdk/wiki/Joining-a-Meeting)
+  - [Unified Space Meetings (USM)](https://github.com/webex/webex-js-sdk/wiki/Unified-Space-Meetings-(USM))
+  - [Migration to improved meetings associated with a space](https://github.com/webex/webex-js-sdk/wiki/Migration-to-improved-meetings-associated-with-a-space)
+  - [Password Captcha Flow](https://github.com/webex/webex-js-sdk/wiki/Implementing-Password-and-Captcha-Verification-Flows)
+- **Advanced Features**
+  - [Streams and Effects](https://github.com/webex/webex-js-sdk/wiki/Streams-and-Effects)
+  - [Dialing into or out of a meeting](https://github.com/webex/webex-js-sdk/wiki/Dialing-into-or-out-of-a-meeting)
+  - [Video Resolution](https://github.com/webex/webex-js-sdk/wiki/Video-Resolution)
+  - [Advanced Meeting Controls](https://github.com/webex/webex-js-sdk/wiki/Advanced-Meeting-Controls)
+  - [Layout](https://github.com/webex/webex-js-sdk/wiki/Layout)
 
