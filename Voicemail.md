@@ -1,37 +1,28 @@
-*   [Introduction](#introduction)
-*   [Initializing the VoicemailClient](#initializing-the-voicemailclient)
-*   [Voicemail Information API](#voicemial-information-api)
-    *   [Voicemail Response Object](#voicemail-response-object)
-    *   [Fetching Voicemail List](#fetching-voicemail-list)
-    *   [Fetching Voicemail Summary](#fetching-voicemail-summary)
-    *   [Fetching Voicemail Transcription](#fetching-voicemail-transcription)
-*   [Voicemail Action APIs](#voicemail-action-apis)
-    *   [Marking Voicemail As Read](#marking-voicemail-as-read)
-    *   [Marking Voicemail As Unread](#marking-voicemail-as-unread)
-    *   [Deleting a Voicemail](#deleting-a-voicemail)
+- [Initialize the voicemailClient](#initialize-the-voicemailclient)
+- [Voicemail Response Object](#voicemail-response-object)
+  - [Fetch a Voicemail List](#fetch-a-voicemail-list)
+- [Fetch a Voicemail Summary](#fetch-a-voicemail-summary)
+- [Fetch a Voicemail Transcription](#fetch-a-voicemail-transcription)
+  - [Mark a Voicemail As Read](#mark-a-voicemail-as-read)
+- [Mark a Voicemail As Unread](#mark-a-voicemail-as-unread)
+- [Delete a Voicemail](#delete-a-voicemail)
 
-# Introduction
+# Webex Calling Web SDK Voicemail
 
+The `VoicemailClient` object is a supplementary Calling SDK module that adds comprehensive support for voicemail functionality. Before continuing, refer to the [Quickstart Guide](<https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide-(Calling)>) to understand how `Call` objects are created and how different modules are instantiated. The `VoicemailClient` object offers a variety of functions which are covered in this article in detail.
 
-The `VoicemailClient` is one of these modules. Refer to the [Quickstart guide](https://github.com/webex/webex-js-sdk/wiki/Quickstart-Guide-(Calling)) to understand how calling instance is created and different modules are instantiated. `VoicemailClient` offers variety of functions which are covered below in this document in detail. 
+## Initialize the voicemailClient
 
-The voicemail client instance needs to be initialized in order to fetch the voicemail backend.
-
-# Initializing the VoicemailClient 
-
+The voicemail client instance must be initialized to enable access to the voicemail backend services using the `init()` methood of the `voicemailClient` object:
 
 ```javascript
-   const voicemailClient = calling.voicemailClient; 
-   const initResponse = await voicemailClient.init();
+const voicemailClient = calling.voicemailClient;
+const initResponse = await voicemailClient.init();
 ```
-
-# Voicemail Information API
 
 ## Voicemail Response Object
 
-This is the response type returned by the voicemail client for the various functionalities invoked. 
-
-**VoicemailResponseEvent**
+Here's an example response from the voicemailClient method:
 
 ```javascript
 {
@@ -50,28 +41,124 @@ This is the response type returned by the voicemail client for the various funct
 };
 ```
 
-## Fetching Voicemail List
+### Fetch a Voicemail List
 
-Retrieves the voicemails present in the voicemail box of the user.
+The `getVoicemailList()` method retrieves the voicemails present in the voicemail box of the user:
 
 ```javascript
-   const voicemailListResponse = await voicemailClient.getVoicemailList(OFFSET, OFFSETLIMIT, SORT.DESC, true);
+const voicemailListResponse = await voicemailClient.getVoicemailList(
+  OFFSET,
+  OFFSETLIMIT,
+  SORT.DESC,
+  true
+);
 ```
 
-<table class="relative-table wrapped confluenceTable" style="width: 56.4384%;"><colgroup><col style="width: 11.6618%;"><col style="width: 88.3382%;"></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd"><p class="auto-cursor-target">options</p><div class="table-wrap"><table class="wrapped confluenceTable"><tbody><tr><th colspan="1" class="confluenceTh">Name</th><th colspan="1" class="confluenceTh">Description</th><th colspan="1" class="confluenceTh">Values</th><th colspan="1" class="confluenceTh">Required</th></tr><tr><td class="confluenceTd">&nbsp;sort</td><td class="confluenceTd">&nbsp;Sorting order of voicemail list (ASC | DESC).<br>&nbsp;</td><td class="confluenceTd"><p><em><strong>String</strong></em></p><div class="table-wrap"><table class="wrapped confluenceTable"><tbody><tr><td class="confluenceTd"><em><strong>ASC</strong></em></td><td class="confluenceTd"><em><strong>DESC</strong></em></td></tr></tbody></table></div></td><td class="confluenceTd">yes</td></tr><tr><td class="confluenceTd">offset</td><td class="confluenceTd"><p>Number of records to skip.</p><p><br></p></td><td class="confluenceTd"><p><em><strong>Number</strong></em></p><p><br></p></td><td class="confluenceTd">yes</td></tr><tr><td class="confluenceTd">offsetLimit</td><td class="confluenceTd">&nbsp;Number of voicemail list to fetch from the offset.<br><br></td><td class="confluenceTd"><p><em><strong>String</strong></em></p></td><td class="confluenceTd">yes</td></tr><tr><td colspan="1" class="confluenceTd">refresh</td><td colspan="1" class="confluenceTd">&nbsp;Refresh the list of voicemails from backend.</td><td colspan="1" class="confluenceTd"><em><strong>Boolean</strong></em></td><td colspan="1" class="confluenceTd">yes</td></tr></tbody></table></div></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" colspan="1" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td colspan="1" class="confluenceTd"><span style="color: rgb(0,51,102);"><span class="inline-comment-marker" data-ref="6156e8fb-0fb1-4f2a-98c9-658ece2eebfb"><strong>Promise&lt;VoicemailResponseEvent&gt;</strong></span></span><strong><br></strong></td></tr></tbody></table>
+The following table describes the options available for the arguments passed to the `getVoicemailList()` method:
 
-## Fetching Voicemail Summary
+<table>
+  <colgroup>
+    <col style="width: 12%" />
+    <col style="width: 88%" />
+  </colgroup>
+  <tbody>
+    <tr>
+      <td><strong>Parameters</strong></td>
+      <td>
+        <p>Options</p>
+        <div>
+          <table>
+            <tbody>
+              <tr>
+                <th colspan="1"><strong>Name</strong></th>
+                <th colspan="1"><strong>Description</strong></th>
+                <th colspan="1"><strong>Values</strong></th>
+                <th colspan="1"><strong>Required</strong></th>
+              </tr>
+              <tr>
+                <td><code>sort</code></td>
+                <td>
+                  Sorting order of voicemail list, ASC or DESC.
+                </td>
+                <td>
+                  <p>
+                    <em><strong>String</strong></em>
+                  </p>
+                  <div>
+                    <table>
+                      <tbody>
+                        <tr>
+                          <td>
+                            <strong>ASC</strong>
+                          </td>
+                          <td>
+                            <strong>DESC</strong>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </td>
+                <td>yes</td>
+              </tr>
+              <tr>
+                <td><code>offset</code></td>
+                <td>
+                  Number of records to skip.
+                </td>
+                <td>
+                  <p>
+                    <strong>Number</strong>
+                </td>
+                <td>yes</td>
+              </tr>
+              <tr>
+                <td><code>offsetLimit</code></td>
+                <td>
+                  Index of the voicemail to fetch from the voicemail list.
+                </td>
+                <td>
+                  <strong>String</strong>
+                </td>
+                <td>yes</td>
+              </tr>
+              <tr>
+                <td colspan="1"><code>refresh</code></td>
+                <td colspan="1">
+                  Refresh the list of voicemails from the backend.
+                </td>
+                <td colspan="1">
+                  <strong>Boolean</strong>
+                </td>
+                <td colspan="1">yes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-Fetches the count for various categories of voicemails in the user's mailbox. This API response consists of counts for new voicemails received, new urgent voicemails received, old voicemail and old urgent voicemails.
+|            |                                   |
+| ---------- | --------------------------------- |
+| Parameters | See table above                   |
+| Returns    | Promise\<VoicemailResponseEvent\> |
 
-  
+## Fetch a Voicemail Summary
+
+The `getVoicemailSummary()` method fetches the count for various categories of voicemails in a user's mailbox. The method's response consists of counts for new voicemails received, new urgent voicemails received, old voicemails, and old urgent voicemails:
+
 ```javascript
-  const voicemailSummaryResponse = await voicemailClient.getVoicemailSummary();
+const voicemailSummaryResponse = await voicemailClient.getVoicemailSummary();
 ```
 
-<table class="relative-table wrapped confluenceTable" style="width: 56.4384%;"><colgroup><col style="width: 11.6618%;"><col style="width: 88.3382%;"></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">--</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" colspan="1" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td colspan="1" class="confluenceTd"><span style="color: rgb(0,0,0);"><strong><span style="color: rgb(0,51,102);">Promise&lt;VoicemailResponseEvent&gt;</span><br></strong></span></td></tr></tbody></table>
+|            |                                   |
+| ---------- | --------------------------------- |
+| Parameters | --                                |
+| Returns    | Promise\<VoicemailResponseEvent\> |
 
-An example of the response for voicemail Summary
+Here's an example of the response for the `getVoicemailSummary()` method:
 
 ```javascript
 {
@@ -82,81 +169,65 @@ An example of the response for voicemail Summary
         	newUrgentMessages: 1,
         	oldMessages: 3,
         	oldUrgentMessages: 2,
-        },	
+        },
 	},
     message: SUCCESS,
 };
 ```
 
-  
+## Fetch a Voicemail Transcription
 
-## Fetching Voicemail Transcription
-
-This API helps in fetching the transcript of a voicemail. The messageID of the voicemail is passed while calling this function.
-
-**Note:** An example of the messageID stored in the voicemail client is located in the code box below. Please note that the entire string is used as an ID.
+The `getVMTranscript()` method API fetches a transcript for a voicemail. It takes a `messageID` as an argument:
 
 ```javascript
-v2.0/user/69fde5ad-fb8b-4a1b-9998-b0999e95719b/VoiceMessagingMessages/dfe55899-1f55-474f-8f00-bc5915757070
+const voicemailTranscriptResponse = await voicemailClient.getVMTranscript(
+  messageID
+);
 ```
 
-The function is called using the statement below.
+|            |                                   |
+| ---------- | --------------------------------- |
+| Parameters | messageID\<string\>               |
+| Returns    | Promise\<VoicemailResponseEvent\> |
 
-```javascript
-  const voicemailTranscriptResponse = await voicemailClient.getVMTranscript(messageID);
-```
-
-<table class="relative-table wrapped confluenceTable" style="width: 56.4384%;"><colgroup><col style="width: 11.6618%;"><col style="width: 88.3382%;"></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd"><span style="color: rgb(0,51,102);"><strong><span style="color: rgb(23,43,77);">messageID&lt;string&gt;</span>&nbsp;</strong></span></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" colspan="1" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td colspan="1" class="confluenceTd"><span style="color: rgb(0,51,102);"><strong>Promise&lt;VoicemailResponseEvent&gt;</strong></span></td></tr></tbody></table>
-
-An example of the response received while fetching the transcript
+Here's an example of the response received when a transcript is fetched successfully:
 
 ```javascript
 {
 	statusCode: 200,
     data: {
-		transcript: "Transcript text",
+		transcript: "This is some transcript text from the voicemail ID.",
 	},
     message: READY | FAILURE | NA | PENDING,
 };
 ```
 
-**Note:** The transcript object will populate the string only when the transcription is complete and READY. FAILURE indicates that the voicemail service was unable to transcribe the voicemail, while PENDING indicates that transcription is in progress. NA indicates that transcription is not enabled for the user's voicemails.
+<div><Callout type="info">The transcript object populates the string only when the transcription is complete and `READY`. `FAILURE` indicates that the voicemail service was unable to transcribe the voicemail, while `PENDING` indicates that transcription is in progress. `NA` indicates that transcription is not enabled for the user's voicemails.</Callout></div>
 
-# Voicemail Action APIs
-
-## Marking Voicemail As Read
-
-This API helps in marking the voicemail as Read for the given messageID..
+Here's an example of a `messageID` returned by the voicemail client:
 
 ```javascript
-  const voicemailMarkAsReadResponse = await voicemailClient.voicemailMarkAsRead(messageID);
+v2.0/user/69fde5ad-fb8b-4a1b-9998-b0999e95719b/VoiceMessagingMessages/dfe55899-1f55-474f-8f00-bc5915757070
 ```
 
-<table class="relative-table wrapped confluenceTable" style="width: 56.4384%;"><colgroup><col style="width: 11.6618%;"><col style="width: 88.3382%;"></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd"><p class="p1"><strong><span style="color: rgb(0,51,102);">messageID&lt;string&gt;</span></strong></p></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" colspan="1" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td colspan="1" class="confluenceTd"><span style="color: rgb(0,51,102);"><strong>Promise&lt;VoicemailResponseEvent&gt;</strong></span></td></tr></tbody></table>
+<div><Callout type="info">The entire string is used as the ID.</Callout></div>
 
-  
+### Mark a Voicemail As Read
 
-An example of the response while marking a voicemail read.
+The `voicemailMarkAsRead()` method API marks a voicemail as read. It takes a `messageID` as an argument:
 
 ```javascript
-{
-	statusCode: 200,
-    data: {},
-    message: SUCCESS,
-};
+const voicemailMarkAsReadResponse = await voicemailClient.voicemailMarkAsRead(
+  messageID
+);
 ```
 
-## **Marking Voicemail As Unread**
+|            |                                   |
+| ---------- | --------------------------------- |
+| Parameters | messageID\<string\>               |
+| Returns    | Promise\<VoicemailResponseEvent\> |
 
-This API helps in marking the voicemail as Unread for the given messageID.  
-
-```javascript
-  const voicemailMarkAsUnreadResponse = await voicemailClient.voicemailMarkAsUnread(messageID);
-```
-
-<table class="relative-table wrapped confluenceTable" style="width: 56.4384%;"><colgroup><col style="width: 11.6618%;"><col style="width: 88.3382%;"></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd"><p><span style="color: rgb(0,51,102);">&nbsp;<strong><span style="color: rgb(0,51,102);">messageID&lt;string&gt;</span>&nbsp;</strong></span></p></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" colspan="1" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td colspan="1" class="confluenceTd"><span style="color: rgb(0,51,102);"><strong>Promise&lt;VoicemailResponseEvent&gt;</strong></span></td></tr></tbody></table>
-
-An example of the response received while marking the voicemail unread.
+Here's an example response from the `voicemailMarkAsRead()` method:
 
 ```javascript
 {
@@ -166,21 +237,46 @@ An example of the response received while marking the voicemail unread.
 };
 ```
 
-## Deleting a Voicemail
+## Mark a Voicemail As Unread
 
- This API helps in deleting the voicemail for the given messageID.
+The `voicemailMarkAsUnread()` method API marks a voicemail as unread. It takes a `messageID` as an argument:
 
 ```javascript
-  const voicemailDeleteResponse = await voicemailClient.deleteVoicemail(messageID);
+const voicemailMarkAsUnreadResponse =
+  await voicemailClient.voicemailMarkAsUnread(messageID);
 ```
 
-  
+|            |                                   |
+| ---------- | --------------------------------- |
+| Parameters | messageID\<string\>               |
+| Returns    | Promise\<VoicemailResponseEvent\> |
 
-<table class="relative-table wrapped confluenceTable" style="width: 56.4384%;"><colgroup><col style="width: 11.6618%;"><col style="width: 88.3382%;"></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd"><strong><span style="color: rgb(23,43,77);">messageID&lt;string&gt;</span>&nbsp;</strong><span style="color: rgb(0,51,102);">&nbsp;</span></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" colspan="1" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td colspan="1" class="confluenceTd"><p><span style="color: rgb(0,51,102);"><strong>Promise&lt;VoicemailResponseEvent&gt;</strong></span></p></td></tr></tbody></table>
+Here's an example response from the `voicemailMarkAsUnread()` method:
 
-  
+```javascript
+{
+	statusCode: 200,
+    data: {},
+    message: SUCCESS,
+};
+```
 
-An example of the response received while deleting a voicemail from the user's mailbox.
+## Delete a Voicemail
+
+The `deleteVoicemail()` deletes a voicemail. It takes a `messageID` as an argument:
+
+```javascript
+const voicemailDeleteResponse = await voicemailClient.deleteVoicemail(
+  messageID
+);
+```
+
+|            |                                   |
+| ---------- | --------------------------------- |
+| Parameters | messageID\<string\>               |
+| Returns    | Promise\<VoicemailResponseEvent\> |
+
+Here's an example response from the `deleteVoicemail()` method upon successfully deleting a voicemail:
 
 ```javascript
 {
