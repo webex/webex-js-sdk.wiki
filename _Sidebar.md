@@ -33,5 +33,4 @@
   - [Dialing into or out of a meeting](https://github.com/webex/webex-js-sdk/wiki/Dialing-into-or-out-of-a-meeting)
   - [Video Resolution](https://github.com/webex/webex-js-sdk/wiki/Video-Resolution)
   - [Advanced Meeting Controls](https://github.com/webex/webex-js-sdk/wiki/Advanced-Meeting-Controls)
-  - [Layout](https://github.com/webex/webex-js-sdk/wiki/Layout)
 
