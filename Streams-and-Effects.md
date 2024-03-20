@@ -1,37 +1,21 @@
-* [Introduction](#Introduction)
-* [Streams](#Streams)
-* [Effects](#Effects)
-  * [Virtual Background Effect](#Virtual-Background-Effect)
-    * [Applying the virtual background effect](#Applying-the-virtual-background-effect)
-  * [Noise Reduction Effect](#Noise-Reduction-Effect)
-    * [Applying the Noise Reduction Effect](#Applying-the-Noise-Reduction-Effect)
-*   [Helper Methods for Effects](#Helper-Methods-for-Effects)
+The Webex Meetings Web SDK version 3.0 introduces new APIs designed to facilitate the management of local media streams for audio, video, and screen sharing. This article explains how the `Streams` object functions with two newly added effects: `VirtualBackgroundEffect` and `NoiseReductionEffect`. Those effects and their corresponding methods are available in the plugin-meetings package. 
 
-# Introduction
+<div><Callout type="info">See the [kitchen sink app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings) for examples of the effects.</Callout></div>
 
-Meetings SDK 3.0 introduces new APIs designed to facilitate the management of local media streams for audio, video, and screen sharing. This document explains how Streams function with two newly added effects: VirtualBackgroundEffect and NoiseReductionEffect. These effects and corresponding methods are available in the plugin-meetings package. Developers can explore and play around with these effects in the Kitchen sink app [here](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings).
+## Streams
 
-# Streams
+The following new `Streams` classes have been introduced:
 
-## Introduction
+1. [LocalCameraStream](https://github.com/webex/webrtc-core/blob/main/src/media/local-camera-stream.ts)
+2. [LocalMicrophone](https://github.com/webex/webrtc-core/blob/main/src/media/local-microphone-stream.ts)
+3. [LocalDisplayStream](https://github.com/webex/webrtc-core/blob/main/src/media/local-display-stream.ts)
+4. [LocalSystemAudioStream](https://github.com/webex/webrtc-core/blob/main/src/media/local-system-audio-stream.ts)
 
-The classes that have been introduced are below.
 
-1.  [LocalCameraStream](https://github.com/webex/webrtc-core/blob/main/src/media/local-camera-stream.ts)
-2.  [LocalMicrophone](https://github.com/webex/webrtc-core/blob/main/src/media/local-microphone-track.ts#L6)[Stream](https://github.com/webex/webrtc-core/blob/main/src/media/local-microphone-stream.ts)
-3.  [LocalDisplay](https://github.com/webex/webrtc-core/blob/main/src/media/local-display-track.ts#L11)[Stream](https://github.com/webex/webrtc-core/blob/main/src/media/local-display-stream.ts)
-4.  [LocalSystemAudioStream](https://github.com/webex/webrtc-core/blob/main/src/media/local-system-audio-stream.ts)
-
-Use these methods to create Streams for various devices.
-1.  createCameraStream
-2.  createMicrophoneStream
-3.  createDisplayStream
-4.  createDisplayStreamWithAudio
-
-Import Streams into your applications via plugin-meetings package as shown in the code snippet below.
+Import the `Streams` classes into your applications using the `plugin-meetings` package:
 
 ```js
-import { 
+import {
   LocalCameraStream,
   LocalMicrophoneStream,
   LocalDisplayStream,
@@ -40,12 +24,12 @@ import {
   createMicrophoneStream,
   createDisplayStream,
   createDisplayStreamWithAudio
- } from '@webex/plugin-meetings';
+} from '@webex/plugin-meetings';
 ```
 
 ## Create Streams
 
-To create any of the mentioned local streams (camera, microphone, or display), simply invoke the respective method while optionally passing the required parameters as shown below.
+To create a stream, camera, microphone, or display, invoke the respective method while passing any required parameters:
 
 ```js
 const cameraStream = await createCameraStream(cameraConstraints);
@@ -55,8 +39,7 @@ const microphoneStream = await createMicrophoneStream(audioConstraints);
 const [localShareVideoStream, localShareAudioStream] = await createDisplayStreamWithAudio();
 ```
 
-  
-Here are the constraints that the create functions accept.
+Here are the supported constraints:
 
 ```js
 const cameraConstraints = {
@@ -76,101 +59,366 @@ const audioConstraints = {
 };
 ```
 
-# Effects
-
-Meetings 3.0 SDK introduces two media effects:
-
-1.  VirtualBackgroundEffect
-2.  NoiseReductionEffect
-
 ## Virtual Background Effect
 
-The virtual background can take the form of an image, an MP4 video, or the user's background with applied blur. The blur option offers flexibility with adjustable strength and quality levels, with higher settings demanding greater computational resources.
+The virtual background can take the form of an image, an MP4 video, or a user's actual background with an applied blur. The blur option offers additional flexibility including adjustable strength and quality levels.
 
-We have following API to create the effect. Access this API via the meetings object as mentioned below:
+<div><Callout type="info">Higher blur settings will put a greater computational demand on your computer.</Callout></div>
+
+Use the `Meetings` object's `createVirtualBackgroundEffect()` method to apply effects:
 
 ```js
 await webex.meetings.createVirtualBackgroundEffect(options);
 ```
- 
 
-<table class="relative-table wrapped confluenceTable" style="width: 79.9539%;"><colgroup><col style="width: 11.5439%;"><col style="width: 88.506%;"></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7" style="text-align: left;"><span style="color: rgb(0,0,0);"><strong>Asynchronous</strong></span></td><td style="text-align: left;" class="confluenceTd"><span style="color: rgb(0,0,0);">Yes</span></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7" style="text-align: left;"><span style="color: rgb(0,0,0);"><strong>Parameters</strong></span></td><td style="text-align: left;" class="confluenceTd"><p class="auto-cursor-target"><span style="color: rgb(0,0,0);">options</span></p><div class="table-wrap"><table class="wrapped confluenceTable"><tbody><tr><th colspan="1" class="confluenceTh"><span style="color: rgb(0,0,0);">Name</span></th><th colspan="1" class="confluenceTh"><span style="color: rgb(0,0,0);">Description</span></th><th colspan="1" class="confluenceTh"><span style="color: rgb(0,0,0);">Values</span></th><th colspan="1" class="confluenceTh"><span style="color: rgb(0,0,0);">Required</span></th></tr><tr><td class="confluenceTd"><span style="color: rgb(0,0,0);">generator</span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">Determines where the model runs (on main thread or background thread)</span></td><td class="confluenceTd"><p class="auto-cursor-target"><span style="color: rgb(0,0,0);">string</span></p><div class="table-wrap"><table class="wrapped confluenceTable"><tbody><tr><td class="confluenceTd"><span style="color: rgb(0,0,0);"><code>local</code></span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);"><code>worker</code></span></td></tr></tbody></table></div></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">Optional, Defaults to&nbsp;<code>worker</code></span></td></tr><tr><td class="confluenceTd"><span style="color: rgb(0,0,0);">frameRate</span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">Determines how many frames are sent to the model per second</span></td><td class="confluenceTd"><p><span style="color: rgb(0,0,0);"><code>number</code></span></p><div class="table-wrap"><table class="wrapped confluenceTable"><tbody><tr><td class="confluenceTd"><span style="color: rgb(0,0,0);">0-60</span></td></tr></tbody></table></div></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">Optional, Defaults to&nbsp;<code>30</code></span></td></tr><tr><td class="confluenceTd"><span style="color: rgb(0,0,0);">quality</span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">Determines the accuracy of the model (higher accuracy requires additional CPU resources)</span></td><td class="confluenceTd"><p><span style="color: rgb(0,0,0);">string</span></p><div class="table-wrap"><table class="wrapped confluenceTable"><tbody><tr><td class="confluenceTd"><span style="color: rgb(0,0,0);"><code>LOW</code></span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);"><code>MEDIUM</code></span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);"><code>HIGH</code></span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);"><code>ULTRA</code></span></td></tr></tbody></table></div></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">Optional, Defaults to&nbsp;<code>LOW</code></span></td></tr><tr><td class="confluenceTd"><span style="color: rgb(0,0,0);">mirror</span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">Whether the output image should be flipped horizontally</span></td><td class="confluenceTd"><p><span style="color: rgb(0,0,0);">boolean</span></p></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">Optional, Defaults to&nbsp;<code>false</code></span></td></tr><tr><td class="confluenceTd"><span style="color: rgb(0,0,0);">mode</span></td><td class="confluenceTd"><span class="inline-comment-marker" data-ref="123ba087-96a8-4d86-82a6-b83833899b4b">Determines the kind of background to render behind the user</span></td><td class="confluenceTd"><p><span style="color: rgb(0,0,0);">string</span></p><div class="table-wrap"><table class="wrapped confluenceTable"><tbody><tr><td class="confluenceTd"><span style="color: rgb(0,0,0);"><code>BLUR</code></span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);"><code>IMAGE</code></span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);"><code>VIDEO</code></span></td></tr></tbody></table></div></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">Optional, Defaults to&nbsp;<code>BLUR</code></span></td></tr><tr><td class="confluenceTd"><span style="color: rgb(0,0,0);">blurStrength</span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">How strongly the background should be blurred</span></td><td class="confluenceTd"><p><span style="color: rgb(0,0,0);">string</span></p><div class="table-wrap"><table class="wrapped confluenceTable"><tbody><tr><td class="confluenceTd"><span style="color: rgb(0,0,0);"><code>WEAK</code></span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);"><code>MODERATE</code></span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);"><code>STRONG</code></span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);"><code>STRONGER</code></span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);"><code>STRONGEST</code></span></td></tr></tbody></table></div></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">Required in&nbsp;<code>BLUR</code>&nbsp;mode</span></td></tr><tr><td class="confluenceTd"><span style="color: rgb(0,0,0);">bgImageUrl</span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">Path to the background image to replace the original background</span></td><td class="confluenceTd"><p><span style="color: rgb(0,0,0);">string</span></p><p><span style="color: rgb(0,0,0);">Fully qualified URL</span></p></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">Required in&nbsp;<code>IMAGE</code>&nbsp;mode</span></td></tr><tr><td class="confluenceTd"><span style="color: rgb(0,0,0);">bgVideoUrl</span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">Path to the background video to replace the original background</span></td><td class="confluenceTd"><p><span style="color: rgb(0,0,0);">string</span></p><p><span style="color: rgb(0,0,0);">Fully qualified URL (mp4 only)</span></p></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">Required in&nbsp;<code>VIDEO</code>&nbsp;mode</span></td></tr></tbody></table></div></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" colspan="1" data-highlight-colour="#f4f5f7" style="text-align: left;"><span style="color: rgb(0,0,0);"><strong>Returns</strong></span></td><td colspan="1" style="text-align: left;" class="confluenceTd"><span style="color: rgb(0,0,0);">A promise that returns virtual background effect</span></td></tr></tbody></table>
+<table>
+  <colgroup>
+    <col/>
+    <col/>
+  </colgroup>
+  <tbody>
+    <tr>
+      <td>
+        <strong>Asynchronous</strong>
+      </td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Parameters</strong>
+      </td>
+      <td>
+        options
+        <div>
+          <table>
+            <tbody>
+              <tr>
+                <th><strong>Name</strong></th>
+                <th><strong>Description</strong></th>
+                <th><strong>Values</strong></th>
+                <th><strong>Required</strong></th>
+              </tr>
+              <tr>
+                <td><code>generator</code></td>
+                <td>
+                  Determines where the model runs (on the main thread or a background thread).
+                </td>
+                <td>
+                  string
+                  <div>
+                    <table>
+                      <tbody>
+                        <tr>
+                          <td>
+                            <code>local</code>
+                          </td>
+                          <td>
+                            <code>worker</code>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </td>
+                <td>
+                  Optional. Defaults to<code>worker</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><code>frameRate</code></td>
+                <td>
+                  Determines how many frames are sent to the model per
+                    second.
+                </td>
+                <td>
+                    <code>number</code>
+                  <div>
+                    <table>
+                      <tbody>
+                        <tr>
+                          <td>0-60</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </td>
+                <td>
+                  Optional. Defaults to <code>30</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><code>quality</code></td>
+                <td>
+                  Determines the accuracy of the model (higher accuracy
+                    requires additional CPU resources).
+                </td>
+                <td>
+                  string
+                  <div>
+                    <table>
+                      <tbody>
+                        <tr>
+                          <code>LOW</code>, 
+                          <code>MEDIUM</code>, 
+                          <code>HIGH</code>, 
+                          <code>ULTRA</code>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </td>
+                <td>
+                  Optional. Defaults to <code>LOW</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><code>mirror</code></td>
+                <td>
+                  Whether the output image should be flipped
+                    horizontally.
+                </td>
+                <td>
+                  boolean
+                </td>
+                <td>
+                  Optional. Defaults to <code>false</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><code>mode</code></td>
+                <td>
+                  Determines the type of background to render behind a
+                    user.
+                </td>
+                <td>
+                  string
+                  <div>
+                    <table>
+                      <tbody>
+                        <tr>
+                          <code>BLUR</code>, 
+                          <code>IMAGE</code>, 
+                          <code>VIDEO</code>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </td>
+                <td>
+                  Optional. Defaults to <code>BLUR</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><code>blurStrength</code></td>
+                <td>
+                  Determines how strongly the background is blurred.
+                </td>
+                <td>
+                  string
+                  <div>
+                    <table>
+                      <tbody>
+                        <tr>
+                          <code>WEAK</code>, 
+                          <code>MODERATE</code>, 
+                          <code>STRONG</code>, 
+                          <code>STRONGER</code>, 
+                          <code>STRONGEST</code>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </td>
+                <td>
+                  Required in <code>BLUR</code>mode. Defaults to STRONG.
+                </td>
+              </tr>
+              <tr>
+                <td><code>bgImageUrl</code></td>
+                <td>
+                 Path to a background image that replaces the original
+                    background.
+                </td>
+                <td>
+                  String Fully qualified URL.
+                </td>
+                <td>
+                  Required in <code>IMAGE</code>mode.
+                </td>
+              </tr>
+              <tr>
+                <td><code>bgVideoUrl</code></td>
+                <td>
+                 Path to a background video that replaces the original
+                    background.
+                </td>
+                <td>
+                  String. Fully qualified URL (MP4 only).
+                </td>
+                <td>
+                  Required in <code>VIDEO</code>mode
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">
+        <strong>Returns</strong>
+      </td>
+      <td colspan="1">
+        A promise that returns the virtual background effect.
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-### Applying the Virtual Background Effect
+## Apply a Virtual Background Effect
 
-Follow these steps to apply the virtual background effect to your camera stream.
+To apply a virtual background effect to your camera `Stream`:
 
-1. Let's create a local camera stream, which we'll later apply the blur background effect to.
-    
-    ```js
-    const cameraConstraints = { width: 640, height: 480 };
-    
-    const cameraStream = await createCameraStream(cameraConstraints);
-    ```
-    
-2.  Add the camera stream on your video srcObject in your code
-    
-    ```js
-    meetingStreamsLocalVideo.srcObject = cameraStream.outputStream
-    ```
-    
-3.  Then, create the virtual background effect using createVirtualBackgroundEffect()
-    
-    ```js
-    const effect = await webex.meetings.createVirtualBackgroundEffect();
-    ```
-    
-4.  After creating the blur background effect, we will utilize the addEffect method of the local camera stream to apply the newly created effect to the camera stream.
-    
-    ```js
-    const effect = await cameraStream.addEffect(effect);
-    ```
-    
-5.  Now that we've added the effect to the camera stream, we need to enable the effect to observe it in action on the video. 
-    
-    ```js
-    await effect.enable();
-    ```
-    
-6.  You will now be able to observe the virtual background effect applied to your camera stream.
-    
+1. Create a local camera stream with any desired constraints:
 
-## Noise Reduction Effect
+   ```js
+   const cameraConstraints = { width: 640, height: 480 };
 
-The noise reduction effect is designed to eliminate background noise from an audio stream, ensuring clear audio during calls. To create this effect, you can access the following API through the meetings object, as shown below.
+   const cameraStream = await createCameraStream(cameraConstraints);
+   ```
+
+2. Add the camera stream to the video `srcObject`:
+
+   ```js
+   meetingStreamsLocalVideo.srcObject = cameraStream.outputStream;
+   ```
+
+3. Create the virtual background effect using the `createVirtualBackgroundEffect()` method:
+
+   ```js
+   const effect = await webex.meetings.createVirtualBackgroundEffect();
+   ```
+  
+   Since no parameters are specified, the `BLUR` background effect is created.
+
+4. After creating the background effect, use the `cameraStream` object's `addEffect()` method to apply the effect to the camera stream:
+
+   ```js
+   const effect = await cameraStream.addEffect(effect);
+   ```
+
+5. Enable the effect to observe it in action on the video:
+
+   ```js
+   await effect.enable();
+   ```
+
+## Apply the Noise Reduction Effect
+
+The noise reduction effect is designed to eliminate background noise from an audio stream, ensuring clear audio during calls. To apply this effect, call the `Meetings` object's `createNoiseReductionEffect()` method with any desired options:
 
 ```js
 await webex.meetings.createNoiseReductionEffect(options);
 ```
 
-  
+<table>
+  <colgroup>
+    <col/>
+    <col/>
+  </colgroup>
+  <tbody>
+    <tr>
+      <td>
+        <strong>Asynchronous</strong>
+      </td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Parameters</strong>
+      </td>
+      <td>
+        options
+        <div>
+          <table>
+            <tbody>
+              <tr>
+                <th</th>
+                <th><strong>Description</strong></th>
+                <th><strong>Values</strong></th>
+                <th><strong>Required</strong></th>
+              </tr>
+              <tr>
+                <td><code>audioContext</code></td>
+                <td>
+                   An optional <code>AudioContext</code> for custom behavior. For example:<br/><br/>
+                   <code>const audioContext = new AudioContext({sampleRate: 48000});</code>
+                </td>
+                <td><strong>Object</strong></td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>mode</td>
+                <td>
+                  Determines whether to run in <code>WORKLET</code> mode or <code>LEGACY</code> mode for older
+                    browsers.
+                </td>
+                <td>
+                  string
+                  <div>
+                    <table>
+                      <tbody>
+                        <tr>
+                          <td><code>WORKLET</code></td>
+                          <td><code>LEGACY</code></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </td>
+                <td>
+                  Defaults to <code>WORKLET</code>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">
+        <strong>Returns</strong>
+      </td>
+      <td colspan="1">
+        A promise that returns the noise reduction effect.
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-<table class="relative-table wrapped confluenceTable" style="width: 66.7435%;"><colgroup><col style="width: 13.8321%;"><col style="width: 86.2212%;"></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7" style="text-align: left;"><span style="color: rgb(0,0,0);"><strong>Asynchronous</strong></span></td><td style="text-align: left;" class="confluenceTd"><span style="color: rgb(0,0,0);">Yes</span></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7" style="text-align: left;"><span style="color: rgb(0,0,0);"><strong>Parameters</strong></span></td><td style="text-align: left;" class="confluenceTd"><p class="auto-cursor-target"><span style="color: rgb(0,0,0);">options</span></p><div class="table-wrap"><table class="wrapped confluenceTable"><tbody><tr><th colspan="1" class="confluenceTh"><span style="color: rgb(0,0,0);">Name</span></th><th colspan="1" class="confluenceTh"><span style="color: rgb(0,0,0);">Description</span></th><th colspan="1" class="confluenceTh"><span style="color: rgb(0,0,0);">Values</span></th><th colspan="1" class="confluenceTh"><span style="color: rgb(0,0,0);">Required</span></th></tr><tr><td class="confluenceTd"><span style="color: rgb(0,0,0);">audioContext</span></td><td class="confluenceTd"><p><span style="color: rgb(0,0,0);"><span class="inline-comment-marker" data-ref="7ae06cc5-b9b2-48ef-accf-4dfd61103708">An optional</span><span class="inline-comment-marker" data-ref="7ae06cc5-b9b2-48ef-accf-4dfd61103708">&nbsp;</span><code><span class="inline-comment-marker" data-ref="7ae06cc5-b9b2-48ef-accf-4dfd61103708">AudioContext</span></code><span class="inline-comment-marker" data-ref="7ae06cc5-b9b2-48ef-accf-4dfd61103708">&nbsp;</span><span class="inline-comment-marker" data-ref="7ae06cc5-b9b2-48ef-accf-4dfd61103708">for custom behaviour, for </span><span class="inline-comment-marker" data-ref="7ae06cc5-b9b2-48ef-accf-4dfd61103708">e.g.,<br><br></span></span></p><p><span class="inline-comment-marker" data-ref="7ae06cc5-b9b2-48ef-accf-4dfd61103708">const audioContext = new AudioContext({sampleRate: 48000});</span></p></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">object</span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">No</span></td></tr><tr><td class="confluenceTd"><span style="color: rgb(0,0,0);">mode</span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">Determines whether to run in&nbsp;<code>WORKLET</code>&nbsp;mode or&nbsp;<code>LEGACY</code>&nbsp;mode for older browsers</span></td><td class="confluenceTd"><p><span style="color: rgb(0,0,0);">string</span></p><div class="table-wrap"><table class="wrapped confluenceTable"><tbody><tr><td class="confluenceTd"><span style="color: rgb(0,0,0);">WORKLET</span></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">LEGACY</span></td></tr></tbody></table></div></td><td class="confluenceTd"><span style="color: rgb(0,0,0);">No, Defaults to&nbsp;<code>WORKLET</code></span></td></tr></tbody></table></div></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" colspan="1" data-highlight-colour="#f4f5f7" style="text-align: left;"><span style="color: rgb(0,0,0);"><strong>Returns</strong></span></td><td colspan="1" style="text-align: left;" class="confluenceTd"><span style="color: rgb(0,0,0);">A promise that returns noise reduction effect</span></td></tr></tbody></table>
+## Apply the Noise Reduction Effect
 
-### Applying the Noise Reduction Effect
-
-Follow these steps to apply the noise reduction effect on a microphone stream.
+To apply the noise reduction effect to a microphone stream:
 
 ```js
 const microphoneStream = await createMicrophoneStream();
 
 const effect = await webex.meetings.createNoiseReductionEffect();
-               
+
 meetingStreamsLocalAudio.srcObject = microphoneStream.outputStream;
 
 const effect = await microphoneStream.addEffect(effect);
 
 await effect.enable();
-
 ```
 
-## Helper Methods for Effects
+## Effect Helper Methods
 
-Both effects offer generic helper methods for various purposes.
+Both effects offer the following helper methods:
 
-*   effect.disable() - disables the effect
-*   effect.dispose() - tears down the effect
-*   effect.setEnabled(enable) \- single method to enable or disable the effect    // pass true to enable the effect and false for disable
-*   stream.getEffectByKind('effectName') \- get the effect added on the stream (noise-reduction-effect / virtual-background-effect)
-*   stream.getEffects() \- get all the effects added on the stream
-*   stream.disposeEffects() \- tears down all the effects from the stream
+- `effect.disable()` - Disables the effect.
+- `effect.dispose()` - Removes the effect.
+- `effect.setEnabled(true|false)` - Single method to enable or disable the effect. Pass `true` to enable the effect and `false` to disable.
+- `stream.getEffectByKind(effectName)` - Return the effect added on the stream (either `noise-reduction-effect` or `virtual-background-effect`).
+- `stream.getEffects()` - Retrieve all effects added to the stream.
+- `stream.disposeEffects()` - Remove all effects from the stream.
