@@ -1,21 +1,3 @@
- *   [Introduction](#introduction)
- *   [The Meetings object](#the-meetings-instance)
- *   [Initializing a Meetings object](#how-to-fetch-the-meetings-instance)
- *   [APIs](#apis)
-     *   [Device registration for a Meeting](#device-registration-for-a-meeting)
-     *   [Create a Meeting](#create-a-meeting)
-     *   [Get the list of all Meetings](#get-the-list-of-all-meetings)
-     *   [Syncing the Meetings from Webex Cloud](#syncing-the-meetings-from-webex-cloud)
-     *   [Fetching Meetings by Attribute](#fetching-meetings-by-attribute)
-     *   [Fetching PMR Information](#fetching-pmr-information)
- *   [Events](#events)
-     *   [Meetings Object is Ready](#meetings-object-is-ready)
-     *   [Meetings is registered](#meetings-is-registered)
-     *   [A meeting is added](#a-meeting-is-added)
-     *   [A meeting is removed](#a-meeting-is-removed)
-     *   [Network is disconnected](#network-is-disconnected)
-     *   [Network is connected](#network-is-connected)
-
 # Introduction
 
 This article provides a detailed introduction to the Webex Web SDK `meetings` object. It covers multiple methods and events related to meeting creation and retrieval.
