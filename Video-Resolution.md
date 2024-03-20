@@ -1,209 +1,163 @@
-# Introduction 
-This wiki explains the Video resolutions for incoming and outgoing videos in the SDK.
-By bringing this feature, we are resolving the problems of providing the Best and HIGH (1080p) possible resolution.
+This article describes how you can set the video resolution for incoming and outgoing video streams. Resolution can be set when joining a meeting or even when a meeting is in progress.
 
-As part of this feature, we have exposed the ability to developers to choose the desired resolution in sending & receiving the video streams, when joining the meeting or even mid-meeting if desired.
+## Prerequisites
 
+Keep the following prerequisites in mind:
 
-# Pre-requisites
-You need to have the following prerequisites. 
+- The device camera must support **full HD (1080p)**; if not, the feature is downgraded to the camera's maximum resolution support. To check for FHD support, see [Webcam Test Resolution](https://webcamtests.com/resolution).
+- Make sure that you're using version [webex-js-sdk@2.32.0](https://github.com/webex/webex-js-sdk/compare/v2.31.4...v2.32.0) or above.
 
-Developer can choose the resolution before he creates the meeting or joins.
-
-There are two scenarios, 
-1) Before join, user can create track using `webex.meetings.media.getUserMedia()` or 
-2) After join, `meeting.getMediaStreams`
-
-Device camera should **support full HD (1080p)** in order to support the feature, if not it will be downscale to maximum supported resolution.
-
-Developer can check if FHD supported your camera from this [Webcam Test Resolution](https://webcamtests.com/resolution).
-
-
-Also, please ensure the SDK version is webex-js-sdk@[2.32.0](https://github.com/webex/webex-js-sdk/compare/v2.31.4...v2.32.0) or above.
-
-**NOTE:** For webex-js-sdk@[2.32.0](https://github.com/webex/webex-js-sdk/compare/v2.31.4...v2.32.0) or above → values mapping used for resolutions ['LOW', 'MEDIUM', 'HIGH'] are `LOW is 480p, MEDIUM is 720p and HIGH is 1080p`. If using earlier versions, LOW is 360p, MEDIUM is 480p and HIGH is 720p. 
-
-
-# Resolution
+<div><Callout type="info">For SDK versions 2.32.0 and above, the value mappings used for resolutions are LOW: 480p, MEDIUM: 720p, and HIGH 1080p. For earlier SDK versions: LOW: 360p, MEDIUM: 480p, and HIGH: 720p.</Callout></div>
 
 ## Local Resolution
-This section tells about what resolution SDK supports while sending video and what restrictions currently we have on different browsers.
 
-The sharpness, smoothness, and overall quality of the video are directly linked to the frame rate, bitrate and other video settings.
-Below is the table which specifies different resolutions settings available currently in SDK.
+The sharpness, smoothness, and overall quality of the video are directly linked to the frame rate, bitrate, and other video settings. The following table specifies the different resolution settings available.
 
-### Supported Resolution Table  (Sending)
+### Supported Sending Video Resolutions
 
-Video SDK provides a selection of video dimensions to choose from.
-Video Profile | Resolution (Width×Height) | Frame Rate (fps) | Chrome | Firefox | Safari
--- | -- | -- | -- | -- | --
-360p | 640 × 360 | 30 | ✓ | ✓ | ✓
-480p | 640 × 480 | 30 | ✓ | ✓ | ✓
-720p | 1280 × 720 | 30 | ✓ | ✓ | ✓
-1080p | 1920 × 1080 | 30 | ✓ | ✓ | ✓
+| **Video Profile** | **Resolution (Width×Height)** | **Frame Rate (fps)** | **Chrome** | **Firefox** | **Safari** |
+| --- | --- | --- | --- | --- | --- |
+| `360p` | 640 × 360 | 30 | ✓ | ✓ | ✓ |
+| `480p` | 640 × 480 | 30 | ✓ | ✓ | ✓ |
+| `720p` | 1280 × 720 | 30 | ✓ | ✓ | ✓ |
+| `1080p` | 1920 × 1080 | 30 | ✓ | ✓ | ✓ |
 
-**Default** resolution for sending video is **720p**. You can upgrade or downgrade video resolution from the available dropdown values listed above.
+The default resolution for sending video is **720p**. You can upgrade or downgrade video resolution from the available values listed above.
 
-User can use below listed API to set video resolution while sending local video.
+## Set the Local Resolution Before Joining a Meeting
 
-1. **Before Joining meeting**:
-Default resolution is set to **720p** and for changing it with,
+Before joining a meeting, the default resolution is set to **720p**. To create a camera stream with a custom resolution, use the constraints argument while creating of the `Stream` object. 
 
-* Predefined profile: pass quality level to `getMediaStream` method like
+For instance, the code snippet below creates the camera stream with a resolution of **480p**.
 
 ```js
-
-const [localStream, shareStream]  = await meeting.getMediaStreams(mediaDirection, "480p");
-
-```
-Parameter level for above methods is one of the values from available supported resolution which are: ['360p', '480p', '720p', '1080p'].
-
-**NOTE:**  Do not pass any resolution other than pre-defined resolutions otherwise it will throw **level not supported** error. For using resolutions other than pre-defined, use custom profile as described later.
-
-Then use above `localStream` for adding media **after joining a meeting** like,
-
-```js
-await meeting.addMedia({mediaSettings, localStream})
-```
-
-* Custom profile
-
-SDK supports developers to pass their own set of custom video resolution settings (refer [this](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia#parameters) for different values and combinations for video) to get desired video resolution instead of selecting from predefined resolutions.
-
-Also developers can pass different constraints like `facingMode`, `frameRate`, `deviceId`, etc to get video media stream with required constraints applied on it(check example below). Available values for `facingMode` are ["user", "environment", "left", "right"]. Refer to [this](https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/facingMode) for detailed information on `facingMode`.
-
-```js
-const audioVideo = {
-    audio: true,
-    video: {
-        width: {
-            max: 400,
-            ideal: 400
-        },
-        height: {
-            max: 200,
-            ideal: 200
-        },
-        deviceId: "dummyId",
-        frameRate: {
-            ideal: 10,
-            max: 15
-        },
-        facingMode: {
-            ideal: "user"   //user means developer is asking for a video source which is facing toward the user; this includes, for example, the front-facing camera on a smartphone
-        },
-    }
+const cameraConstraints = {
+  deviceId: 'deviceId',
+  height: 480,
+  width: 640,
 };
 
-const [localStream, shareStream] = await meeting.getMediaStreams(mediaDirection, audioVideo)
-
-or
-
-const [localStream, shareStream] = await webex.meetings.media.getUserMedia(mediaDirection, audioVideo, sharePreferences, config)
-
+const cameraStream = await webex.meetings.mediaHelpers.createCameraStream(cameraConstraints);
 ```
-This will create a custom video track and then use this custom track(localStream) to add media after joining the meeting using below method
+
+After joining a meeting, pass the `cameraStream` object to the `meeting` object's `addMedia()` method: 
 
 ```js
-await meeting.addMedia({mediaSettings, localStream})
+const addMediaOptions = {
+  localStreams: {
+    camera: cameraStream,
+  },
+};
+
+await meeting.addMedia(addMediaOptions);
 ```
 
-2. **During meeting**:
+<div><Callout type="info">Avoid passing anything other than the pre-defined resolutions or you'll get a `Level not supported` error. You can use custom video profiles to pass non-standard resolutions as described below.</Callout></div>
 
+### Create a Custom Video Profile
 
-* Change local video resolution by calling below method with preferred level
+You can pass your own set of custom video resolution settings for different values and combinations for video to get a desired custom video resolution. For details, see [getUserMedia Parameters](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia#parameters):
+
 ```js
-meeting.setLocalVideoQuality(level); // will update the resolutions automatically 
+const constraints = {
+  width: {
+    max: 400,
+    ideal: 400
+  },
+  height: {
+    max: 200,
+    ideal: 200
+  },
+  deviceId: 'e0d6eb5f9850d3f248fb717c186129fb0fd6ac35cd97feb632e0c131eb44704c',
+  frameRate: {
+    ideal: 10,
+    max: 15
+  },
+  facingMode: {
+    ideal: 'user' // User means the developer is asking for a video source that is facing toward the user; this includes, for example, the front-facing camera on a smartphone.
+  }
+};
 
+const cameraStream = await webex.meetings.mediaHelpers.createCameraStream(constraints);
 ```
 
-* Using custom stream
+Available values for `facingMode` are `user`, `environment`, `left`, and `right`. For more information, see the API documentation for [facingMode](https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/facingMode).
+
+This will create a custom camera stream, which you use to add as media after joining the meeting.
 
 ```js
+const addMediaOptions = {
+  localStreams: {
+    camera: cameraStream,
+  },
+};
 
-const [localStream, shareStream] = await meeting.getMediaStreams(mediaDirection, audioVideo)
-
-await meeting.updateVideo({
-   sendVideo: true,
-   receiveVideo: true,
-   stream: localStream
-})
+await meeting.addMedia(addMediaOptions);
 ```
 
-## System constraints and restrictions
-There are some restrictions which currently affect requested video resolution while sending video, which are listed below:-
+## Set the Local Resolution During a Meeting
 
-* The camera used to capture video must be of sufficiently good quality. If the user's hardware does not capture the visual information in suitably high definition, it limits the quality of video that is available to the remote user. For e.g., if a user sets video quality to full HD (1080p) while device supports resolution only till 720p (HD) then SDK will automatically downscale the video quality to 720p instead of requested full HD (1080p) resolution. We log the following error while this happens,
+To change the local video resolution during a meeting, call the `applyConstraints()` method in the `Stream` object to set the new resolution.
 
- ```js
- Logger.error(‘Local video quality of 1080p not supported, downscaling to highest possible resolution of 720p’)
- ```
-* Users can check the values or range of values based upon the device or MediaStreamTrack using [getCapabilities()](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getCapabilities) method, which tells what the browser's or device/video track capabilities are. 
-To get the current values of what video resolution is being sent to remote user currently, then use [getSettings](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getSettings)() method.
-
-
-* Bandwidth and stability of network connection limits the quality of video that is available to the remote user if the network quality goes up and down. Also, there’s a slight delay between switching to requested higher resolution video from current lower resolution video.
-
-
-## Settings for media quality
-
-Default setting for local video is 720p & remote is HIGH (1080p).
-
-
-## Remote Resolution
-This is the resolution of remote user received on your end. The quality of video received depends on other video settings such as bitrate, frame rate along with other environment factors such as network bandwidth, device capabilities etc.
-
-**NOTE:**  it's not always guaranteed that you will receive the exact resolution you asked for due to network constraints 
-
-## Supported Resolution (Receiving)
-SDK provides following options from video profile to choose from.
-
-Video Profile (Level) | Resolution (Width x Height) | Frame Rate (fps) | Chrome | Firefox | Safari
--- | -- | -- | -- | -- | --
-HIGH | 1920 × 1080 | 30 | ✓ | ✓ | ✓
-MEDIUM | 1280 × 720 | 30 | ✓ | ✓ | ✓
-LOW | 640 × 480 | 30 | ✓ | ✓ | ✓
-
-
-## API
-To know about all the other APIs in the Webex JS SDK, please visit → [https://webex.github.io/webex-js-sdk/api/](https://webex.github.io/webex-js-sdk/api/)
-
-Use the below API to set remote video resolution.
-
-Set Remote Resolution
 ```js
-meeting.setRemoteQualityLevel("HIGH");
+const newResolution = {
+  height: 720,
+  width: 1280,
+}
+
+cameraStream.applyConstraints(newResolution);
 ```
+
+## System Constraints and Restrictions
+
+Some restrictions currently affect requested video resolution while sending video:
+
+- The camera used to capture video must be of sufficiently good quality. If a user's hardware does not capture the visual information in suitably high definition, the video quality for the remote user is similarly limited. For example, if a user sets video quality to full HD (1080p) while their device only supports 720p (HD), the SDK automatically downscales the video quality to 720p instead of the requested full HD (1080p), and the following error is logged, `Local video quality of 1080p not supported, downscaling to a highest possible resolution of 720p.`
+- Check the values or range of values based upon the device or `MediaStreamTrack` using the [getCapabilities()](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getCapabilities) method. To retrieve the current video resolution being sent to the remote user currently, use the [getSettings](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getSettings)() method.
+- Bandwidth and stability of the network connection limit the quality of video that is available to the remote user. In addition, there can be a slight delay between switching to a higher requested resolution from a lower resolution.
+- The default setting for local video is MEDIUM (720p), and the default setting for remote video is HIGH (1080p).
+
+## Set the Remote Video Resolution
+
+The quality of video received by a remote user depends on video settings such as bitrate, and frame rate along with other environmental factors such as network bandwidth, device capabilities, etc.
+
+<div><Callout type="info">Due to network constraints, you may not always get the requested remote video resolution.</Callout></div>
+
+
+### Supported Remote Video Resolutions
+
+The following remote video resolutions are supported:
+
+| **Video Profile (Level)** | **Resolution (Width x Height)** | **Frame Rate (fps)** | **Chrome** | **Firefox** | **Safari** |
+| --- | --- | --- | --- | --- | --- |
+| `HIGH` | 1920 × 1080 | 30 | ✓ | ✓ | ✓ |
+| `MEDIUM` | 1280 × 720 | 30 | ✓ | ✓ | ✓ |
+| `LOW` | 640 × 480 | 30 | ✓ | ✓ | ✓ |
+
+Pass one of the above-desired profile levels to the `Meeting` object's `setRemoteQualityLevel()` method to set the remote video resolution:
+
 ```js
-meeting.setRemoteQualityLevel("LOW");
+meeting.setRemoteQualityLevel('HIGH');
 ```
-Parameter for above methods is one of the values from this: ['LOW', 'MEDIUM', 'HIGH'] where LOW is 480p, MEDIUM is 720p and HIGH is 1080p.
 
-* Change in the resolution takes time to update as it upgrades/downgrades gradually depending on the quality of network.
-* This will only work if the remote user is sending resolution higher than the asked resolution.
+Or
 
+```js
+meeting.setRemoteQualityLevel('LOW');
+```
 
-## Constraints
-* If the device does not support full HD (1080p) it will be downscale to maximum supported resolution.
+Keep in mind the following:
 
+- Change to the resolution takes time to update as they upgrade or downgrade gradually depending on the quality of the network.
+- If the device does not support full HD (1080p), `HIGH`, it is downscaled to the maximum supported resolution.
 
-# Demo
-[Kitchen Sink sample app](https://webex.github.io/webex-js-sdk/samples/browser-plugin-meetings/)
+### Remote Video Resolution Errors
 
-Please watch Vidcast Demo here for a happy path on the → [Vidcast URL](https://app.vidcast.io/share/00a17ebd-9275-4971-b101-80ecc1871ca3).
+The following table lists possible errors when working with remote video resolutions:
 
-
-# Errors
-
-The possible errors that one could get from the APIs listed below,
-
-| API | Error | How to fix it? |
-| ------------- | ------------- | ------------- |
-| **setLocalVideoTrack**  | Meeting:index#setLocalVideoTrack --> Local video quality of "${localQualityLevel}" not supported, downscaling to highest possible resolution of "${height}p" | If the device doesn’t support it, remote resolution will be set to 720p. |
-| **setRemoteVideoConstraints**  | setRemoteVideoConstraints: unable to set max framesize, value for level "${level}" is not defined | Need to set the defined frame size values. |
-| **getMediaStreams**  | ParameterError: ${audioVideo} not supported. Either pass level from pre-defined resolutions or pass complete audioVideo object | Pass level from pre-defined resolutions or use complete audioVideo object with video property. |
-| **getUserMedia**  | Media:index#getMedia --> navigator.mediaDevices.getUserMedia failed - [object OverconstrainedError] (facingMode) | If developer request for back camera(environment) on a laptop device, overconstrained error will occur. Use either `ideal` instead of `exact` or request available constraints only like front camera on laptop device. |
-
-# Layout
-
-Please check [Layout](https://github.com/webex/webex-js-sdk/wiki/Layout) for details.
+| `Method` | `Error` | `Fix` |
+| --- | --- | --- |
+| `setLocalVideoTrack()` | `Meeting:index#setLocalVideoTrack --> Local video quality of "${localQualityLevel}" not supported, downscaling to the highest possible resolution of "${height}p"` | Remote resolution is set to 720p. |
+| `setRemoteVideoConstraints()` | `setRemoteVideoConstraints: unable to set max framesize, value for level "${level}" is not defined` | Use the defined resolution values. |
+| `getMediaStreams()` | `ParameterError: ${audioVideo} not supported. Either pass level from pre-defined resolutions or pass complete audioVideo object` | Pass a level from the pre-defined resolutions or use a complete `audioVideo` object with appropriate video properties |
+| `getUserMedia()` | `Media:index#getMedia --> navigator.mediaDevices.getUserMedia failed - [object OverconstrainedError] (facingMode)` | If you request the rear camera on a laptop device, you'll get this error. Use either `ideal` instead of `exact` or request only cameras appropriate to the device. |
