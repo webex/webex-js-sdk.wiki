@@ -1,72 +1,74 @@
-Welcome to the Quick Start Guide for the Meetings module. This guide is designed to provide developers with a concise walkthrough to swiftly set up webex in their project and utilize the webex package. Let's dive in!
+# Quickstart Guide
 
-<ul>
-<li><strong>How to include the SDK?</strong><br />
-<ul>
-<li>via NPM</li>
-<li>via CDN</li></ul></li>
-<li><strong>Initialize the SDK</strong>&nbsp;(API reference -&nbsp;<a class="external-link" href="https://webex.github.io/webex-js-sdk/api/#webexinit" title="Follow link">webex.init()</a>)
-<ul>
-<li>All available configuration attributes</li></ul></li></ul>
-<h2>How to include the SDK?</h2>
-<p>To install the latest stable version of the SDK we can use npm or cdn.</p>
-<h3>via NPM</h3>
-<p>We test against the <a href="https://github.com/nodejs/Release#release-schedule">Active LTS</a> (Long Term Support) version of Node.js and use <strong>npm@6</strong> to run <a href="https://docs.npmjs.com/getting-started/running-a-security-audit" rel="nofollow">security 
-audits</a>.
+Welcome to the Quick Start Guide for the Webex Meetings SDK. This guide is designed to provide developers with a concise walkthrough to swiftly set up, authorize, and test the core meeting functionalities within the Meeting SDK. By following the sequential flow of this document and integrating the provided code snippets, you'll be able to authenticate your application and create and manage your first meetings. Whether you're new to Webex's Meeting SDK or looking to brush up on the basics, this guide ensures a streamlined experience to get you up and running in no time. Let's dive in!
 
-```js
+## Import the Meetings SDK
+
+To install the latest stable version of the Meetings SDK use either NPM or CDN.
+
+### NPM
+
+<div><Callout type="info">We test against the [Active LTS](https://github.com/nodejs/Release#release-schedule) (Long Term Support) version of Node.js and use `npm@6` to run [security audits](https://docs.npmjs.com/getting-started/running-a-security-audit).</Callout></div>
+
+The Meetings SDK is available as a `nodejs` module via NPM. You can install it using either `yarn` or `npm` utilities:
+
+```bash
  yarn add webex
 ```
 
-<h3><ac:inline-comment-marker ac:ref="38f072c5-1fd8-489a-9810-6d1430e5ea0b">via CDN</ac:inline-comment-marker></h3>
-<p>We provide a built, minified version of the SDK, that includes <code>window.Webex</code>. You can access it via <a href="https://unpkg.com/" rel="nofollow">unpkg</a> or <a href="https://jsdelivr.com/" rel="nofollow">jsdelivr</a>.
+or 
 
-```js
+```bash
+npm install webex
+```
+
+### CDN
+
+A minified version of the Meeting SDK is also provided via the [unpkg](https://unpkg.com/) or [jsdelivr](https://jsdelivr.com/) Content Delivery Networks (CDN). To include the CDN Meeting SDK:
+
+```html
  <!-- unpkg -->
  <script crossorigin src="https://unpkg.com/webex/umd/webex.min.js"></script>
  <!-- jsdelivr -->
  <script crossorigin src="https://cdn.jsdelivr.net/npm/webex/umd/webex.min.js"></script>
 ```
 
-<p><br /></p>
-<p>If you're already using a bundler (like <a href="https://webpack.js.org/" rel="nofollow">Webpack</a> or <a href="https://rollupjs.org/" rel="nofollow">Rollup</a>) you can simply import/require the package and use the above snippet and assign the initialized <code>webex</code> variable to <code>window.webex</code>.</p>
-<p>We also provide a meetings specific SDK via <a href="https://unpkg.com/" rel="nofollow">unpkg</a>. You can access it by the following code.
+If you're already using a bundler like [Webpack](https://webpack.js.org/) or [Rollup](https://rollupjs.org/)) you can simply import or require the package and use the above snippet, assigning the initialized `webex` variable to `window.webex`.
 
-```js
- <!-- unpkg -->
+We also provide a `meetings` specific SDK via [unpkg](https://unpkg.com/). Access by including the following code:
+
+```html
  <script crossorigin src="https://unpkg.com/webex/umd/meetings.min.js"></script>
 ```
 
-<h2>Initialize the SDK</h2>
-<p>To use the SDK, you will need Cisco Webex credentials. If you do not already have a Cisco Webex account, visit <a href="https://developer.webex.com/" rel="nofollow">Cisco Webex for Developers</a> to create your account and retrieve your <strong><em>access token</em></strong>.</p>
-<p>To create a new Webex instance.
+## Initialize the SDK
 
-```js
-const webex = Webex.init({
-    credentials: {  
-       access_token: `<AUTHORIZATION/BOT TOKEN>`
-    }
-});
+If you don't already have a Cisco Webex account, visit the [Webex Developer Portal](https://developer.webex.com/) to create your account and retrieve your **access token** from the following page: [Getting and Using your Personal Access Token](/docs/getting-your-personal-access-token).
 
-```
-<p>Room Creation or Meeting Creation can happen only when the Webex is ready. See <a href="https://webex.github.io/webex-js-sdk/" rel="nofollow">the detailed docs</a> for more usage examples.</p>
+To create a new `Webex` object, replace `<AUTHORIZATION/BOT TOKEN>` below with your Personal Access Token from the Developer Portal:
 
 ```js
 const Webex = import(`webex`);
 const webex = Webex.init({
   credentials: {
-    access_token: <your webex access token>
+    access_token: `<AUTHORIZATION/BOT TOKEN>`
   }
 });
- 
-//Handler for ready event
+```
+
+You can only create rooms or meetings once the `Webex` object is ready. You'll want to attach a listener for the `Webex` object's `ready` event and proceed only after that event has fired. Here's a complete workflow:
+
+1. Listen for the ready event and log a message.
+1. Create a room titled "My First Room".
+1. Add Alice and then Bob to the new room.
+1. Send a "Hi Everyone" message to all the participants in the room.
+
+```js
+// Listen for the ready event
 webex.once('ready', () => {
     console.log('Authentication#initWebex() :: Webex Ready');
   });
- 
-// Create a room with the title "My First Room"
-// Add Alice and Bob to the room
-// Send a **Hi Everyone** message to the room
+
 webex.rooms.create({ title: `My First Room` }).then(room => {
   return Promise.all([
     webex.memberships.create({
@@ -85,670 +87,98 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
   );
 });
 ```
-<p><br /></p>
-<p>Following are the various <strong>configuration attributes</strong> for the Webex object.</p>
 
-<h3>Default Attributes</h3>
-<table class="relative-table" style="width: 99.7207%;">
-  <colgroup>
-    <col style="width: 4.41486%;"/>
-    <col style="width: 16.1177%;"/>
-    <col style="width: 43.5179%;"/>
-    <col style="width: 14.9965%;"/>
-    <col style="width: 11.0021%;"/>
-  </colgroup>
-  <tbody>
-    <tr>
-      <th>S.no</th>
-      <th>Attribute</th>
-      <th>Description</th>
-      <th>Data type</th>
-      <th>Default attribute?</th>
-    </tr>
-    <tr>
-      <td colspan="1">1.</td>
-      <td colspan="1">credentials</td>
-      <td colspan="1">
-        <br/>
-      </td>
-      <td colspan="1">Object</td>
-      <td colspan="1">Yes</td>
-    </tr>
-    <tr>
-      <td>1.a</td>
-      <td>access_token</td>
-      <td>
-        <br/>
-      </td>
-      <td>String</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>1.b</td>
-      <td>clientType</td>
-      <td>
-        <br/>
-      </td>
-      <td>String</td>
-      <td>Yes</td>
-    </tr>
-    <tr>
-      <td colspan="1">2.</td>
-      <td colspan="1">device</td>
-      <td colspan="1">
-        <br/>
-      </td>
-      <td colspan="1">Object</td>
-      <td colspan="1">Yes</td>
-    </tr>
-    <tr>
-      <td colspan="1">2.a</td>
-      <td colspan="1">validateDomains</td>
-      <td colspan="1">Validate domains against the allowed domains</td>
-      <td colspan="1">Boolean</td>
-      <td colspan="1">Yes</td>
-    </tr>
-    <tr>
-      <td colspan="1">2.b</td>
-      <td colspan="1">allowedDomins</td>
-      <td colspan="1">The allowed domains to validate domains against</td>
-      <td colspan="1">String[]</td>
-      <td colspan="1">No</td>
-    </tr>
-    <tr>
-      <td>2.c</td>
-      <td>ephemeral</td>
-      <td>
-        <br/>
-      </td>
-      <td>Boolean</td>
-      <td>Yes</td>
-    </tr>
-    <tr>
-      <td colspan="1">3.</td>
-      <td colspan="1">storage</td>
-      <td colspan="1">
-        <br/>
-      </td>
-      <td colspan="1">Object</td>
-      <td colspan="1">Yes</td>
-    </tr>
-    <tr>
-      <td colspan="1">3.a</td>
-      <td colspan="1">boundedAdapter</td>
-      <td colspan="1">
-        <br/>
-      </td>
-      <td colspan="1">StorageAdapterLocalStorage</td>
-      <td colspan="1">Yes</td>
-    </tr>
-    <tr>
-      <td colspan="1">3.b</td>
-      <td colspan="1">unboundedAdapter</td>
-      <td colspan="1">
-        <br/>
-      </td>
-      <td colspan="1">LocalForageStoreAdapter</td>
-      <td colspan="1">Yes</td>
-    </tr>
-    <tr>
-      <td colspan="1">4.</td>
-      <td colspan="1">hydra</td>
-      <td colspan="1">
-        <br/>
-      </td>
-      <td colspan="1">String</td>
-      <td colspan="1">Yes</td>
-    </tr>
-    <tr>
-      <td>4.</td>
-      <td>hydraServiceUrl</td>
-      <td>
-        <br/>
-      </td>
-      <td>String</td>
-      <td>Yes</td>
-    </tr>
-  </tbody>
-</table>
-<p>
-  <br/>
-</p>
-<h3>Credentials</h3>
-<table class="relative-table" style="width: 100.0%;">
-  <colgroup>
-    <col style="width: 4.26159%;"/>
-    <col style="width: 15.4973%;"/>
-    <col style="width: 43.7363%;"/>
-    <col style="width: 14.5819%;"/>
-    <col style="width: 12.0079%;"/>
-  </colgroup>
-  <tbody>
-    <tr>
-      <th>S.no</th>
-      <th>Attribute</th>
-      <th>Description</th>
-      <th>Data type</th>
-      <th>Default attribute?</th>
-    </tr>
-    <tr>
-      <td>1.</td>
-      <td>access_token</td>
-      <td>Webex access token to access the API.</td>
-      <td>String</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>2.</td>
-      <td>clientType</td>
-      <td>
-        <br/>
-      </td>
-      <td>String</td>
-      <td>Yes</td>
-    </tr>
-    <tr>
-      <td>3.</td>
-      <td>client_id</td>
-      <td>
-        <br/>
-      </td>
-      <td>String</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>4.</td>
-      <td>client_secret</td>
-      <td>
-        <br/>
-      </td>
-      <td>String</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>5.</td>
-      <td>scope</td>
-      <td>
-        <br/>
-      </td>
-      <td>String</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>6.</td>
-      <td>redirect_uri</td>
-      <td>
-        <br/>
-      </td>
-      <td>String</td>
-      <td>No</td>
-    </tr>
-  </tbody>
-</table>
-<h3 class="auto-cursor-target">Storage</h3>
-<table class="relative-table" style="width: 100.0%;">
-  <colgroup>
-    <col style="width: 4.46308%;"/>
-    <col style="width: 15.594%;"/>
-    <col style="width: 42.2968%;"/>
-    <col style="width: 14.7717%;"/>
-    <col style="width: 12.5775%;"/>
-  </colgroup>
-  <tbody>
-    <tr>
-      <th>S.no</th>
-      <th>Attribute</th>
-      <th>Description</th>
-      <th>Data type</th>
-      <th>Default attribute?</th>
-    </tr>
-    <tr>
-      <td>1.</td>
-      <td>boundedAdapter</td>
-      <td>
-        <br/>
-      </td>
-      <td>StorageAdapterLocalStorage</td>
-      <td>Yes</td>
-    </tr>
-    <tr>
-      <td>2.</td>
-      <td>unboundedAdapter</td>
-      <td>
-        <br/>
-      </td>
-      <td>LocalForageStoreAdapter</td>
-      <td>Yes</td>
-    </tr>
-  </tbody>
-</table>
-<h3>Meetings</h3>
-<table class="relative-table" style="width: 100.0%;">
-  <colgroup>
-    <col style="width: 3.7037%;"/>
-    <col style="width: 16.0971%;"/>
-    <col style="width: 43.246%;"/>
-    <col style="width: 13.4906%;"/>
-    <col style="width: 13.2215%;"/>
-  </colgroup>
-  <tbody>
-    <tr>
-      <th>S.no</th>
-      <th>Attribute</th>
-      <th>Description</th>
-      <th>Data type</th>
-      <th>Default attribute?</th>
-    </tr>
-    <tr>
-      <td>1.</td>
-      <td>mediaSettings</td>
-      <td>
-        <br/>
-      </td>
-      <td>Object</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>1.a</td>
-      <td>pstn</td>
-      <td>
-        <br/>
-      </td>
-      <td>Boolean</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>2.</td>
-      <td>reconnection</td>
-      <td>
-        <br/>
-      </td>
-      <td>Object</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>2.a</td>
-      <td>enabled</td>
-      <td>Flag- set to allow reconnection</td>
-      <td>Boolean</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>2.b</td>
-      <td>autoRejoin</td>
-      <td>Flag- set to allow rejoin once connects is restored</td>
-      <td>Boolean</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>3.</td>
-      <td>metrics</td>
-      <td>
-        <br/>
-      </td>
-      <td>Object</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>3.a</td>
-      <td>clientName</td>
-      <td>Change to your client name else data will be muddled you do not need a specific format, and you do not need to register it</td>
-      <td>String</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>3.b</td>
-      <td>clientType</td>
-      <td>
-        <br/>
-      </td>
-      <td>String</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>4.</td>
-      <td>logging</td>
-      <td>
-        <br/>
-      </td>
-      <td>Object</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>4.a</td>
-      <td>enable</td>
-      <td>
-        <br/>
-      </td>
-      <td>Boolean</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>4.b</td>
-      <td>verboseEvents</td>
-      <td>
-        <br/>
-      </td>
-      <td>Boolean</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>5.</td>
-      <td>resolution</td>
-      <td>
-        <br/>
-      </td>
-      <td>Object</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>5.a</td>
-      <td>maxWidth</td>
-      <td>
-        <br/>
-      </td>
-      <td>Int</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>5.b</td>
-      <td>maxHeight</td>
-      <td>
-        <br/>
-      </td>
-      <td>Int</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>5.c</td>
-      <td>idealWidth</td>
-      <td>
-        <br/>
-      </td>
-      <td>Int</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>5.d</td>
-      <td>idealHeight</td>
-      <td>
-        <br/>
-      </td>
-      <td>Int</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>6.</td>
-      <td>screenResolution</td>
-      <td>
-        <br/>
-      </td>
-      <td>Object</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>6.a</td>
-      <td>maxWidth</td>
-      <td>
-        <br/>
-      </td>
-      <td>Int</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>6.b</td>
-      <td>maxHeight</td>
-      <td>
-        <br/>
-      </td>
-      <td>Int</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>6.c</td>
-      <td>idealWidth</td>
-      <td>
-        <br/>
-      </td>
-      <td>Int</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>6.d</td>
-      <td>idealHeight</td>
-      <td>
-        <br/>
-      </td>
-      <td>Int</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>7.</td>
-      <td>bandwidth</td>
-      <td>
-        <br/>
-      </td>
-      <td>Object</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>7.a</td>
-      <td>audio</td>
-      <td>Maximum bandwidth value for audio</td>
-      <td>Int</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>7.b</td>
-      <td>video</td>
-      <td>Maximum bandwidth value for video, doesn't depend on the video resolution set</td>
-      <td>Int</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>7.c</td>
-      <td>startBitrate</td>
-      <td>
-        <br/>
-      </td>
-      <td>Int</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>8.</td>
-      <td>videoShareFrameRate</td>
-      <td>
-        <br/>
-      </td>
-      <td>Int</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>9.</td>
-      <td>aspectRatio</td>
-      <td>
-        <br/>
-      </td>
-      <td>Float</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>10.</td>
-      <td>autoUploadLogs</td>
-      <td>When enabled, as calls are ended, it will upload the SDK logs and correlate them</td>
-      <td>Boolean</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>11.</td>
-      <td>enableRtx</td>
-      <td>
-        <br/>
-      </td>
-      <td>Boolean</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>12.</td>
-      <td>receiveTranscription</td>
-      <td>
-        <br/>
-      </td>
-      <td>Boolean</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>13.</td>
-      <td>enableExtMap</td>
-      <td>
-        <br/>
-      </td>
-      <td>Boolean</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>14.</td>
-      <td>experimental</td>
-      <td>
-        <br/>
-      </td>
-      <td>Object</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>14.a</td>
-      <td>enableMeduaNegotiatedEvent</td>
-      <td>
-        <br/>
-      </td>
-      <td>Boolean</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>14.b</td>
-      <td>enableUnifiedMeeting</td>
-      <td>
-        <br/>
-      </td>
-      <td>Boolean</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>14.c</td>
-      <td>enableAdhocMeetings</td>
-      <td>
-        <br/>
-      </td>
-      <td>Boolean</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td>14.d</td>
-      <td>enableTurnDiscovery</td>
-      <td>
-        <br/>
-      </td>
-      <td>Boolean</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td colspan="1">15.</td>
-      <td colspan="1">degradationPreferences</td>
-      <td colspan="1">
-        <br/>
-      </td>
-      <td colspan="1">Object</td>
-      <td colspan="1">No</td>
-    </tr>
-    <tr>
-      <td colspan="1">15.a</td>
-      <td colspan="1">maxMacroblocksLimit</td>
-      <td colspan="1">
-        <br/>
-      </td>
-      <td colspan="1">Int</td>
-      <td colspan="1">No</td>
-    </tr>
-  </tbody>
-</table>
-<h3 class="auto-cursor-target">Other Attributes</h3>
-<table class="relative-table" style="width: 99.9302%;">
-  <colgroup>
-    <col style="width: 4.1958%;"/>
-    <col style="width: 15.035%;"/>
-    <col style="width: 43.8462%;"/>
-    <col style="width: 13.7762%;"/>
-    <col style="width: 13.0769%;"/>
-  </colgroup>
-  <tbody>
-    <tr>
-      <th>S.no</th>
-      <th>Attribute</th>
-      <th>Description</th>
-      <th colspan="1">Data type</th>
-      <th>Default attribute?</th>
-    </tr>
-    <tr>
-      <td>1.</td>
-      <td>appPlatform</td>
-      <td>
-        <br/>
-      </td>
-      <td colspan="1">String</td>
-      <td>No</td>
-    </tr>
-    <tr>
-      <td colspan="1">2.</td>
-      <td colspan="1">appVersion</td>
-      <td colspan="1">
-        <br/>
-      </td>
-      <td colspan="1">String</td>
-      <td colspan="1">No</td>
-    </tr>
-    <tr>
-      <td colspan="1">3.</td>
-      <td colspan="1">fedRamp</td>
-      <td colspan="1">To enable FedRamp Environment</td>
-      <td colspan="1">Boolean</td>
-      <td colspan="1">No</td>
-    </tr>
-    <tr>
-      <td colspan="1">4</td>
-      <td colspan="1">appName</td>
-      <td colspan="1">
-        <br/>
-      </td>
-      <td colspan="1">String</td>
-      <td colspan="1">No</td>
-    </tr>
-    <tr>
-      <td colspan="1">5.</td>
-      <td colspan="1">override</td>
-      <td colspan="1">service that have persistent host, typically for testing.</td>
-      <td colspan="1">Object</td>
-      <td colspan="1">No</td>
-    </tr>
-    <tr>
-      <td colspan="1">5.a</td>
-      <td colspan="1">serviceName</td>
-      <td colspan="1">
-        <br/>
-      </td>
-      <td colspan="1">String</td>
-      <td colspan="1">No</td>
-    </tr>
-  </tbody>
-</table>
+## Webex Object Attribute Reference
 
-<p class="auto-cursor-target"><br /></p>
-<p class="auto-cursor-target"><br /></p>
-<p class="auto-cursor-target">Example object:</p>
+The following tables cover all of the available configuration attributes for the `webex` object.
+
+### Default Attributes
+
+| **S.no** | **Attribute** | **Description** | **Data Type** | **Default Attribute?** |
+| --- | --- | --- | --- | --- |
+| 1.  | `credentials` | Use this object to set up credentials for authentication. | **Object** | Yes |
+| 1.a | `access_token` | Access token used to communicate with Webex. | **String** | No |
+| 1.b | `clientType` | Type of client communicating with Webex, an example would be "Web". | **String** | Yes |
+| 2.  | `device` | Use this object to set the settings for the device created in Webex. | **Object** | Yes |
+| 2.a | `validateDomains` | Validate domains against the allowed domains. | **Boolean** | Yes |
+| 2.b | `allowedDomains` | The allowed domains to validate domains against. | **String[]** | No |
+| 2.c | `ephemeral` | Enable or disable "ephemeral" mode which sets a TTL of 30 minutes on the registration of the device created in Webex. | **Boolean** | Yes |
+| 3.  | `storage` | Use this object to set storage properties for the `webex` object. | **Object** | Yes |
+| 3.a | `boundedAdapter` | Used to store information pertaining to the `webex` object. | **StorageAdapterLocalStorage** | Yes |
+| 3.b | `unboundedAdapter` | Used to store information outside the scope of the `webex` object. | **LocalForageStoreAdapter** | Yes |
+
+### Credentials
+
+| **S.no** | **Attribute** | **Description** | **Data Type** | **Default Attribute?** |
+| --- | --- | --- | --- | --- |
+| 1. | `access_token` | Access token used to communicate with Webex. | **String** | No |
+| 2. | `clientType` | Type of client communicating with Webex, an example would be "Web". | **String** | Yes |
+| 3. | `client_id` | Unique client ID assigned to the developer for Oauth 2.0. | **String** | No |
+| 4. | `client_secret` | Unique client secret assigned to the developer for Oauth 2.0. | **String** | No |
+| 5. | `scope` | [Scopes](https://developer.webex.com/docs/integrations#scopes) define the privilege level of the access token. They determine what the client can and cannot do. | **String** | No |
+| 6. | `redirect_uri` | Redirect URI points to the landing page of the developer's application after successful authentication. | **String** | No |
+
+### Storage
+
+| **S.no** | **Attribute** | **Description** | **Data Type** | **Default Attribute?** |
+| --- | --- | --- | --- | --- |
+| 1. | `boundedAdapter` | Used to store information pertaining to the `webex` object. | **StorageAdapterLocalStorage** | Yes |
+| 2. | `unboundedAdapter` | Used to store information outside the scope of the `webex` object. | **LocalForageStoreAdapter** | Yes |
+
+### Meetings
+
+| **S.no** | **Attribute** | **Description** | **Data Type** | **Default Attribute?** |
+| --- | --- | --- | --- | --- |
+| 1. | `mediaSettings` | Use this object to set media settings for meetings. | **Object** | No |
+| 1.a | `pstn` | Enable or disable a PSTN connection within the meeting. | **Boolean** | No |
+| 2. | `reconnection` | Use this object to set reconnection settings for a meeting. | **Object** | No |
+| 2.a | `enabled` | Enable or disable reconnection to a meeting. | **Boolean** | No |
+| 2.b | `autoRejoin` | Enable or disable automatic rejoin once a connection is restored. | **Boolean** | No |
+| 3. | `logging` | Use this object to set logging. | **Object** | No |
+| 3.a | `enable` | Enable or disable logging. | **Boolean** | No |
+| 3.b | `verboseEvents` | Enable or disable verbose level debugs. | **Boolean** | No |
+| 4. | `resolution` | Object to the resolution of the video. | **Object** | No |
+| 4.a | `maxWidth` | Maximum width of the video. | **Int** | No |
+| 4.b | `maxHeight` | Maximum height of the video. | **Int** | No |
+| 4.c | `idealWidth` | Ideal width of the video. | **Int** | No |
+| 4.d | `idealHeight` | Ideal height of the video. | **Int** | No |
+| 5. | `screenResolution` | Object to set resolution of screen share. | **Object** | No |
+| 5.a | `maxWidth` | Maximum width of the screenshare video. | **Int** | No |
+| 5.b | `maxHeight` |  Maximum height of the screenshare video. | **Int** | No |
+| 5.c | `idealWidth` | Ideal width of the screenshare video. | **Int** | No |
+| 5.d | `idealHeight` | Ideal height of the screenshare video. | **Int** | No |
+| 6. | `bandwidth` | Object to set bandwidth constraints for a meeting. | **Object** | No |
+| 6.a | `audio` | Maximum bandwidth value for audio. | **Int** | No |
+| 6.b | `video` | Maximum bandwidth value for video, independent of resolution. | **Int** | No |
+| 6.c | `startBitrate` | Sets the starting bitrate for the media connection. | **Int** | No |
+| 7. | `videoShareFrameRate` | Sets the frame rate of the screenshare. | **Int** | No |
+| 8. | `aspectRatio` | Sets the aspect ratio of the video. | **Float** | No |
+| 9. | `autoUploadLogs` | When enabled, as calls are ended, SDK logs are uploaded and correlated. | **Boolean** | No |
+| 10. | `enableRtx` | Enable or disable RTP packet retransmission. | **Boolean** | No |
+| 11. | `receiveTranscription` | Enable receipt of transcription from Webex meeting services. | **Boolean** | No |
+| 12. | `enableExtMap` | Enable or disable the advertising of RTP extension mapping within the SDP during WebRTC negotiation. | **Boolean** | No |
+| 13. | `experimental` | Object to turn expermiental features on or off. | **Object** | No |
+| 13.a | `enableMediaNegotiatedEvent` | Enable or disable emission of event from `meeting` object when media is negotiated successfully. | **Boolean** | No |
+| 13.b | `enableUnifiedMeetings` | Enable or disable the improved meeting experience associated with a space. Refer to this [help article](https://help.webex.com/en-us/article/gxw5jz/Webex-App-%7C-Improved-meetings-associated-with-a-space) for more details. | **Boolean** | No |
+| 13.c | `enableAdhocMeetings` | Enable or disable the creation of an instant meeting. | **Boolean** | No |
+| 14. | `degradationPreferences` | Object to set behavior of meetings when experiencing degradation. | **Object** | No |
+| 14.a | `maxMacroblocksLimit` | Set the maximum number of blocks that can be requested by the web application during a meeting. Defaults to 8192. | **Int** | No |
+
+### Other Attributes
+
+| **S.no** | **Attribute** | **Description** | **Data Type** | **Default Attribute?** |
+| --- | --- | --- | --- | --- |
+| 1. | `appPlatform` | Platform or name of the application consuming the Webex Web Meetings SDK. | **String** | No |
+| 2. | `appVersion` | Version of the application consuming the Webex Web Meetings SDK. | **String** | No |
+| 3. | `fedRamp` | Set this flag to true if you are operating in the FedRAMP environment. | **Boolean** | No |
+| 4. | `appName` | Name of the application consuming the Webex Web Meetings SDK. | **String** | No |
+
+Here's a complete example `Webex` object:
 
 ```js
 {
   appPlatform: 'testClient',
-  fedramp: true,
+  fedRamp: true,
   credentials: {
     access_token: 'your_webex_access_token',
     clientType: 'confidential',
@@ -765,9 +195,6 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
   storage: {
     boundedAdapter: new StorageAdapterLocalStorage('webex'),
     unboundedAdapter: new LocalForageStoreAdapter('web-client-internal'),
-  },
-  override: {
-    serviceName: 'https://api.service.com/v1',
   },
   meetings: {
     mediaSettings: {
@@ -818,29 +245,21 @@ webex.rooms.create({ title: `My First Room` }).then(room => {
 };
 ```
 
-<p><br /></p>
-<p>Using a proxy agent to open a WebSocket connection. For consumers who are not using the SDK via the browser it may be necessary to configure a proxy agent in order to connect with Mercury and open a WebSocket in a proxy environment. This can be done by configuring an agent as part of a DefaultMercuryOptions config object as shown below. The agent object will then be injected into the SDK and used in the Mercury plugin during WebSocket construction as an option property, allowing a connection to be established via the specified proxy URL.</p>
+## Use a Proxy Agent to Open a WebSocket Connection
+
+For consumers who are not using the SDK via the browser, it may be necessary to configure a proxy agent to connect with Mercury and open a WebSocket in a proxy environment. This can be done by configuring an agent as part of a `DefaultMercuryOptions` config object. The agent object will then be injected into the SDK and used in the Mercury plug-in during WebSocket construction as an option property, allowing a connection to be established via the specified proxy URL:
 
 ```js
 const webex = require(`webex`);
 const HttpsProxyAgent = require('https-proxy-agent');
- 
+
 let httpsProxyAgent = new HttpsProxyAgent(url.parse(proxyUrl));
- 
+
 webex.init({
   config: {
     defaultMercuryOptions: {
-      agent: httpsProxyAgent,
-    },
-  },
+      agent: httpsProxyAgent
+    }
+  }
 });
 ```
-
-<h2 class="auto-cursor-target">Useful links:</h2>
-<ul>
-<li class="auto-cursor-target"><a href="https://webex.github.io/webex-js-sdk/api/#webexinit">https://webex.github.io/webex-js-sdk/api/#webexinit</a> - Web SDK API doc.</li>
-<li class="auto-cursor-target"><a href="https://developer.webex.com/docs/sdks/browser">https://developer.webex.com/docs/sdks/browser</a> - Basic guide to add Webex features to your web apps</li>
-<li class="auto-cursor-target"><a href="https://developer.webex.com/docs/getting-started">https://developer.webex.com/docs/getting-started</a> - Webex access token</li>
-<li class="auto-cursor-target"><a href="https://developer.webex.com/docs/bots"><ac:inline-comment-marker ac:ref="c92428f6-9000-4069-9a62-c4513ff198ac">https://developer.webex.com/docs/bots</ac:inline-comment-marker></a><ac:inline-comment-marker ac:ref="c92428f6-9000-4069-9a62-c4513ff198ac"> - To create a bot</ac:inline-comment-marker></li></ul>
-<p class="auto-cursor-target"><br /></p>
-<p class="auto-cursor-target"><br /></p>
