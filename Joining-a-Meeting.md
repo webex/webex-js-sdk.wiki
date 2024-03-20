@@ -1,5 +1,3 @@
-# Join a Meeting
-
 Joining a meeting using the Webex Meetings Web SDK allows you to participate in video conferences. This article guides you through the process of joining a meeting and covers various additional scenarios, including joining with or without media, configuring audio and video settings, and screen sharing.
 
 ## The Meeting Instance
