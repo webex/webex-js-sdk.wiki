@@ -1,186 +1,230 @@
-- [Introduction](#introduction)
-- [Available Controls](#available-controls)
-- [Screen Recording](#screen-recording)
-  - [Start a Recording](#start-a-recording)
-  - [Pause a Recording](#pause-a-recording)
-  - [Resume a Recording](#resume-a-recording)
-  - [Stop a Recording](#stop-a-recording)
-- [Lock Meeting](#lock-meeting)
-  - [Locking a meeting](#locking-a-meeting)
-  - [Unlocking a meeting](#unlocking-a-meeting)
-- [Sending DTMF Tones](#sending-dtmf-tones)
-- [Transcription](#transcription)
-  - [Transcription Socket Connection](#transcription-socket-connection)
-  - [Enable Transcription](#enable-transcription)
-  - [Set Caption & Spoken Languages](#set-caption-&-spoken-language)
-  - [Start Receiving Transcription](#start-receiving-transcription)
-  - [Change the Spoken Language](#change-the-spoken-language)
-  - [Change the Caption Language](#change-the-caption-language)
-  - [Stop Receiving Transcription](#stop-receiving-transcription)
-- [Using Phone Audio](#using-phone-audio)
-- [Effects: Meeting Audio \& Video](#effects-meeting-audio--video)
-
-## Introduction
-
-This wiki discusses some of the advanced meeting controls available in the Webex Web SDK for Meetings.
+This article describes the advanced meeting controls available in the Webex Web SDK for meetings.
 
 ## Available Controls
 
-The advanced meeting controls can be classified as follows,
+The following advanced meeting controls are available:
 
-- Screen Recording
-- Lock a Meeting
+- Screen recording
+- Lock and unlock meetings
 - Send DTMF tones
 - Transcription
-- Using a Phone audio
-- Effects for Audio and Video.
+- Access PSTN phone audio
+- Effects for audio and video.
 
 ## Screen Recording
 
-Once the meeting is [created](https://github.com/webex/webex-js-sdk/wiki/Introduction-to-Webex-Meetings#create-a-meeting) and [joined](https://github.com/webex/webex-js-sdk/wiki/Joining-a-Meeting), the screen recording controls shall be invoked.
+Once a meeting is [created](FIXME/../introduction.md#create-a-meeting) and [joined](FIXME/../basic-feature/join-a-meeting.md), the screen recording controls can be initialized.
 
 ### Start a Recording
 
-To start a recording, the following API available in a meeting object needs to be called,
+To start a recording, use the `Meeting` object's `startRecording()` method:
 
-```js
+```javascript
 await meeting.startRecording();
 ```
 
-<table class="wrapped confluenceTable" style="letter-spacing: 0.0px;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7" title="Background colour : Light grey 100%"><strong>Asynchronous</strong></td><td class="confluenceTd">Yes</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7" title="Background colour : Light grey 100%"><strong>Parameters</strong></td><td class="confluenceTd">None</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7" title="Background colour : Light grey 100%"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;undefined&gt;</td></tr></tbody></table>
+|                  |                      |
+| ---------------- | -------------------- |
+| **Asynchronous** | Yes                  |
+| **Parameters**   | None                 |
+| **Returns**      | `Promise<undefined>` |
 
 ### Pause a Recording
 
-When the recording has already started, one can pause and resume the recording. Below is a code example of how to do that,
+For a recording in process, pause the recording using the `Meeting` object's `pauseRecording()` method:
 
-```js
+```javascript
 await meeting.pauseRecording();
 ```
 
-<table class="wrapped confluenceTable" style="letter-spacing: 0.0px;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Asynchronous</strong></td><td class="confluenceTd">Yes</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">None</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;undefined&gt;</td></tr></tbody></table>
+|                  |                      |
+| ---------------- | -------------------- |
+| **Asynchronous** | Yes                  |
+| **Parameters**   | None                 |
+| **Returns**      | `Promise<undefined>` |
 
 ### Resume a Recording
 
-A recording that is started and then paused can be resumed using the following API,
+To resume recording, use the `Meeting` object's `resumeRecording()` method:
 
-```js
+```javascript
 await meeting.resumeRecording();
 ```
 
-<table class="wrapped confluenceTable" style="letter-spacing: 0.0px;"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Asynchronous</strong></td><td class="confluenceTd">Yes</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">None</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;undefined&gt;</td></tr></tbody></table>
+|                  |                      |
+| ---------------- | -------------------- |
+| **Asynchronous** | Yes                  |
+| **Parameters**   | None                 |
+| **Returns**      | `Promise<undefined>` |
 
 ### Stop a Recording
 
-A recording that is started can be stopped as shown below,
+To stop recording, use the `Meeting` object's `stopRecording()` method:
 
-```js
+```javascript
 await meeting.stopRecording();
 ```
 
-<table class="wrapped confluenceTable"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Asynchronous</strong></td><td class="confluenceTd">Yes</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">None</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;undefined&gt;</td></tr></tbody></table>
+|                  |                      |
+| ---------------- | -------------------- |
+| **Asynchronous** | Yes                  |
+| **Parameters**   | None                 |
+| **Returns**      | `Promise<undefined>` |
 
-## Lock Meeting
+## Lock and Unlock Meetings
 
-A meeting is locked means that no other participant could join the meeting unless let in. A meeting can be locked only by a participant who is also a moderator of the meeting.
+When you lock a meeting, no other participants can join unless you admit them. Only moderators of a meeting can lock and unlock meetings.
 
-### Locking a meeting
+### Lock a Meeting
 
-To lock a meeting, the following API needs to be invoked,
+To lock a meeting, use the `Meeting` object's `lockMeeting()` method:
 
-```js
+```javascript
 await meeting.lockMeeting();
 ```
 
-<table class="wrapped confluenceTable"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Asynchronous</strong></td><td class="confluenceTd">Yes</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">None</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;undefined&gt;</td></tr></tbody></table>
+|                  |                      |
+| ---------------- | -------------------- |
+| **Asynchronous** | Yes                  |
+| **Parameters**   | None                 |
+| **Returns**      | `Promise<undefined>` |
 
 ### Unlocking a meeting
 
-To unlock a locked meeting, the following API needs to be invoked,
+To unlock a meeting, use the `Meeting` object's `unlockMeeting()` method:
 
-```js
+```javascript
 await meeting.unlockMeeting();
 ```
 
-<table class="wrapped confluenceTable"><colgroup><col><col></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Asynchronous</strong></td><td class="confluenceTd">Yes</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd">None</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;undefined&gt;</td></tr></tbody></table>
+|                  |                      |
+| ---------------- | -------------------- |
+| **Asynchronous** | Yes                  |
+| **Parameters**   | None                 |
+| **Returns**      | Promise<undefined> |
 
-## Sending DTMF Tones
+## Send DTMF Tones
 
-The meetings SDK can be used to send DTMF tones in a meeting and it can be done as follows,
+To send DTMF tones in a meeting, use the `Meeting` object's `sendDTMF()` method and pass it a string representing the tone you want to send:
 
-```js
+```javascript
 await meeting.sendDTMF(DTMFStringToBeSent);
 ```
 
-<table class="relative-table wrapped confluenceTable" style="width: 50.1908%;"><colgroup><col style="width: 15.2284%;"><col style="width: 84.7716%;"></colgroup><tbody><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Asynchronous</strong></td><td class="confluenceTd">Yes</td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Parameters</strong></td><td class="confluenceTd"><div class="table-wrap"><table class="wrapped confluenceTable"><tbody><tr><th class="confluenceTh">Sl. No</th><th colspan="1" class="confluenceTh">Parameter Name</th><th class="confluenceTh">Parameter Type</th><th class="confluenceTh">Mandatory</th><th class="confluenceTh">Description</th></tr><tr><td class="confluenceTd">1</td><td class="confluenceTd">DTMFStringToBeSent</td><td class="confluenceTd">String</td><td class="confluenceTd">Yes</td><td class="confluenceTd"><p class="p1">This String represents the DTMF tone to be sent</p></td></tr></tbody></table></div></td></tr><tr><td class="highlight-#f4f5f7 confluenceTd" data-highlight-colour="#f4f5f7"><strong>Returns</strong></td><td class="confluenceTd">Promise&lt;undefined&gt;</td></tr></tbody></table>
+<table>
+  <colgroup>
+    <col/>
+    <col/>
+  </colgroup>
+  <tbody>
+    <tr>
+      <td><strong>Asynchronous</strong></td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td><strong>Parameters</strong></td>
+      <td>
+        <div>
+          <table>
+            <tbody>
+              <tr>
+                <th><strong>Sl. No</strong></th>
+                <th colspan="1"><strong>Parameter Name</strong></th>
+                <th><strong>Parameter Type</strong></th>
+                <th><strong>Mandatory</strong></th>
+                <th><strong>Description</strong></th>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td><code>DTMFStringToBeSent</code></td>
+                <td><strong>String</strong></td>
+                <td>Yes</td>
+                <td><p>A string representing the DTMF tone to be sent. Allowed values are 0-9, * and #.</p></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Returns</strong></td>
+      <td><code>Promise&lt;undefined&gt;</code></td>
+    </tr>
+  </tbody>
+</table>
 
 ## Transcription
 
-The meeting transcription happens at the backend and this transcription can be received by listening to an event on the meetings SDK. To start receiving transcription,
+The basic steps for enabling and processing meeting transcriptions are:
 
-* The user should initialise the Webex object with `enableAutomaticLLM` meeting config
-* The meeting host should have the Webex Assistant enabled
-* The user should have joined the meeting
+1. Initialize the `Webex` object with a `enableAutomaticLLM` meeting configuration.
+1. Enabled the Webex assistant when it is scheduled using the `/meeting` REST API [here](/docs/api/v1/meetings/create-a-meeting).
+1. Add users to the meeting.
 
-### Transcription Socket Connection
-When a user initializes the Webex object with the provided configuration, the Webex Meetings SDK will automatically establish this socket connection between the browser and the transcription backend
+### Establish a Transcription Socket Connection
 
-```
+When a user initializes the `Webex` object with `enableAutomaticLLM` set to `true`, the Webex Meetings SDK will automatically establish a socket connection between the browser and the transcription backend:
+
+```javascript
 webex.init({
-    meetings: {
-       enableAutomaticLLM: true
-    }
+    meetings: {
+       enableAutomaticLLM: true
+    }
 });
 ```
 
-#### Transcription Connected Event
-Listen for the following event to determine if the socket connection has been successfully established.
-```
+### Listen for the Transcription Connected Event
+
+Listen for the `meeting:transcription:connected` event to determine if the socket connection has been successfully established:
+
+```javascript
 meeting.on('meeting:transcription:connected', () => {
-    console.log('Transcription Websocket is connected');
+    console.log('Transcription Websocket is connected');
 });
 ```
-Apps that wish to enable transcription by default can utilize this event. (i.e) The app can enable transcription right after receiving this event.
+
+When the event is received, your app can enable transcription.
 
 ### Enable Transcription
 
-To start receiving transcription while in a meeting, use the code snippet below.
+To start receiving transcriptions during a meeting use the `Meeting` object's `startTranscription()` method with an optional `options` parameter:
 
-```js
+```javascript
 await meeting.startTranscription(options);
 ```
 
-This table covers details about the options.
+| **Parameter Name** | **Description**                                               | **Required** | **Sample value**         | **Type**   | 
+|----------------|-------------------------------------------------------------------|----------|------------------------------|--------|
+| `options`        | Configuration object to be provided while starting transcription. | No       | `{ spokenLanguage?: String}` | Object |
 
-| Parameter Name | Description                                                      | Required | Sample value                 | Type   | 
-|----------------|------------------------------------------------------------------|----------|------------------------------|--------|
-| options        | Configuration object to be provided while starting transcription | No       | `{ spokenLanguage?: String}` | Object |
-
+<div><Callout type="info">To specify a spoken language in the options, use the language codes conforming with [ISO 639 language code specification](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes).</Callout></div>
 
 ### Set Caption & Spoken Languages
 
-When you start the transcription, you will receive the event highlighted below. The payload contains a list of supported Spoken and Caption Languages.
-```js
+When you start the transcription, you'll receive a `meeting:receiveTranscription:started` event with a payload containing a list of supported spoken and caption languages:
+
+```javascript
 meeting.on('meeting:receiveTranscription:started', (payload) => {
       console.log(payload.captionLanguages);
       console.log(payload.spokenLanguages);
 });
 ```
-The captionLanguages and spokenLanguages are two arrays that contain the language code for the supported languages. The Language Codes conform with the [ISO 639 language code](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes).
+
+The `captionLanguages` and `spokenLanguages` arrays contain the language code for the supported languages. The language codes conform with the [ISO 639 language code specification](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes).
 
 ### Start Receiving Transcription
 
-Listen to the event highlighted below. The payload contains the captions from the meeting audio.
+To receive transcriptions, listen for the `meeting:caption-received` event which contains the captions generated from the meeting's audio:
 
-```js
+```javascript
 meeting.on('meeting:caption-received', (payload) => {
       //use payload to display captions
 });
 ```
 
-#### Example of a payload
+Here's an example of the a transcription payload:
 
-Here's the example of the payload received from the meeting audio.
-```js
+```javascript
 {
     "captions": [
         {
@@ -257,48 +301,47 @@ Here's the example of the payload received from the meeting audio.
 
 ### Change the Spoken Language
 
-During the meeting, if you'd like to change the spoken language, use the function below.
+During the meeting, if you'd like to change the spoken language, use the `Meeting` object's `setSpokenLanguage()` method:
 
-```js
+```javascript
 const currentSpokenLanguage = await meeting.setSpokenLanguage(selectedLanguage);
 ```
 
-You choose the selectedLanguage as the language code when you start the transcription. If you select the spoken language and speak in that language, the system displays the caption in the same language. 
-If you set the caption language to a different language at any point, a user speaking in this new language will see the caption in that different language.
+Choose the `selectedLanguage` when you start the transcription. If you select the spoken language and speak in that language, the system displays the caption in the same language. If you set the caption language to a different language at any point, a user speaking in this new language will see the caption in that different language.
 
 ### Change the Caption Language
 
-During the meeting, if you'd like to change the caption language, use the function below.
+During the meeting, use the `Meeting` object's `setCaptionLanguage()` method to set the caption language:
 
-```js
+```javascript
 const currentCaptionLanguage = await meeting.setCaptionLanguage(selectedLanguage);
 ```
 
-In this API, the user chooses the selectedLanguage as the language code, which the system receives at the start of the transcription. When you choose the caption language, the system will translate any speech, no matter the language, into this selected language.
+You'll choose the `selectedLanguage` language code at the start of the transcription. The system translates any speech, no matter the language, into this selected language.
 
 ### Stop Receiving Transcription
 
-To stop receiving the transcription from the SDK, use the function below.
+To stop receiving the transcriptions, use the `Meeting` object's `stopTranscription()` method:
 
-```js
+```javascript
 meeting.stopTranscription();
 ```
 
-## Using Phone Audio
+## Use PSTN Phone Audio
 
-In a meeting, when the audio is not clear or there are troubles in using the device audio (Desktop app, Mobile app, or Web app), Webex offers to dial-in to the meeting via PSTN calls. The following are the available controls,
+In a meeting, if the audio isn't clear or there are issues using device audio (desktop app, mobile app, or web app), Webex lets you dial in to a meeting via PSTN. The following controls are available:
 
 - Use Phone Audio
 - Disconnect Phone Audio
 
-More information about this control and usage can be found at: [Webex Web SDK Wiki: Use phone audio for SDK meeting Dial IN OUT](https://github.com/webex/webex-js-sdk/wiki/Dialing-into-or-out-of-a-meeting)
+For more information see [Use PSTN Phone Audio for Meetings](FIXME/./dialing-in-and-out.md)
 
-## Effects: Meeting Audio & Video
+## Effects: Meeting Audio and Video
 
-On the Webex Meetings, there are three effects offered right now:
+Webex meetings support the following three effects:
 
-- Background Noise Removal for Webex Audio
-- Background Blur for Webex Video
-- Virtual Background for Webex Video
+- Background noise removal (BNR) for Webex audio.
+- Background blur for Webex video.
+- Virtual backgrounds for Webex video.
 
-To enable these in a meeting, one needs a valid Webex access token. More information about these features and their usage can be found here: [Webex Web SDK Wiki: Audio & Video Effects](https://github.com/webex/webex-js-sdk/wiki/Streams-and-Effects).
+For more information, see [Meeting Audio & Video Effects](FIXME/./streams-and-effects.md).
