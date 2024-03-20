@@ -1,61 +1,57 @@
-* [Introduction](#Introduction)
-* [Dialing in or out of the meeting](#dialing-in-or-out-of-the-meeting)
-* [Disconnecting the dial-in or dial-out call](#Disconnecting-the-dial-in-or-dial-out-call)
+When connected to a meeting, the following dialing capabilities are available:
 
-## Introduction
+- **Dial out**: Allows the system to call a user's phone, enabling it to be used as the audio input/output device for the meeting.
+- **Dial in**: Permits users to call into Webex and use their phone as the meeting's audio input/output device.
 
-As users of the Meeting SDK, when connected to a meeting, the following capabilities are available:
+The SDK also provides functionality to remotely end phone calls in both of the above scenarios.
 
-* Dial Out: Allows the system to call the user's phone, enabling it to be used as the audio input/output device for the meeting.
-* Dial In: Permits users to call into Webex and use their phone as the meeting's audio input/output device.
+## Dial Into or Out of a Meeting
 
-The SDK also provides functionality to remotely end the phone call in both of the above scenarios.
-
-## Dialing in or out of the Meeting
-
-A user can trigger the dial-in or dial-out using the [usePhoneAudio](https://webex.github.io/webex-js-sdk/api/#meetingusephoneaudio) function within the meeting object.
-Here is an example:
+A user can trigger the dial-in or dial-out using the `Meeting` object's [usePhoneAudio](https://webex.github.io/webex-js-sdk/api/#meetingusephoneaudio) method and passing an optional phone number as a String:
 
 ```js
 await meeting.usePhoneAudio(phoneNumber);
 ```
 
-|        |       |
-| ------------- | ------------- |
-| **Asynchronous**  | Yes  |
-| **Parameters**  | phoneNumber:string (Optional) |
-| **Returns**  | A Promise which resolves once the dial-in or dial-out request has completed, or rejects if it failed |
+|  |  |
+| --- | --- |
+| **Asynchronous** | Yes |
+| **Parameters** | **String** - `phoneNumber` (Optional) |
+| **Returns** | `Promise` Resolves once the dial-in or dial-out request gets completed, or rejects if it fails |
 
-This API supports an optional phoneNumber parameter. When this parameter is provided, the SDK provisions a device for the 'dial out' functionality, which initiates a call to the specified phone number. Upon the user answering this call, the meeting's audio input and output are connected to the phone device. In the absence of a phoneNumber, the SDK defaults to provisioning a device for the 'dial in' functionality.
+When a phone number is provided, the SDK provisions a device for dial out functionality, and initiates a call to the specified phone number. When a user answers the call, the meeting's audio input and output are connected to the phone device. In the absence of a phone number, the SDK defaults to provisioning a device for the dial in functionality.
 
-The SDK is designed to provision only one device each for 'dialing in' and 'dialing out.' Once a device is provisioned, subsequent calls to the usePhoneAudio() method will not result in additional provisioning.
+The SDK is designed to provision only one device each for either dialing in or out. Once a device is provisioned, subsequent calls to the `usePhoneAudio()` method do not result in additional provisioning.
 
-After the usePhoneAudio function successfully completes, the user will be connected to the meeting through both the browser and the dial-in/dial-out device. Consequently, the subsequent step involves updating the meeting object to disable sending and receiving audio via the browser. The process for this update can be followed as demonstrated in the example below.
+After the `usePhoneAudio()` method successfully completes, the user is connected to the meeting through both the browser and the dial-in/dial-out device. Consequently, the next step involves updating the `Meeting` object to disable sending and receiving audio via the browser.
 
 ### Beta & 3.x:
+
+For 3.x and beta SDKs to disable sending and receiving audio via the browser, send the flag `audioEnabled: false` in the `Meeting` object's [updateMedia](https://webex.github.io/webex-js-sdk/api/#meetingupdatemedia) method:
+
 ```js
 await meeting.updateMedia({
-  audioEnabled: false,
+  audioEnabled: false
 });
 ```
 
-The [updateMedia](https://webex.github.io/webex-js-sdk/api/#meetingupdatemedia) API definition can be found below.
+|                  |           |
+| ---------------- | --------- |
+| **Asynchronous** | Yes       |
+| **Parameters**   | `options`   |
+| **Returns**      | `Promise<undefined>` |
 
-|        |       |
-| ------------- | ------------- |
-| **Asynchronous**  | Yes  |
-| **Parameters**  | options |
-| **Returns**  | A Promise |
+#### updateMedia Options
 
-**options**
-
-| **Name**  | **Description**  |
-| ------------- | ------------- |
-| **audioEnabled**  | [optional] enables/disables receiving and sending of main audio in the meeting  |
-| **videoEnabled**  | [optional] enables/disables receiving and sending of main video in the meeting |
-| **shareEnabled**  | [optional] enables/disables receiving and sending of screen share in the meeting |
+| **Name** | **Description** |
+| --- | --- |
+| `audioEnabled` | (Optional) Toggles receiving and sending of main audio in a meeting. |
+| `videoEnabled` | (Optional) Toggles receiving and sending of main video in a meeting. |
+| `shareEnabled` | (Optional) Toggles screen sharing. |
 
 ### SDK 2.x
+
+For the 2.x SDK to disable sending and receiving audio via the browser, send the flags `sendAudio: false` and `receiveAudio: false` as well as the `Stream` object to the `Meeting` object's [updateAudio](https://webex.github.io/webex-js-sdk/api/#meetingupdateaudio) method:
 
 ```js
 await meeting.updateAudio({
@@ -64,48 +60,54 @@ await meeting.updateAudio({
   stream
 });
 ```
-The [updateAudio](https://webex.github.io/webex-js-sdk/api/#meetingupdateaudio) API definition can be found below.
 
-|        |       |
-| ------------- | ------------- |
-| **Asynchronous**  | Yes  |
-| **Parameters**  | options |
-| **Returns**  | A Promise |
+|                  |           |
+| ---------------- | --------- |
+| **Asynchronous** | Yes       |
+| **Parameters**   | `options`   |
+| **Returns**      | `Promise<undefined>` |
+
 **options**
 
-| **Name**  | **Description**  |
-| ------------- | ------------- |
-| **sendAudio**  | boolean - whether to connect/disconnect audio input  |
-| **receiveAudio**  | boolean - whether to connect/disconnect audio output|
-| **stream**  | Media stream - Stream that contains the audio track to update |
+| **Name** | **Description** |
+| --- | --- |
+| `sendAudio` | **Boolean** - Toggle audio input. |
+| `receiveAudio` | **Boolean** - Toggle audio output. |
+| `stream` | **Media Stream** - Stream containing the audio track you want to update. |
 
+## Disconnect Dial In or Out Calls
 
-## Disconnecting the dial-in or dial-out call
-
-A user can disconnect the dial-in or dial-out using the [disconnectPhoneAudio](https://webex.github.io/webex-js-sdk/api/#meetingdisconnectphoneaudio) function within the meeting object.
-Here is the example:
+Disconnect dial-in or dial-out calls using the `Meeting` object's [disconnectPhoneAudio](https://webex.github.io/webex-js-sdk/api/#meetingdisconnectphoneaudio) method:
 
 ```js
 await meeting.disconnectPhoneAudio();
 ```
 
-|        |       |
-| ------------- | ------------- |
-| **Asynchronous**  | Yes  |
-| **Parameters**  | None |
-| **Returns**  | A Promise which resolves once the phone audio disconnection has completed |
+|  |  |
+| --- | --- |
+| **Asynchronous** | Yes |
+| **Parameters** | None |
+| **Returns** | `Promise` Resolves once the phone audio disconnection has been completed. |
 
-The SDK will automatically disconnect a provisioned PSTN device.
-If, after disconnecting the phone audio for a meeting, a user wishes to enable computer audio (assuming it was not already enabled or was disconnected during the use of phone audio), they should call the API outlined below:
+## Reenable Browser Audio
+
+If, after disconnecting the phone audio for a meeting, you want to enable computer audio (assuming it was not already enabled or was disconnected during the use of phone audio), depending on the SDK version:
 
 ### Beta & SDK 3.x
+
+For 3.x and beta SDKs to enable sending and receiving audio via the browser, send the flag `audioEnabled: true` in the `Meeting` object's [updateMedia](https://webex.github.io/webex-js-sdk/api/#meetingupdatemedia) method:
+
+
 ```js
 await meeting.updateMedia({
-  audioEnabled: true,
+  audioEnabled: true
 });
 ```
 
 ### SDK 2.x
+
+For the 2.x SDK to enable sending and receiving audio via the browser, send the flags `sendAudio: true` and `receiveAudio: true` as well as the `Stream` object to the `Meeting` object's [updateAudio](https://webex.github.io/webex-js-sdk/api/#meetingupdateaudio) method:
+
 ```js
 await meeting.updateAudio({
   sendAudio: true,
