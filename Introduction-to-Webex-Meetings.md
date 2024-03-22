@@ -1,5 +1,3 @@
-# Introduction
-
 This article provides a detailed introduction to the Webex Web SDK `meetings` object. It covers multiple methods and events related to meeting creation and retrieval.
 
 ## The Meetings Object
