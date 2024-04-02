@@ -1,5 +1,10 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.0.0-next.3] - 2024-04-02
+### Fixed
+- fix(plugin-meetings): minor integration test fixes
+
+
 ## [v3.0.0] - 2024-03-27
 ### Added
 - Virtual Background (Custom) & Blur for video
