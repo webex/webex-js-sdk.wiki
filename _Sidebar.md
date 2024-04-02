@@ -1,6 +1,7 @@
 # Webex Web SDK
 
 * [License](https://github.com/webex/webex-js-sdk/wiki#license)
+* [Changelog](https://github.com/webex/webex-js-sdk/wiki/Changelog)
 
 ## Calling
 
