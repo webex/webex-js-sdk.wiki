@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.0.0-next.4] - 2024-04-02
+### Added
+- fix(calling): adding bnr metrics
+
 ## [v3.0.0-next.3] - 2024-04-02
 ### Fixed
 - fix(plugin-meetings): minor integration test fixes
