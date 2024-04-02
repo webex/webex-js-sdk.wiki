@@ -1,34 +1,4 @@
-# Changelog
-
 All notable changes to this project will be documented in this file. 
-
-## [Unreleased]
-
-> **Note:** This section collects all changes that have been merged into the "main" or "develop" branch but not yet released in a new version.
-
-### Added
-
-NA
-
-### Changed
-
-NA
-
-### Deprecated
-
-NA
-
-### Removed
-
-NA
-
-### Fixed
-
-NA
-
-### Security
-
-NA
 
 ## [v3.0.0] - 2024-03-27
 ### Added
