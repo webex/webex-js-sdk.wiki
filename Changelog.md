@@ -2,7 +2,7 @@ All notable changes to this project will be documented in this file.
 
 ## [v3.0.0-next.4] - 2024-04-02
 ### Added
-- fix(calling): Added BNR metrics to sen sent in Calling SDK when it's enabled/disabled
+- fix(calling): Added BNR metrics to be sent in Calling SDK when it's enabled/disabled
 
 ## [v3.0.0-next.3] - 2024-04-02
 ### Fixed
