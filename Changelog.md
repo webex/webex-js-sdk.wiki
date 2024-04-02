@@ -1,6 +1,6 @@
 All notable changes to this project will be documented in this file. 
 
-**##[v3.0.0-next.5] - 2024-04-02**
+## [v3.0.0-next.5] - 2024-04-02
 ### Fixed
 - fix(metrics): unknown error payload & appVersion in behavioral metrics.
 
