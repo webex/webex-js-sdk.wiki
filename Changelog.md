@@ -1,5 +1,10 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.0.0-next.6] - 2024-04-03
+### Changed
+- fix(plugin-meetings): remove-mediastatus-enum
+- Removed duplicate code, mediaStatus enum was present in two places
+
 ## [v3.0.0-next.5] - 2024-04-02
 ### Fixed
 - fix(metrics): unknown error payload & appVersion in behavioral metrics.
