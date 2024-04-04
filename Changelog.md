@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.0.0-next.7] - 2024-04-03
+### Changed
+- README.md documentation for the repository as well as some plugins.
+
 ## [v3.0.0-next.6] - 2024-04-03
 ### Changed
 - fix(plugin-meetings): Removed duplicate code, mediaStatus enum was present in two places
