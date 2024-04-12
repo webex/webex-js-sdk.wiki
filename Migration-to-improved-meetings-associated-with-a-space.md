@@ -69,7 +69,7 @@ If the user is not part of the space where the meeting is created then the user 
 For more information, see:
 
 - [Meeting Verify Password](https://webex.github.io/webex-js-sdk/api/#meetingverifypassword)
-- [Password captcha flow](FIXME/./password-captcha-flow.md)
+- [Password captcha flow](https://github.com/webex/webex-js-sdk/wiki/Implementing-Password-and-Captcha-Verification-Flows)
 
 ## Make another participant the host
 
