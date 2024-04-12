@@ -53,7 +53,7 @@ const ADHOC_MEETING_DEFAULT_ERROR =
   'Failed to start the ad-hoc meeting, Please contact support team ';
 ```
 
-For more information, refer to [Webex JS SDK](https://github.com/webex/webex-js-sdk/blob/master/packages/%40webex/plugin-meetings/src/meeting-info/meeting-info-v2.js).
+For more information, refer to [Webex JS SDK](https://github.com/webex/webex-js-sdk/blob/master/packages/%40webex/plugin-meetings/src/meeting-info/meeting-info-v2.ts).
 
 ### Password Error Details
 
