@@ -2,8 +2,7 @@ All notable changes to this project will be documented in this file.
 
 ## [v3.0.0-next.9] - 2024-04-15
 ### Changed
-- fix(internal-plugin-mercury): use-mocha-for-uts 
-- Changed internal-plugin-mercury to use mocha for unit tests.
+- fix(internal-plugin-mercury): use-mocha-for-uts : Changed internal-plugin-mercury to use mocha for unit tests.
 
 ## [v3.0.0-next.8] - 2024-04-04
 ### Changed
