@@ -2,7 +2,7 @@ With Multistream, developers gain greater flexibility when displaying remote med
 
 This guide provides a quick glimpse into consuming multistream in Webex Meetings using the Webex Javascript SDK. You'll find code snippets below that can quickly get you set up to use this feature.
 
-To gain a deeper understanding of the upcoming concepts, please consult the [Concepts and Terminology](./comprehensive.md/#concepts-and-terminology) section in the comprehensive guide.
+To gain a deeper understanding of the upcoming concepts, please consult the [Concepts and Terminology](https://github.com/webex/webex-js-sdk/wiki/Multistream-Comprehensive-Guide/#concepts-and-terminology) section in the comprehensive guide.
 
 To work with the multistream feature please use the version 3.0.0, use the below commands or script:
 
@@ -149,7 +149,7 @@ function updateTheLayout() {
 }
 ```
 
-Now that you've witnessed multistream in action, for a more thorough understanding and access to all available features, please delve into the [Multistream Comprehensive Guide](./comprehensive.md).
+Now that you've witnessed multistream in action, for a more thorough understanding and access to all available features, please delve into the [Multistream Comprehensive Guide](https://github.com/webex/webex-js-sdk/wiki/Multistream-Comprehensive-Guide).
 
 ## Kitchen Sink App
 
