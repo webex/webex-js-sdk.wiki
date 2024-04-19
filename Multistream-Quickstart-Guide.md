@@ -1,11 +1,6 @@
-[Work in progress...]
-
-
 With Multistream, developers gain greater flexibility when displaying remote media streams. Instead of receiving a single stream featuring all participants, Multistream enables the showcasing of multiple streams simultaneously. This means you can easily view each remote participant's stream individually, enhancing clarity and engagement during collaborative sessions.
 
 This guide provides a quick glimpse into consuming multistream in Webex Meetings using the Webex Javascript SDK. You'll find code snippets below that can quickly get you set up to use this feature.
-
-To gain a deeper understanding of the upcoming concepts, please consult the [Concepts and Terminology](https://github.com/webex/webex-js-sdk/wiki/Multistream-Comprehensive-Guide/#concepts-and-terminology) section in the comprehensive guide.
 
 To work with the multistream feature please use the version 3.0.0, use the below commands or script:
 
@@ -73,6 +68,8 @@ meeting.on('media:remoteAudio:created', (audioMediaGroup) => {
 ### Attach Video Streams
 
 ```js
+const remoteScreenshareElm = document.getElementById('remote-screenshare');
+
 const activeSpeakerVideoElems = [];
 const memberVideoElems = [];
 
@@ -126,6 +123,9 @@ Sample HTML code showcasing the remote streams.
 <div id="multistream-remote-video" style="display: flex">
   <!-- All the remote videos will render here -->
 </div>
+
+<!-- Remote screenshare will render here -->
+<video id="remote-screenshare" autoplay playsinline></video>
 ```
 
 Sample JavaScript code demonstrating the creation of a video element and the dynamic adjustment of the layout.
