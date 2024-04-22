@@ -5,7 +5,11 @@ All notable changes to this project will be documented in this file.
 - fix(plugin-meetings): add streams from simulcasts to media quality events
 - fix(plugin-meetings): handle meetingInfo response without permission token
 ### Added
-- feat(mercury): remember last error
+- feat(plugin-mercury): remember last error
+
+## [v3.0.0-next.12] - 2024-04-22
+### Changed
+- test(metrics): revert jest changes for metrics and mercury plugins
 
 ## [v3.0.0-next.9] - 2024-04-15
 ### Changed
