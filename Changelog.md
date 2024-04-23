@@ -14,9 +14,6 @@ All notable changes to this project will be documented in this file.
 ## [v3.0.0-next.10] - 2024-04-18
 
 ### Added
-- feat(metrics): fix other unit test in wb core
-- feat(metrics): fix unit test
-- feat(metrics): fix test failure due to circular dep
 - feat(plugin-meetings): separate API for enabled and muted states (#3443)
 - feat(plugin-meetings): Return resourceType when get locus annotation info (#3521)
 - feat(internal-plugin-meetings): u2c latency (#3519)
@@ -26,8 +23,7 @@ All notable changes to this project will be documented in this file.
 - feat(plugin-meetings): Return resourceType when get locus annotation info (#3504)
 
 ### Fixed
-- fix: add server for mocha test (#3)
-- fix: webex-core integration tests
+- fix: start server for mocha test (#3)
 - Fix: Added updateLLMConnection when guest is admitted from the lobby (#3529)
 - fix: Roap optimizations phase 2 (#3449)
 - fix: add-next-in-beta-plugin-meetings (#3493)
@@ -38,6 +34,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - test(media-helpers): conflict due to media-helper importing jsdom/register
 - Feat/si: cancel named media groups after remove interpreter role (#3508)
+- feat(metrics): fix unit and browser tests due to circular dep issue
 
 
 ## [v3.0.0-next.9] - 2024-04-15
