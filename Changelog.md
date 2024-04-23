@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.0.0-next.14] - 2024-04-23
+### Added
+- docs(plugin-presence): add API reference and kitchen sink for presence plugin
+
 ## [v3.0.0-next.13] - 2024-04-22
 ### Fixed
 - fix(plugin-meetings): add streams from simulcasts to media quality events
