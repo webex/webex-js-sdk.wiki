@@ -23,7 +23,7 @@ All notable changes to this project will be documented in this file.
 - feat(plugin-meetings): Return resourceType when get locus annotation info (#3504)
 
 ### Fixed
-- chore(tooling): start proxy server for mocha test (mkesavan13#3)
+- chore(tools): start proxy server for mocha test (mkesavan13#3)
 - Fix: Added updateLLMConnection when guest is admitted from the lobby (#3529)
 - fix: Roap optimizations phase 2 (#3449)
 - fix: add-next-in-beta-plugin-meetings (#3493)
