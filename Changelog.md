@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.0.0-next.15] - 2024-04-25
+### Fixed
+- fix(legacy-tooling): use the 'targets' argument to override usual test file path
+
 ## [v3.0.0-next.14] - 2024-04-23
 ### Added
 - docs(plugin-presence): add API reference and kitchen sink for presence plugin
