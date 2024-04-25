@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.0.0-next.16] - 2024-04-25
+### Fixed
+-fix(media-helpers): fix babel config  (#3544)
+
 ## [v3.0.0-next.15] - 2024-04-25
 ### Fixed
 - fix(legacy-tooling): use the 'targets' argument to override usual test file path
