@@ -1,7 +1,7 @@
 All notable changes to this project will be documented in this file. 
 
 ## [v3.0.0-next.17] - 2024-04-26
-###Added
+### Added
 - feat(metrics): CA userType update
 - feat: remove authIntelligenceGenerationReqResp latency
 - feat(internal-pligin-metrics): latency for exhange ci token
