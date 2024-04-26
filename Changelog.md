@@ -1,5 +1,19 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.0.0-next.17] - 2024-04-26
+###Added
+-feat(metrics): CA userType update
+-feat: remove authIntelligenceGenerationReqResp latency
+-feat(internal-pligin-metrics): latency for exhange ci token
+-feat(metrics): Add client.media.render.start event
+
+### Fixed
+-fix(meetings-plugin): increase timeout for multistream connection establishment
+-fix(plugin-meetings): fixed unittests after effect lib update
+-fix(media-helpers): vbg effect on local stream
+-fix(metrics): adding browserLaunchMethod metric in CA
+
+
 ## [v3.0.0-next.16] - 2024-04-25
 ### Fixed
 -fix(media-helpers): fix babel config  (#3544)
