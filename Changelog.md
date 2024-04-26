@@ -37,6 +37,11 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - test(metrics): revert jest changes for metrics and mercury plugins
 
+## [v3.0.0-next.11] - 2024-04-21
+
+### Added
+-Feat/si: cancel named media groups after remove interpreter role
+
 ## [v3.0.0-next.10] - 2024-04-18
 
 ### Added
