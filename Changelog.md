@@ -1,5 +1,14 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.0.0-next.18] - 2024-04-29
+### Added
+- feat(internal-plugin-metrics): get cluster latency
+- feat(metrics): add downloadIntelligenceModelsReqResp to latency metrics
+
+### Fixed
+- fix: remove the logic of setting b=TIAS lines in the internal media core
+
+
 ## [v3.0.0-next.17] - 2024-04-26
 ### Added
 - feat(metrics): CA userType update
