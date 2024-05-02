@@ -1,6 +1,10 @@
 All notable changes to this project will be documented in this file. 
 
-## [v3.0.0-next.18] - 2024-04-29
+## [v3.0.0-next.19] - 2024-05-02
+### Fixed
+- fix(webex): fix presence dependency during installation of webex (#3583)
+
+## [v3.0.0-next.18] - 2024-04-29 [DEPRECATED]
 ### Added
 - feat(internal-plugin-metrics): get cluster latency
 - feat(metrics): add downloadIntelligenceModelsReqResp to latency metrics
@@ -9,7 +13,7 @@ All notable changes to this project will be documented in this file.
 - fix: remove the logic of setting b=TIAS lines in the internal media core
 
 
-## [v3.0.0-next.17] - 2024-04-26
+## [v3.0.0-next.17] - 2024-04-26 [DEPRECATED]
 ### Added
 - feat(metrics): CA userType update
 - feat: remove authIntelligenceGenerationReqResp latency
@@ -23,15 +27,15 @@ All notable changes to this project will be documented in this file.
 - fix(metrics): adding browserLaunchMethod metric in CA
 
 
-## [v3.0.0-next.16] - 2024-04-25
+## [v3.0.0-next.16] - 2024-04-25 [DEPRECATED]
 ### Fixed
 -fix(media-helpers): fix babel config  (#3544)
 
-## [v3.0.0-next.15] - 2024-04-25
+## [v3.0.0-next.15] - 2024-04-25 [DEPRECATED]
 ### Fixed
 - fix(legacy-tooling): use the 'targets' argument to override usual test file path
 
-## [v3.0.0-next.14] - 2024-04-23
+## [v3.0.0-next.14] - 2024-04-23 [DEPRECATED]
 ### Added
 - docs(plugin-presence): add API reference and kitchen sink for presence plugin
 
