@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.0.0-next.20] - 2024-05-06
+### Fixed
+- fix(sample): Fixing the Typo of the Expandall and DTMF (#3590)
+
 ## [v3.0.0-next.19] - 2024-05-02
 ### Fixed
 - fix(webex): fix presence dependency during installation of webex (#3583)
