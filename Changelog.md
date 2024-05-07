@@ -1,8 +1,11 @@
 All notable changes to this project will be documented in this file. 
 
-## [v3.0.0-next.20] - 2024-05-06
+## [v3.0.0-next.20] - 2024-05-03
 ### Fixed
-- fix(sample): Fixing the Typo of the Expandall and DTMF (#3590)
+- fix(media-helpers): change type for local camera stream events (#3584)
+- fix(plugin-meetings): only log devices when required (#3581)
+- fix(internal-plugin-metrics): batch prelogin client metrics (#3543)
+- fix: improved logging of errors (#3570)
 
 ## [v3.0.0-next.19] - 2024-05-02
 ### Fixed
