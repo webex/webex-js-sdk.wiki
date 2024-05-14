@@ -1,5 +1,13 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.0.0-next.22] - 2024-05-03
+### Added
+- feat(call-history): update the callhistory when the user reads missed calls (#3580)
+
+## [v3.0.0-next.21] - 2024-05-03
+### Changed
+- feat(plugin-meetings): use [peripheralName]Info instead of peripherals in MQE (#3565)
+
 ## [v3.0.0-next.20] - 2024-05-03
 ### Fixed
 - fix(media-helpers): change type for local camera stream events (#3584)
