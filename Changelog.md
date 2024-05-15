@@ -1,10 +1,14 @@
 All notable changes to this project will be documented in this file. 
 
-## [v3.0.0-next.22] - 2024-05-03
+## [v3.0.0-next.23] - 2024-05-14
+### Fixed
+- fix(test-users): use correct scopes for oauth test user generation (#3598)
+
+## [v3.0.0-next.22] - 2024-05-10
 ### Added
 - feat(call-history): update the callhistory when the user reads missed calls (#3580)
 
-## [v3.0.0-next.21] - 2024-05-03
+## [v3.0.0-next.21] - 2024-05-10
 ### Changed
 - feat(plugin-meetings): use [peripheralName]Info instead of peripherals in MQE (#3565)
 
