@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.0.0-next.24] - 2024-05-15
+### Fixed
+- fix(plugin-meetings): fix check for whether domain is exempted (#3600)
+
 ## [v3.0.0-next.23] - 2024-05-14
 ### Fixed
 - fix(test-users): use correct scopes for oauth test user generation (#3598)
