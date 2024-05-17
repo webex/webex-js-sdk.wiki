@@ -26,13 +26,13 @@ To import the latest stable version of the Calling SDK you can use NPM or CDN.
 The Calling SDK is available as a `nodejs` module via [NPM](https://www.npmjs.com/package/@webex/calling/v/3.0.0-next.25). You can install it using either `yarn` or `npm` utilities:
 
 ```bash
-npm install @webex/calling@3.0.0-next.25
+npm install @webex/calling@3.0.1-next.15
 ```
 
 or
 
 ```bash
-yarn add @webex/calling@3.0.0-next.25
+yarn add @webex/calling@3.0.1-next.15
 ```
 
 To import the Calling SDK:
@@ -46,7 +46,7 @@ import Calling from 'webex/calling';
 A minified version of the Calling SDK is also provided via the `unpkg.com` Content Delivery Network (CDN). To include the CDN Calling SDK:
 
 ```javascript
-<script src='https://unpkg.com/webex@2.60.0-next.2/umd/calling.min.js'></script>
+<script src='https://unpkg.com/webex@3.0.0-next.24/umd/calling.min.js'></script>
 ```
 
 ## Initialize the Calling SDK
