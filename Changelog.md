@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.0.0-next.25] - 2024-05-17
+### Added
+- feat(webex-core): catalog failure handling (#3603)
+
 ## [v3.0.0-next.24] - 2024-05-15
 ### Fixed
 - fix(plugin-meetings): fix check for whether domain is exempted (#3600)
