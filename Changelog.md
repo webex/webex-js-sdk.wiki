@@ -1,5 +1,13 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.0.0-next.27] - 2024-05-23
+### Added
+- feat(calling): update-internal-media-core-version (#3611)
+
+## [v3.0.0-next.26] - 2024-05-22
+### Fixed
+- fix: add reachability checks for TLS (#3606)
+
 ## [v3.0.0-next.25] - 2024-05-17
 ### Added
 - feat(webex-core): catalog failure handling (#3603)
