@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.0.0-next.30] - 2024-05-27
+### Added
+- fix(plugin-meetings): wait for ice gathering state to complete or timeout (#3604)
+
 ## [v3.0.0-next.29] - 2024-05-27
 ### Added
 - feat(contacts): import dss plugin for search and cloud contact resolution (#3618)
