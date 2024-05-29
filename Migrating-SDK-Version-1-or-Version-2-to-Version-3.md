@@ -207,6 +207,8 @@ LocalStream.setUserMuted();
 ### LocalTrack's `mute-state-change` event
 #### 2.x
 
+This event is triggered when the mute state of a local track changes programatically.
+
 ```
 LocalTrack.on('mute-state-change',() => {
   //change something in UI
@@ -214,15 +216,19 @@ LocalTrack.on('mute-state-change',() => {
 ```
 
 #### 3.x
-The event is split into two:
-- `user-mute-state-change` - event that's fired when the mute state changes programatically
-- `system-mute-state-change` - event that's fired when the mute state changes through a hardware
+The `mute-state-change` event is replaced and split into two:
+
+**`user-mute-state-change`**
+This is the event that's fired when the mute state changes programatically
 
 ```
 LocalStream.on('user-mute-state-change',(isUserMuted) => {
   //triggered when user clicks mute button on the app
 });
 ```
+
+**`system-mute-state-change` **
+This is the event that's fired when the mute state changes through a hardware
 
 ```
 LocalStream.on('system-mute-state-change',(isSystemMuted) => {
@@ -244,12 +250,14 @@ It also introduces two new getters,
 ### RemoteTrack's `muted` getter
 
 #### 2.x
+This getter is used to identify if a remote track is muted or not
 
 ```
 const isRemoteMuted = remoteTrack.muted;
 ```
 
 #### 3.x
+The `muted` is replaced by the `mediaState` getter which can be used as follows,
 
 ```
 const isRemoteMuted = remoteStream.mediaState === 'started' ? false : true;
@@ -261,16 +269,20 @@ Basically, the getter `remoteStream.mediaState` will return either `started` or 
 
 #### 2.x
 
+This event is subscribed to know if the remote track's mute state changes
+
 ```
-LocalTrack.on('mute-state-change',() => {
+RemoteTrack.on('mute-state-change',(isMuted) => {
 
 });
 ```
 
 #### 3.x
 
+The existing `mute-state-change` event is replaced with the `media-state-change` event and it can be used as follows,
+
 ```
-LocalStream.on('media-state-change', (payload) => {
+RemoteStream.on('media-state-change', (payload) => {
   // payload can be either 'started' or 'stopped'
   // started indicates unmuted
   // stopped indicates muted
