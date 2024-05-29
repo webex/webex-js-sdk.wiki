@@ -85,4 +85,4 @@ In essence, the Webex Web SDK is a very powerful tool that enables developers to
 The Webex Web SDK works best on recent versions of Google Chrome, Mozilla Firefox, Safari, and Chromium-based Microsoft Edge. However, some features may not work on Safari due to browser restrictions. Always make sure to test your app in the environments you'll be using. And, you'll need to have JavaScript enabled in the browser for the SDK to work.
 
 ## License
-All contents are licensed under the Cisco EULA. Read our License Agreement [here](https://github.com/webex/webex-js-sdk/blob/master/LICENSE).
+All contents are licensed under the Cisco EULA. Read our License Agreement [here](https://github.com/webex/webex-js-sdk/blob/next/LICENSE.md).
