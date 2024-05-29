@@ -185,7 +185,7 @@ Some devices have a way to mute/unmute their microphone/camera via a physical bu
 
 To differentiate between muting programmatically and muting via a physical button, the following changes have been made to the APIs related to LocalStream and RemoteStream:
 
-> Note: This breaking change is part of any SDK version from `webex@3.0.0-next.10`
+<div><Callout type="info">Note: This breaking change is part of any SDK version from `webex@3.0.0-next.10`</Callout></div>
 
 ### LocalTrack's `setMuted` method
 #### 2.x
@@ -193,7 +193,7 @@ To differentiate between muting programmatically and muting via a physical butto
 This is the method that is to be used to programmatically mute a LocalTrack in the V2 SDK.
 
 ```
-LocalTrack.setMuted();
+localTrack.setMuted(true); // Set to false in order to unmute.
 ```
 
 #### 3.x
@@ -201,7 +201,7 @@ LocalTrack.setMuted();
 In the V3 SDK, this method is renamed as follows:
 
 ```
-LocalStream.setUserMuted();
+localStream.setUserMuted(true); // Set to false in order to unmute.
 ```
 
 ### LocalTrack's `mute-state-change` event
@@ -210,8 +210,8 @@ LocalStream.setUserMuted();
 This event is triggered when the mute state of a local track changes programmatically.
 
 ```
-LocalTrack.on('mute-state-change',() => {
-  //change something in UI
+localTrack.on('mute-state-change', () => {
+  // Update the UI to reflect the mute state change.
 });
 ```
 
@@ -222,8 +222,9 @@ The `mute-state-change` event is replaced and split into two:
 This is the event that's fired when the mute state changes programmatically.
 
 ```
-LocalStream.on('user-mute-state-change',(isUserMuted) => {
-  //triggered when user clicks mute button on the app
+localStream.on('user-mute-state-change', (isMuted) => {
+  // This handler is triggered when the user toggles the mute button in the app.
+  // 'isMuted' indicates the new mute state: true for muted, false for unmuted.
 });
 ```
 
@@ -231,10 +232,10 @@ LocalStream.on('user-mute-state-change',(isUserMuted) => {
 This is the event that's fired when the mute state changes through hardware.
 
 ```
-LocalStream.on('system-mute-state-change',(isSystemMuted) => {
-  //triggered when user mutes their hardware
-  //At this point, it is important to note that the unmute button won't work if isSystemMuted is true.
-  //You can use this to disable the unmute button and add a UI note stating that the user has to unmute their hardware.
+localStream.on('system-mute-state-change', (isSystemMuted) => {
+  // Triggered when the user mutes their hardware.
+  // At this point, it is important to note that the unmute button won't work if 'isSystemMuted' is true.
+  // You can use this to disable the unmute button and add a UI note stating that the user has to unmute their hardware.
 });
 ```
 
@@ -260,7 +261,7 @@ const isRemoteMuted = remoteTrack.muted;
 The `muted` is replaced by the `mediaState` getter which can be used as follows,
 
 ```
-const isRemoteMuted = remoteStream.mediaState === 'started' ? false : true;
+const isRemoteMuted = remoteStream.mediaState !== 'started';
 ```
 
 Basically, the getter `remoteStream.mediaState` will return either `started` or `stopped`, meaning the stream is not muted or muted, respectively.
@@ -272,8 +273,9 @@ Basically, the getter `remoteStream.mediaState` will return either `started` or 
 This event is subscribed to in order to know if the remote track's mute state changes.
 
 ```
-RemoteTrack.on('mute-state-change',(isMuted) => {
-
+remoteTrack.on('mute-state-change', (isMuted) => {
+  // Implement functionality to handle mute state change.
+  // 'isMuted' indicates whether the remote track is muted or not.
 });
 ```
 
@@ -282,9 +284,16 @@ RemoteTrack.on('mute-state-change',(isMuted) => {
 The existing `mute-state-change` event is replaced with the `media-state-change` event, and it can be used as follows:
 
 ```
-RemoteStream.on('media-state-change', (payload) => {
-  // payload can be either 'started' or 'stopped'
-  // started indicates unmuted
-  // stopped indicates muted
+remoteStream.on('media-state-change', (payload) => {
+  // 'payload' can be either 'started' or 'stopped'.
+  // 'started' indicates the media is unmuted.
+  // 'stopped' indicates the media is muted.
+  
+  // Implement the logic based on the media state.
+  if (payload === 'started') {
+    // Handle the unmuted state.
+  } else if (payload === 'stopped') {
+    // Handle the muted state.
+  }
 });
 ```
