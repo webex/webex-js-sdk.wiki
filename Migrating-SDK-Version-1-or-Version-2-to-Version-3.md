@@ -190,7 +190,7 @@ To differentiate between muting programmatically and muting via a physical butto
 ### LocalTrack's `setMuted` method
 #### 2.x
 
-This is the method that is to be used to programically mute a LocalTrack in the V2 SDK
+This is the method that is to be used to programmatically mute a LocalTrack in the V2 SDK.
 
 ```
 LocalTrack.setMuted();
@@ -198,7 +198,7 @@ LocalTrack.setMuted();
 
 #### 3.x
 
-In the V3 SDK, this method is renamed as follows,
+In the V3 SDK, this method is renamed as follows:
 
 ```
 LocalStream.setUserMuted();
@@ -207,7 +207,7 @@ LocalStream.setUserMuted();
 ### LocalTrack's `mute-state-change` event
 #### 2.x
 
-This event is triggered when the mute state of a local track changes programatically.
+This event is triggered when the mute state of a local track changes programmatically.
 
 ```
 LocalTrack.on('mute-state-change',() => {
@@ -219,7 +219,7 @@ LocalTrack.on('mute-state-change',() => {
 The `mute-state-change` event is replaced and split into two:
 
 **`user-mute-state-change`**
-This is the event that's fired when the mute state changes programatically
+This is the event that's fired when the mute state changes programmatically.
 
 ```
 LocalStream.on('user-mute-state-change',(isUserMuted) => {
@@ -228,29 +228,29 @@ LocalStream.on('user-mute-state-change',(isUserMuted) => {
 ```
 
 **`system-mute-state-change` **
-This is the event that's fired when the mute state changes through a hardware
+This is the event that's fired when the mute state changes through hardware.
 
 ```
 LocalStream.on('system-mute-state-change',(isSystemMuted) => {
-  //triggered when mutes their hardware
-  //At this point, it is to note that the unmute button won't work if isSystemMuted is true
-  //Can use this to disable unmute button and add UI note stating the user has to unmute their hardware
+  //triggered when user mutes their hardware
+  //At this point, it is important to note that the unmute button won't work if isSystemMuted is true.
+  //You can use this to disable the unmute button and add a UI note stating that the user has to unmute their hardware.
 });
 ```
 
 ### LocalTrack's `muted` getter
-This remains unchanged except that in 3.x it will return true in either case (Programically Muted or Hardware Muted).
+This remains unchanged except that in 3.x, it will return true in either case (programmatically muted or hardware muted).
 
 #### 3.x
 
 It also introduces two new getters,
-- `LocalStream.userMuted` - true when programically muted
+- `LocalStream.userMuted` - true when programmatically muted
 - `LocalStream.systemMuted` - true when muted via hardware
 
 ### RemoteTrack's `muted` getter
 
 #### 2.x
-This getter is used to identify if a remote track is muted or not
+This getter is used to identify if a remote track is muted or not.
 
 ```
 const isRemoteMuted = remoteTrack.muted;
@@ -263,13 +263,13 @@ The `muted` is replaced by the `mediaState` getter which can be used as follows,
 const isRemoteMuted = remoteStream.mediaState === 'started' ? false : true;
 ```
 
-Basically, the getter `remoteStream.mediaState` will return either `started` or `stopped` meaning the stream is not muted or muted respectively.
+Basically, the getter `remoteStream.mediaState` will return either `started` or `stopped`, meaning the stream is not muted or muted, respectively.
 
 ### RemoteTrack's `mute-state-change` event
 
 #### 2.x
 
-This event is subscribed to know if the remote track's mute state changes
+This event is subscribed to in order to know if the remote track's mute state changes.
 
 ```
 RemoteTrack.on('mute-state-change',(isMuted) => {
@@ -279,7 +279,7 @@ RemoteTrack.on('mute-state-change',(isMuted) => {
 
 #### 3.x
 
-The existing `mute-state-change` event is replaced with the `media-state-change` event and it can be used as follows,
+The existing `mute-state-change` event is replaced with the `media-state-change` event, and it can be used as follows:
 
 ```
 RemoteStream.on('media-state-change', (payload) => {
