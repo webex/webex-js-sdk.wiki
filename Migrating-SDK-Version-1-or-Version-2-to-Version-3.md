@@ -227,7 +227,7 @@ LocalStream.on('user-mute-state-change',(isUserMuted) => {
 ```
 LocalStream.on('system-mute-state-change',(isSystemMuted) => {
   //triggered when mutes their hardware
-  //At this point, it is to note that the unmute button won't work
+  //At this point, it is to note that the unmute button won't work if isSystemMuted is true
   //Can use this to disable unmute button and add UI note stating the user has to unmute their hardware
 });
 ```
