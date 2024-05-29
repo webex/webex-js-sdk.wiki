@@ -177,3 +177,89 @@ In version, 3 of the SDK, developers have access to additional media effects fea
 - Blur
 
 All the above effects are now exposed as their own classes via the SDK. These effects are applied to the `Stream` objects created at the start of the meeting flow.
+
+
+## Stream Mute Options
+
+Some devices have a way to mute/unmute their microphone/camera via a physical button. Once muted in this way, there is no way to programmatically unmute the device; the user must physically press the button again to unmute. For example, some Chromebooks have a physical button on the keyboard to mute/unmute the microphone.
+
+To differentiate between muting programmatically and muting via a physical button, the following changes have been made to the APIs related to LocalStream and RemoteStream:
+
+> Note: This breaking change is part of any SDK version from `webex@3.0.0-next.10`
+
+### LocalTrack's `setMuted` method
+#### 2.x
+
+```
+LocalTrack.setMuted();
+```
+
+#### 3.x
+
+```
+LocalStream.setUserMuted();
+```
+
+### LocalTrack's `mute-state-change` event
+#### 2.x
+
+```
+LocalTrack.on('mute-state-change',() => {
+  //change something in UI
+});
+```
+
+#### 3.x
+The event is split into two:
+- user-mute-state-change
+- system-mute-state-change
+
+```
+LocalStream.on('user-mute-state-change',() => {
+  //triggered when user clicks mute button on the app
+});
+```
+
+```
+LocalStream.on('system-mute-state-change',() => {
+  //triggered when mutes their hardware
+  //At this point, it is to note that the unmute button won't work
+  //Can use this to disable unmute button and add UI note stating the user has to unmute their hardware
+});
+```
+
+### RemoteTrack's `muted` getter
+
+#### 2.x
+
+```
+const isRemoteMuted = remoteTrack.muted;
+```
+
+#### 3.x
+
+```
+const isRemoteMuted = remoteStream.mediaState === 'started' ? false : true;
+```
+
+Basically, the getter `remoteStream.mediaState` will return either `started` or `stopped` meaning the stream is not muted or muted respectively.
+
+### RemoteTrack's `mute-state-change` event
+
+#### 2.x
+
+```
+LocalTrack.on('mute-state-change',() => {
+
+});
+```
+
+#### 3.x
+
+```
+LocalStream.on('media-state-change', (payload) => {
+  // payload can be either 'started' or 'stopped'
+  // started indicates unmuted
+  // stopped indicates muted
+});
+```
