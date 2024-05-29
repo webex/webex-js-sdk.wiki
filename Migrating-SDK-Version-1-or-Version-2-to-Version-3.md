@@ -190,11 +190,15 @@ To differentiate between muting programmatically and muting via a physical butto
 ### LocalTrack's `setMuted` method
 #### 2.x
 
+This is the method that is to be used to programically mute a LocalTrack in the V2 SDK
+
 ```
 LocalTrack.setMuted();
 ```
 
 #### 3.x
+
+In the V3 SDK, this method is renamed as follows,
 
 ```
 LocalStream.setUserMuted();
@@ -211,17 +215,17 @@ LocalTrack.on('mute-state-change',() => {
 
 #### 3.x
 The event is split into two:
-- user-mute-state-change
-- system-mute-state-change
+- `user-mute-state-change` - event that's fired when the mute state changes programatically
+- `system-mute-state-change` - event that's fired when the mute state changes through a hardware
 
 ```
-LocalStream.on('user-mute-state-change',() => {
+LocalStream.on('user-mute-state-change',(isUserMuted) => {
   //triggered when user clicks mute button on the app
 });
 ```
 
 ```
-LocalStream.on('system-mute-state-change',() => {
+LocalStream.on('system-mute-state-change',(isSystemMuted) => {
   //triggered when mutes their hardware
   //At this point, it is to note that the unmute button won't work
   //Can use this to disable unmute button and add UI note stating the user has to unmute their hardware
