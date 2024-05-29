@@ -228,6 +228,15 @@ LocalStream.on('system-mute-state-change',() => {
 });
 ```
 
+### LocalTrack's `muted` getter
+This remains unchanged except that in 3.x it will return true in either case (Programically Muted or Hardware Muted).
+
+#### 3.x
+
+It also introduces two new getters,
+- `LocalStream.userMuted` - true when programically muted
+- `LocalStream.systemMuted` - true when muted via hardware
+
 ### RemoteTrack's `muted` getter
 
 #### 2.x
