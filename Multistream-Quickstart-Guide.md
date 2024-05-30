@@ -161,7 +161,3 @@ To play around with more features of multistream, please check our [Meeting Samp
 In the **Manage Meeting** section, select the checkbox labeled `Use a multistream connection` (which automatically sets `enableMultistream` to true and passes it to the join functions) before clicking on `Join Meeting` or `Join with Media`. Note that enabling this checkbox will replace the **Remote Video** fieldset with **Multistream Remote Videos** under **Streams** section.
 
 <img width="768" alt="enableMultistream" src="https://github.com/webex/webex-js-sdk/assets/131742425/bf7be73c-f778-416a-bd23-22a4ba51e73b">
-
-## Limitations with single stream
-
-Single stream is limited by not supporting audio during screen sharing. we recommend trying MultiStream instead.
