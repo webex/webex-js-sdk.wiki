@@ -162,3 +162,6 @@ In the **Manage Meeting** section, select the checkbox labeled `Use a multistrea
 
 <img width="768" alt="enableMultistream" src="https://github.com/webex/webex-js-sdk/assets/131742425/bf7be73c-f778-416a-bd23-22a4ba51e73b">
 
+## Limitations with single stream
+
+Single stream is limited by not supporting audio during screen sharing. we recommend trying MultiStream instead.
