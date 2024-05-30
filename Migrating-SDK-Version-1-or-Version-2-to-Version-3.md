@@ -210,7 +210,7 @@ localStream.setUserMuted(true); // Set to false in order to unmute.
 This event is triggered when the mute state of a local track changes programmatically.
 
 ```
-localTrack.on('mute-state-change', () => {
+localTrack.on('mute-state-change', (isMuted) => {
   // Update the UI to reflect the mute state change.
 });
 ```
@@ -222,13 +222,13 @@ The `mute-state-change` event is replaced and split into two:
 This is the event that's fired when the mute state changes programmatically.
 
 ```
-localStream.on('user-mute-state-change', (isMuted) => {
+localStream.on('user-mute-state-change', (isUserMuted) => {
   // This handler is triggered when the user toggles the mute button in the app.
   // 'isMuted' indicates the new mute state: true for muted, false for unmuted.
 });
 ```
 
-**`system-mute-state-change` **
+**`system-mute-state-change`**
 This is the event that's fired when the mute state changes through hardware.
 
 ```
@@ -240,11 +240,11 @@ localStream.on('system-mute-state-change', (isSystemMuted) => {
 ```
 
 ### LocalTrack's `muted` getter
-This remains unchanged except that in 3.x, it will return true in either case (programmatically muted or hardware muted).
+This remains unchanged. It will return true in either case (programmatically muted or hardware muted).
 
 #### 3.x
 
-It also introduces two new getters,
+However, in 3.x, two new getters are introduced:
 - `LocalStream.userMuted` - true when programmatically muted
 - `LocalStream.systemMuted` - true when muted via hardware
 
@@ -284,15 +284,15 @@ remoteTrack.on('mute-state-change', (isMuted) => {
 The existing `mute-state-change` event is replaced with the `media-state-change` event, and it can be used as follows:
 
 ```
-remoteStream.on('media-state-change', (payload) => {
-  // 'payload' can be either 'started' or 'stopped'.
+remoteStream.on('media-state-change', (mediaState) => {
+  // 'mediaState' can be either 'started' or 'stopped'.
   // 'started' indicates the media is unmuted.
   // 'stopped' indicates the media is muted.
   
   // Implement the logic based on the media state.
-  if (payload === 'started') {
+  if (mediaState === 'started') {
     // Handle the unmuted state.
-  } else if (payload === 'stopped') {
+  } else if (mediaState === 'stopped') {
     // Handle the muted state.
   }
 });
