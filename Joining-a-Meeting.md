@@ -12,7 +12,7 @@ A Meeting instance is typically created once a meeting is initiated. If a meetin
 const meeting = webex.meetings.getAllMeetings()[meetingId];
 ```
 
-If participants have already joined the meeting, it can be retrieved from Webex Cloud. Refer to [Sync Meetings](../Introduction-to-Webex-Meetings#synchronize-meetings-from-webex-cloud).
+If participants have already joined the meeting, it can be retrieved from Webex Cloud. Refer to [Sync Meetings](./Introduction-to-Webex-Meetings#synchronize-meetings-from-webex-cloud).
 
 
 ## Join a Meeting
