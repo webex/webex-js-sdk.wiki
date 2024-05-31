@@ -1,11 +1,8 @@
-[Work in progress...]
-
-
 Developers have a variety of options to customize how they choose to display remote videos with multistream media.
 
-The initial step in utilizing Multistream is to include **enableMultistream** within the **joinOptions** parameter for both the `meeting.join()` and `meeting.joinWithMedia()` methods.
+The initial step in utilizing Multistream is to include **enableMultistream** within the **joinOptions** parameter for both the `meeting.join()` and `meeting.joinWithMedia()` methods. 
 
-e.g.
+**Example**
 
 ```js
 const joinOptions = {
@@ -20,29 +17,29 @@ await meeting.join(joinOptions);
 await meeting.joinWithMedia({joinOptions, mediaOptions});
 ```
 
-Once the media is added, we must invoke the `meeting.publishStream()` function.
+This article is divided into three sections:
 
-Presently, the entire document is segmented into three primary categories:
+1. **Layouts**: Determines the preferred visualization of the remote streams.
+2. **Events**: Monitors all remote streams and additional events.
+3. **Methods** and **RemoteMediaManager**: Facilitates layout updates and other operations.
 
-1. **Layouts**: Determining the preferred visualization of remote streams.
-2. **Event Listeners**: Monitoring all remote streams and additional events.
-3. **Methods and RemoteMediaManager**: Facilitating layout updates and other operations.
+**Terminology**
 
-## Concepts and Terminology
+Throughout this document we'll refer to the following terms:
 
-TODO
+- **Layout**: An arrangement of remote streams in the user interface.
+- **Pane**: An individual element within the layout grid.
+- **Remote Media**: The media stream and associated details.
+- **Remote Media Group**: A collection of remote media as a group, along with additional helper APIs.
+- **CSI**: A unique identifier linked to a stream, connecting a member participant with that stream.
 
 ## Layout
 
-When referring to "layout," we are discussing the arrangement of remote streams on the user interface. Multistream provides the freedom to design the layout according to your preferences.
+A "layout" refers to the arrangement of remote streams in the user interface. Multistream allows you to customize this layout. To do so, call `addMedia()` with the desired layout details. The existing arguments for `addMedia()` are unaffected by this process. For more information, refer to [this documentation](https://github.com/webex/webex-js-sdk/wiki/Joining-a-Meeting#the-addmedia-method).
 
-The arguments for `addMedia()` remain unchanged. For further details, please refer to [this link](https://github.com/webex/webex-js-sdk/wiki/Joining-a-Meeting#the-addmedia-method).
+The `AddMediaOptions` now includes a new property, `remoteMediaManagerConfig`, for multistream functionality. To implement a custom layout, you can use the same data format as shown in the predefined layouts.
 
-A new property, `remoteMediaManagerConfig`, has been introduced to the `AddMediaOptions` for multistream functionality.
-
-If no value is provided for `remoteMediaManagerConfig`, the default settings are as follows. It's worth noting that to implement a custom layout, you can utilize the same data format as demonstrated in the predefined layouts.
-
-Below is the default configuration value for the remote media manager.
+The following are the default configuration values for `remoteMediaManagerConfig`, which are used if no overrides are provided:
 
 ```js
 const remoteMediaManagerConfig = {
@@ -65,44 +62,31 @@ const remoteMediaManagerConfig = {
 }
 ```
 
-The predefined layouts for the default configuration are outlined below.
+A detailed explanation of this object can be found [here](#remotemediamanager-configuration-object).
 
-| Type               | Description                  |
-| ------------------ | ---------------------------- |
-| `AllEqual` (max 9) | All equal                    |
-| `OnePlusFive`      | One big pane + five small    |
-| `Single`           | Single Video pane            |
-| `Stage`            | Stage with thumbnails        |
-| `ScreenShareView`  | Screen share with thumbnails |
+Here are the predefined layouts for the default configuration:
 
-Let's delve into the visualization of all the predefined layouts.
+| **Type**        | **Description**               |
+| --------------- | ----------------------------- |
+| `AllEqual`        | All equal (max 9).            |
+| `OnePlusFive`     | One big pane + five small.    |
+| `Single`          | Single Video pane.            |
+| `Stage`           | Stage with thumbnails.        |
+| `ScreenShareView` | Screen share with thumbnails. |
 
-1. **AllEqual**
+### Layout Details
 
-<img src="https://github.com/webex/webex-js-sdk/assets/131742425/0c455d29-846b-4917-8687-d660241d69d6" height="auto" width="768">
-<br><br>
+The following setions describe each available layout in detail.
 
-2. **OnePlusFive**
+#### AllEqual
 
-<img src="https://github.com/webex/webex-js-sdk/assets/131742425/d2dc68ad-4e4f-4c3f-b44a-0dad253193fb" height="auto" width="768"><br><br>
+An "all equal" grid, with size up to 3 x 3 = 9.
 
-3. **Single**
+![All equal grid](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/blt93ced44d5f0199da/AllEqual.jpg)
 
-<img src="https://github.com/webex/webex-js-sdk/assets/131742425/101097d5-3098-402d-ad1a-dca1f7f2fbd2" height="auto" width="768"><br><br>
-
-4. **Stage**
-
-<img src="https://github.com/webex/webex-js-sdk/assets/131742425/9cf9e865-be09-4622-b2b6-569520f25412" height="auto" width="768"><br><br>
-
-5. **ScreenShareView**
-
-<img src="https://github.com/webex/webex-js-sdk/assets/131742425/8981df17-719d-41ae-9750-316db0430fc3" height="auto" width="768"><br><br>
-
-
-Below are code samples demonstrating the predefined layouts.
+**Example**
 
 ```js
-// An "all equal" grid, with size up to 3 x 3 = 9:
 const AllEqualLayout: VideoLayout = {
   activeSpeakerVideoPaneGroups: [
     {
@@ -113,8 +97,17 @@ const AllEqualLayout: VideoLayout = {
     },
   ],
 };
+```
 
-// A layout with 1 big pane for the highest priority active speaker and 5 small panes for other active speakers:
+#### OnePlusFive
+
+A layout with one big pane for the highest-priority active speaker and 5 small panes for other active speakers.
+
+![One plus 5 layout](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/blt7e724cd044eba1dd/OnePlusFive.jpg)
+
+**Example**
+
+```js
 const OnePlusFiveLayout: VideoLayout = {
   activeSpeakerVideoPaneGroups: [
     {
@@ -131,8 +124,17 @@ const OnePlusFiveLayout: VideoLayout = {
     },
   ],
 };
+```
 
-// A layout with just a single remote active speaker video pane:
+#### Single
+
+A layout with a single remote active speaker video pane.
+
+![Single remote speaker video pane](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/bltca4fb1beb9e74f00/Single.jpg)
+
+**Example**
+
+```js
 const SingleLayout: VideoLayout = {
   activeSpeakerVideoPaneGroups: [
     {
@@ -143,8 +145,19 @@ const SingleLayout: VideoLayout = {
     },
   ],
 };
+```
 
-// A staged layout with 4 pre-selected meeting participants in the main 2x2 grid and 6 small panes for other active speakers at the top:
+#### Stage
+
+A staged layout with four pre-selected meeting participants in the main 2x2 grid and 6 small panes for other active speakers at the top.
+
+The predetermined participants can be included using the [CSI](#get-an-array-of-a-members-csis) value, which can be [updated](#set-remote-video-csi) once the values are accessible after joining the meeting.
+
+![Staged layout](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/blt3cbf1e3a49fd8255/Stage.jpg)
+
+**Example**
+
+```js
 const Stage2x2With6ThumbnailsLayout: VideoLayout = {
   activeSpeakerVideoPaneGroups: [
     {
@@ -161,8 +174,17 @@ const Stage2x2With6ThumbnailsLayout: VideoLayout = {
     {id: 'stage-4', size: 'medium', csi: undefined},
   ],
 };
+```
 
-// A strip of 8 small video panes (thumbnails) displayed at the top of a remote screenshare:
+#### ScreenShareView
+
+A strip of eight small video panes (thumbnails) displayed at the top of a remote screenshare.
+
+![Eight small video panes](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/blt77752ce65dbc306e/Screenshare.jpg)
+
+**Example**
+
+```js
 const RemoteScreenShareWithSmallThumbnailsLayout: VideoLayout = {
   screenShareVideo: {size: 'best'},
   activeSpeakerVideoPaneGroups: [
@@ -176,95 +198,100 @@ const RemoteScreenShareWithSmallThumbnailsLayout: VideoLayout = {
 };
 ```
 
-### Explanation of the RemoteMediaManager Object
+### RemoteMediaManager Configuration Object
+
+This object configures the `RemoteMediaManager`. Based on this configuration, you will receive the multistream remote media.
 
 ```js
 {
   audio: {
-    numOfActiveSpeakerStreams: number; // number of audio streams we want to receive
-    numOfScreenShareStreams: number; // 1 should be enough, because in webex only 1 person at a time can be presenting screen share
+    numOfActiveSpeakerStreams: number; 
+    numOfScreenShareStreams: number; 
   };
   video: {
-    preferLiveVideo: boolean; // applies to all pane groups with active speaker policy
+    preferLiveVideo: boolean; 
     initialLayoutId: LayoutId;
 
-    layouts: {[key: LayoutId]: VideoLayout}; // a map of all available layouts, a layout can be set via setLayout() method
+    layouts: {[key: LayoutId]: VideoLayout}; 
   };
 }
 ```
 
-**Properties of audio object**
+#### Properties of Audio Object
 
-| Name                      | Description                                                                                                        | Type   |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------ |
-| numOfActiveSpeakerStreams | The maximum number of speakers you can hear simultaneously.                                                        | number |
-| numOfScreenShareStreams   | The maximum number of screenshare streams (one should suffice, as only one person can present at a time in Webex). | number |
+| **Name**                    | **Description**                                                                                                    | **Type** |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------ | -------- |
+| `numOfActiveSpeakerStreams` | The maximum number of speakers that can be heard simultaneously.                                                   | Number   |
+| `numOfScreenShareStreams`   | The maximum number of screenshare streams. Typically, one should suffice as only one person can present at a time in Webex. | Number   |
 
-**Properties of video object**
+#### Properties of Video Object
 
-| Name            | Description                                                                                                 | Type    |
-| --------------- | ----------------------------------------------------------------------------------------------------------- | ------- |
-| preferLiveVideo | If set to true, you only receive the video stream of participants who have activated their video.           | boolean |
-| initialLayoutId | One of the keys defined within the layouts object.                                                          | string  |
-| layouts         | Key-Value pairs where the value determines the layout (Additional details provided in the following table). | object  |
+| **Name**          | **Description**                                                                                                                      | **Type** |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------- |
+| `preferLiveVideo` | If set to true, the server prioritizes sending streams of participants with their video enabled over those that don't send video. | boolean  |
+| `initialLayoutId` | One of the keys defined within the layouts object.                                                                                   | string   |
+| `layouts`         | Key-value pairs where the value determines the layout. Additional details are provided in the following table.                          | object   |
 
-**Properties of VideoLayout object**
+#### Properties of VideoLayout Object
 
-| Name                         | Description                      | Type                             |
-| ---------------------------- | -------------------------------- | -------------------------------- |
-| screenShareVideo             | Defines the screenshare stream.  | `{ size: PaneSize }`             |
-| activeSpeakerVideoPaneGroups | Defines the active speaker panes | `Array<ActiveSpeakerPaneObject>` |
-| memberVideoPanes             | Defines the member video panes   | `Array<MemberPaneObject>`        |
+| **Name**                       | **Description**                   | **Type**                         |
+| ------------------------------ | --------------------------------- | -------------------------------- |
+| `screenShareVideo`             | Defines the screenshare stream.   | `{ size: PaneSize }`             |
+| `activeSpeakerVideoPaneGroups` | Defines the active speaker panes. | `Array<ActiveSpeakerPaneObject>` |
+| `memberVideoPanes`             | Defines the member video panes.   | `Array<MemberPaneObject>`        |
 
-**PaneSize can take the following values:**
+#### PaneSize can take the following values
 
-| PaneSize   | Description                                   |
-| ---------- | --------------------------------------------- |
-| thumbnail  | The smallest possible resolution, 90p or less |
-| very small | 180p or less                                  |
-| small      | 360p or less                                  |
-| medium     | 720p or less                                  |
-| large      | 1080p or less                                 |
-| best       | Highest possible resolution                   |
+| **PaneSize** | **Description**                                |
+| ------------ | ---------------------------------------------- |
+| `thumbnail`  | The smallest possible resolution, 90p or less. |
+| `very small` | 180p or less.                                  |
+| `small`      | 360p or less.                                  |
+| `medium`     | 720p or less.                                  |
+| `large`      | 1080p or less.                                 |
+| `best`       | Highest possible resolution.                   |
 
-**Properties of ActiveSpeakerPaneObject**
+#### Properties of ActiveSpeakerPaneObject
 
-| Name     | Description                             | Type              |
-| -------- | --------------------------------------- | ----------------- |
-| id       | Arbitrary value                         | string            |
-| numPanes | Number of streams that you will receive | number            |
-| size     | Size of each stream                     | PaneSize (string) |
-| priority | Priority of the Streams                 | number (0-255)    |
+| **Name**   | **Description**                                                                   | **Type**          |
+| ---------- | --------------------------------------------------------------------------------- | ----------------- |
+| `id`       | An arbitrary value.                                                               | string            |
+| `numPanes` | The number of streams that you will receive.                                      | number            |
+| `size`     | The size of each stream.                                                          | `PaneSize` (string) |
+| `priority` | The priority of the streams. The most recent active speaker has the highest priority. | number (0-255)    |
 
-**Properties of MemberPaneObject**
+<div><Callout type="info">
+Consider the following scenario with two groups:
+- Group A: Priority 255, contains 1 video pane
+- Group B: Priority 254, contains 5 video panes
+In a meeting with 6 attendees, when person X begins speaking, they appear in Group A. If person Z starts speaking next, Z will be displayed in Group A, and X will move to Group B.
+</Callout></div>
 
-| Name | Description                                                                                                     | Type              |
-| ---- | --------------------------------------------------------------------------------------------------------------- | ----------------- |
-| id   | Arbitrary value (e.g. `stage-1`)                                                                                | string            |
-| size | Size of the stream                                                                                              | PaneSize (string) |
-| csi  | It serves as a unique identifier for a stream (When a client generates a stream, it assigns a CSI value to it). | number            |
+#### Properties of MemberPaneObject
 
-> **Note**: 
-> 1. Member video panes are exclusively accessible within the stage layout, allowing for the pinning of specific participants' positions in the layout. The stage layout is instantiated when `memberVideoPanes` is included in the configuration of layouts. In this scenario, developers are responsible for managing and displaying participants as they join or leave, contrasting with `activeSpeakerVideoPaneGroups`, where a consistent list of streams featuring active speakers/participants is always received. Additionally, the active speaker video pane can be pinned. Therefore, participants can be pinned either using `memberVideoPanes` or by invoking `pinActiveSpeakerVideoPane(remoteMedia, csi)` for `activeSpeakerVideoPaneGroups`.
->
-> 2. Each member/participant can have up to four CSI values for each stream type (audio, video, screenshareVideo, screenshareAudio). Furthermore, for a single stream type like video, multiple CSIs may exist depending on the number of devices a participant has joined with.
->
-> 3. In most scenarios, you'll primarily utilize the `activeSpeakerVideoPaneGroups`.
-> 
+| **Name** | **Description**                                                                                                 | **Type**          |
+| -------- | --------------------------------------------------------------------------------------------------------------- | ----------------- |
+| `id`     | An arbitrary value (e.g., `stage-1`).                                                                           | string            |
+| `size`   | The size of the stream.                                                                                         | `PaneSize` (string) |
+| `csi`    | A unique identifier for a stream. When a client generates a stream, it assigns a CSI value to it.               | number            |
 
-## Event Listeners
+Member video panes can only be accessed within the stage layout, which allows for the pinning of specific participants' positions in the layout. The stage layout is created when memberVideoPanes is included in the layout configuration. In this case, developers are responsible for managing and displaying participants as they join or leave. This is different from activeSpeakerVideoPaneGroups, where a consistent list of streams featuring active speakers/participants is always received. Additionally, the active speaker video pane can be pinned. Therefore, participants can be pinned either by using memberVideoPanes or by invoking pinActiveSpeakerVideoPane(remoteMedia, csi) for activeSpeakerVideoPaneGroups.
+
+Each member or participant can have multiple streams. These streams can be of various types such as audio, video, screenshareVideo, or screenshareAudio. Each stream is uniquely identified by a CSI. A member can have more than one stream of the same type. For instance, a user can have two video streams (each with a unique CSI) if they join the meeting using multiple devices.
+
+In most scenarios, you'll primarily utilize `activeSpeakerVideoPaneGroups`.
+
+## Events
 
 Events can be listened to using the `meeting.on()` method.
 
-Below is a sample code demonstrating how to listen for events.
+Here's an example:
 
 ```js
-meeting.on('[event name]', (data) => {
+meeting.on('event name', (data) => {
   console.log(data);
 });
 ```
-
-e.g.
 
 ```js
 meeting.on('media:remoteVideo:layoutChanged', ({
@@ -277,26 +304,29 @@ meeting.on('media:remoteVideo:layoutChanged', ({
 });
 ```
 
-> **Note**: The event `media:remoteVideo:layoutChanged` will be triggered with the `initialLayoutId` the first time, even if there are no changes in the layout.
+<div><Callout type="info">
+The event `media:remoteVideo:layoutChanged` will be triggered with the `initialLayoutId` the first time, even if there are no changes in the layout.
+</Callout></div>
 
 ### Media Events
 
-| Event name                             | Data Received                                                                           |
-| -------------------------------------- | --------------------------------------------------------------------------------------- |
-| `media:remoteAudio:created`            | List of audio streams. These streams remain unchanged regardless of any layout changes. |
-| `media:remoteScreenShareAudio:created` | Object representing the screen share audio media group                                  |
-| `media:remoteVideo:layoutChanged`      | `{ layoutId, activeSpeakerVideoPanes, memberVideoPanes, screenShareVideo }`             |
-| `media:remoteVideoSourceCountChanged`  | Number of remote video sources - `{ numTotalSource, numLiveSources }`                   |
-| `media:remoteAudioSourceCountChanged`  | Number of remote audio sources - `{ numTotalSource, numLiveSources }`                   |
-| `media:activeSpeakerChanged`           | List of member IDs for active speakers - `{ memberIds }`                                |
+The following table and sections elaborate on the media events received during a meeting that pertain to multistream.
+
+| **Event name**                         | **Data Received**                                                                 |
+| -------------------------------------- | --------------------------------------------------------------------------------- |
+| `media:remoteAudio:created`            | List of audio streams (remains unchanged by layout changes).                      |
+| `media:remoteScreenShareAudio:created` | Object representing the screen share audio media group.                           |
+| `media:remoteVideo:layoutChanged`      | `{ layoutId, activeSpeakerVideoPanes, memberVideoPanes, screenShareVideo }`.      |
+| `media:remoteVideoSourceCountChanged`  | Number of remote video sources (`{ numTotalSource, numLiveSources }`).            |
+| `media:remoteAudioSourceCountChanged`  | Number of remote audio sources (`{ numTotalSource, numLiveSources }`).            |
+| `media:activeSpeakerChanged`           | List of member IDs for active speakers (`{ memberIds }`).                         |
 
 #### media:remoteScreenShareAudio:created
 
-To obtain the list of remote media elements from the group, you must invoke `getRemoteMedia()`.
+To obtain the list of remote media elements from the group, invoke `getRemoteMedia()`.
 
 ```js
 const remoteMedia = screenShareAudioMediaGroup.getRemoteMedia()[0];
-
 const remoteMediaStream = remoteMedia.stream;
 ```
 
@@ -304,82 +334,84 @@ const remoteMediaStream = remoteMedia.stream;
 
 **Parameters**
 
-| Name   | Description                                                       | Type                                  | Mandatory |
-| ------ | ----------------------------------------------------------------- | ------------------------------------- | --------- |
-| filter | A filtering string to retrieve a particular type of remote media. | `all` (Default), `pinned`, `unpinned` | No        |
+| **Name** | **Description**                                                   | **Type**                              | **Mandatory** |
+| -------- | ----------------------------------------------------------------- | ------------------------------------- | ------------- |
+| `filter` | A string used to filter and retrieve a specific type of remote media. | `all` (Default), `pinned`, `unpinned` | No            |
 
 **Returns**: `Array<RemoteMedia>`
 
 #### media:remoteVideo:layoutChanged
 
-| Data Received           | Description                                                                |
-| ----------------------- | -------------------------------------------------------------------------- |
-| layoutId                | `AllEqual`, `OnePlusFive`, `Single`, `Stage` or, `ScreenShareView`         |
-| activeSpeakerVideoPanes | [`groupId`, `groupRemoteMedia`]                                            |
-| memberVideoPanes        | [`paneId`, `remoteMedia`]                                                  |
-| screenShareVideo        | RemoteMedia - { id, stream, sourceState (`no source`, `live`) , memberId } |
+| **Data Received**         | **Description**                                                                 |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| `layoutId`                | Options: `AllEqual`, `OnePlusFive`, `Single`, `Stage`, `ScreenShareView`        |
+| `activeSpeakerVideoPanes` | Contains: `groupId`, `groupRemoteMedia`                                        |
+| `memberVideoPanes`        | Contains: `paneId`, `remoteMedia`                                              |
+| `screenShareVideo`        | RemoteMedia object: `{ id, stream, sourceState (either 'no source' or 'live'), memberId }` |
 
-> **Note**: The `layoutId` list displayed here corresponds to those defined in the configuration. These IDs may vary depending on your configuration settings.
+<div><Callout type="info">The `layoutId` list displayed here corresponds to those defined in the configuration. These IDs may vary depending on your configuration settings.</Callout></div>
 
 #### media:remoteVideoSourceCountChanged
 
-| Data Received  | Description                            |
-| -------------- | -------------------------------------- |
-| numTotalSource | Total number of all **video** sources  |
-| numLiveSources | Total number of live **video** sources |
+| **Data Received** | **Description**                          |
+| ----------------- | ---------------------------------------- |
+| `numTotalSource`  | Total number of all video sources.       |
+| `numLiveSources`  | Total number of live video sources.      |
 
 #### media:remoteAudioSourceCountChanged
 
-| Data Received  | Description                            |
-| -------------- | -------------------------------------- |
-| numTotalSource | Total number of all **audio** sources  |
-| numLiveSources | Total number of live **audio** sources |
+| **Data Received** | **Description**                          |
+| ----------------- | ---------------------------------------- |
+| `numTotalSource`  | Total number of all audio sources.       |
+| `numLiveSources`  | Total number of live audio sources.      |
 
 ### Meeting Events
 
-| Event name                     | Description |
-| ------------------------------ | ----------- |
-| `meeting:stoppedSharingLocal`  | TODO        |
-| `meeting:startedSharingRemote` | TODO        |
-| `meeting:stoppedSharingRemote` | TODO        |
+The following table and sections elaborate on the meeting events received during a meeting that pertain to multistream.
+
+| **Event name**                    | **Description**                                                                                                                                                                                                 |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `meeting:stoppedSharingLocal`     | The client has stopped screen sharing and no longer has control over it. This can occur when another participant starts sharing and takes control, or if the user stops sharing.                                 |
+| `meeting:startedSharingRemote`    | Another participant in the meeting has started screen sharing and now has control over it.                                                                                                                      |
+| `meeting:stoppedSharingRemote`    | Another participant in the meeting has stopped screen sharing and no longer has control over it.                                                                                                                |
 
 ### Remote Media Events
 
-The `remoteMedia` received may contain streams from various participants at different times. It dynamically changes as other participants begin speaking. Therefore, to accurately display the corresponding name/data alongside the `stream`, the `memberId` is also provided within the `remoteMedia` object. This `memberId` can be utilized to retrieve the name.
+The `remoteMedia` object may include streams from various participants and can dynamically update as different participants begin speaking. The `memberId` within the `remoteMedia` object allows for the display of corresponding names or data alongside the stream. This `memberId` can be utilized to retrieve the name of the participant.
 
 Events can be listened to using the `remoteMedia.on()` method.
 
-e.g.
+**Example**
 
 ```js
-remoteMedia.on('[Event name]', (data) => {
+remoteMedia.on('Event name', (data) => {
   console.log(data);
 });
 ```
 
-| Event name     | Description                                                                                                             |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `sourceUpdate` | This event is triggered when the source of the `remoteMedia` changes, such as when another participant begins speaking. |
-| `stopped`      | This event is triggered when the participant has deactivated their camera.                                              |
+| **Event name** | **Description**                                                                 |
+| -------------- | ------------------------------------------------------------------------------- |
+| `sourceUpdate` | Triggered when the source of the `remoteMedia` changes, such as when another participant begins speaking. |
+| `stopped`      | Triggered when the participant has deactivated their stream.                    |
 
 With `sourceUpdate`, you can inspect the `memberId` and `sourceState` to obtain the most recent information about the `remoteMedia`.
 
-Information received during the `sourceUpdate` event.
+Here's the possible information received during the `sourceUpdate` event:
 
-| Data Received        | Description                                                       |
+| **Data Received**    | **Description**                                                   |
 | -------------------- | ----------------------------------------------------------------- |
-| 'no source'          | There is no video.                                                |
-| 'invalid source'     | Source is invalid.                                                |
-| 'live'               | The video is available.                                           |
-| 'avatar'             | Camera is muted or didn't have any video. Avatar can be shown.    |
-| 'bandwidth disabled' | There is not enough bandwidth to show video. Avatar can be shown. |
-| 'policy violation'   | Restriction due to policy where they can not receive the video.   |
+| `no source`          | No video is available.                                            |
+| `invalid source`     | The source is invalid.                                            |
+| `live`               | The video is available.                                           |
+| `avatar`             | The camera is muted or there is no video. An avatar can be shown. |
+| `bandwidth disabled` | There is insufficient bandwidth to show the video. An avatar can be shown. |
+| `policy violation`   | Video is restricted due to a policy violation.                    |
 
 ## Methods
 
-There exist multiple methods for managing various scenarios and updating the layout.
+Multiple methods are available for handling various scenarios and updating the layout.
 
-### Get an array of a member's CSIs
+### Get an Array of a Member's CSIs
 
 ```js
 const csiList = meeting.members.getCsisForMember(memberId, mediaType='video', mediaContent='main');
@@ -389,15 +421,15 @@ const csiList = meeting.members.getCsisForMember(memberId, mediaType='video', me
 
 **Parameters**
 
-| Name         | Description                    | Type                       | Mandatory |
-| ------------ | ------------------------------ | -------------------------- | --------- |
-| memberId     | Member's ID                    | string                     | Yes       |
-| mediaType    | The media type                 | `audio`, `video` (Default) | No        |
-| mediaContent | For what type of media content | `main` (Default), `slides` | No        |
+| **Name**       | **Description**                 | **Type**                   | **Mandatory** |
+| -------------- | ------------------------------- | -------------------------- | ------------- |
+| `memberId`     | Member's ID.                    | string                     | Yes           |
+| `mediaType`    | The media type.                 | `audio`, `video` (Default) | No            |
+| `mediaContent` | Type of media content.          | `main` (Default), `slides` | No            |
 
 **Returns**: `Array<number>`
 
-### Find member by CSI
+### Find A Member by CSI
 
 ```js
 const member = meeting.members.findMemberByCsi(csi);
@@ -407,17 +439,17 @@ const member = meeting.members.findMemberByCsi(csi);
 
 **Parameters**:
 
-| Name | Description                     | Type   | Mandatory |
-| ---- | ------------------------------- | ------ | --------- |
-| csi  | CSI number linked to the stream | number | Yes       |
+| **Name** | **Description**                  | **Type** | **Mandatory** |
+| -------- | -------------------------------- | -------- | ------------- |
+| `csi`    | CSI number linked to the stream. | number   | Yes           |
 
 **Returns**: Member
 
 ## Remote Media Manager
 
-In multistream meetings, the current API `meeting.addMedia()` will solely establish the media connection without publishing any tracks. However, it will configure streams to receive remote media based on the provided `remoteMediaManagerConfig` as one of the options.
+In multistream meetings, the `meeting.addMedia()` API establishes the media connection. It configures streams to receive remote media based on the `remoteMediaManagerConfig` provided as an option.
 
-The `Meeting.addMedia()` method accepts an optional configuration object to set up the `RemoteMediaManager`.
+The `Meeting.addMedia()` method accepts an optional configuration object to set up the `RemoteMediaManager`:
 
 ```js
 meeting.addMedia({
@@ -432,7 +464,7 @@ meeting.addMedia({
 {
   audio: {
     numOfActiveSpeakerStreams: number; // number of audio streams we want to receive
-    numOfScreenShareStreams: number; // 1 should be enough, because in webex only 1 person at a time can be presenting screen share
+    numOfScreenShareStreams: number; // 1 should be enough because in Webex only 1 person at a time can be presenting screen share
   };
   video: {
     preferLiveVideo: boolean; // applies to all pane groups with active speaker policy
@@ -443,9 +475,9 @@ meeting.addMedia({
 }
 ```
 
-> **Note**: This object's details are outlined in the [Explanation of the RemoteMediaManager Object](#explanation-of-the-remotemediamanager-object) section.
+This object's details are outlined in the [Explanation of the RemoteMediaManager Object](#remotemediamanager-configuration-object) section.
 
-### Set remote video CSI
+### Set a Remote Video CSI
 
 ```js
 meeting.remoteMediaManager.setRemoteVideoCsi(remoteMedia, csi);
@@ -455,14 +487,14 @@ meeting.remoteMediaManager.setRemoteVideoCsi(remoteMedia, csi);
 
 **Parameters**:
 
-| Name        | Description                           | Type        | Mandatory |
-| ----------- | ------------------------------------- | ----------- | --------- |
-| remoteMedia | RemoteMedia object                    | RemoteMedia | Yes       |
-| csi         | CSI number assiciated with the stream | number      | Yes       |
+| **Name**      | **Description**                                                  | **Type**     | **Mandatory** |
+| ------------- | ---------------------------------------------------------------- | ------------ | ------------- |
+| `remoteMedia` | `RemoteMedia` object.                                              | RemoteMedia  | Yes           |
+| `csi`         | A new CSI value, can be null if we want to stop receiving media. | number, null | Yes           |
 
 **Returns**: void
 
-### Add member video pane
+### Add a Member Video Pane
 
 ```js
 const remoteMedia = await meeting.remoteMediaManager.addMemberVideoPane(
@@ -474,15 +506,15 @@ const remoteMedia = await meeting.remoteMediaManager.addMemberVideoPane(
 
 **Parameters**: An object with following parameters
 
-| Name | Description                           | Type                                                          | Mandatory |
-| ---- | ------------------------------------- | ------------------------------------------------------------- | --------- |
-| id   | Pane ID                               | string                                                        | Yes       |
-| size | Size of the video pane                | `thumbnail`, `very small`, `small`, `medium`, `large`, `best` | Yes       |
-| csi  | CSI number assiciated with the stream | number                                                        | No        |
+| **Name** | **Description**                        | **Type**                                                      | **Mandatory** |
+| -------- | -------------------------------------- | ------------------------------------------------------------- | ------------- |
+| `id`     | Pane ID.                               | string                                                        | Yes           |
+| `size`   | Size of the video pane.                | `thumbnail`, `very small`, `small`, `medium`, `large`, `best` | Yes           |
+| `csi`    | CSI number associated with the stream. | number                                                        | No            |
 
 **Returns**: `Promise<RemoteMedia>`
 
-### Get currently selected layout ID
+### Get the Currently Selected Layout ID
 
 ```js
 const layoutId = meeting.remoteMediaManager?.getLayoutId();
@@ -496,7 +528,7 @@ const layoutId = meeting.remoteMediaManager?.getLayoutId();
 
 ### Change the Layout
 
-Calling this method will trigger the `VideoLayoutChanged` event. TODO: Verify the event name
+Calling this method triggers the `media:remoteVideo:layoutChanged` event.
 
 ```js
 await meeting.remoteMediaManager.setLayout(layoutId);
@@ -506,9 +538,9 @@ await meeting.remoteMediaManager.setLayout(layoutId);
 
 **Parameters**:
 
-| Name     | Description              | Type   | Mandatory |
-| -------- | ------------------------ | ------ | --------- |
-| layoutId | ID of the defined layout | string | Yes       |
+| **Name**   | **Description**           | **Type** | **Mandatory** |
+| ---------- | ------------------------- | -------- | ------------- |
+| `layoutId` | ID of the defined layout. | string   | Yes           |
 
 **Returns**: `Promise<void>`
 
@@ -522,13 +554,15 @@ meeting.remoteMediaManager.setPreferLiveVideo(preferLiveVideo);
 
 **Parameters**:
 
-| Name            | Description                                                               | Type    | Mandatory |
-| --------------- | ------------------------------------------------------------------------- | ------- | --------- |
-| preferLiveVideo | Enabling this option will exclusively retrieve streams with active video. | boolean | Yes       |
+| **Name**          | **Description**                                                           | **Type** | **Mandatory** |
+| ----------------- | ------------------------------------------------------------------------- | -------- | ------------- |
+| `preferLiveVideo` | If enabled, this option will prioritize retrieving streams with active video. | boolean  | Yes           |
 
 **Returns** - void
 
-### Set CSIs for multiple RemoteMedia instances belonging to RemoteMediaGroup
+### Set Active Speaker CSIs
+
+Set CSIs for multiple `RemoteMedia` instances belonging to a `RemoteMediaGroup`.
 
 ```js
 meeting.remoteMediaManager.setActiveSpeakerCsis(remoteMediaCsis);
@@ -536,21 +570,24 @@ meeting.remoteMediaManager.setActiveSpeakerCsis(remoteMediaCsis);
 
 **Asynchronous**: No
 
-**Parameters**: An array of object with the following properties. i.e. `Array<{ remoteMedia, csi }>`
+**Parameters**: An array of object with the following properties, for example, `Array<{ remoteMedia, csi }>`.
 
-| Name        | Description                           | Type        | Mandatory |
-| ----------- | ------------------------------------- | ----------- | --------- |
-| remoteMedia | The remote media object               | RemoteMedia | Yes       |
-| csi         | CSI number assiciated with the stream | number      | No        |
+| **Name**      | **Description**                        | **Type**    | **Mandatory** |
+| ------------- | -------------------------------------- | ----------- | ------------- |
+| `remoteMedia` | The remote media object.               | RemoteMedia | Yes           |
+| `csi`         | CSI number associated with the stream. | number      | No            |
 
 **Returns**: void
 
-> **Note**: For each entry in the remoteMediaCsis array:
-> 
-> - if csi is specified, the RemoteMedia instance is pinned to that CSI
-> - if csi is undefined, the RemoteMedia instance gets unpinned
+<div><Callout type="info">
+For each entry in the `remoteMediaCsis` array:
+- If `csi` is specified, the `RemoteMedia` instance is pinned to that CSI.
+- If `csi` is undefined, the `RemoteMedia` instance gets unpinned.
+</Callout></div>
 
-### Set a new CSI on a given remote media object
+### Set a Remote Video CSI
+
+Set a new CSI on a given remote media object
 
 ```js
 meeting.remoteMediaManager.setRemoteVideoCsi(remoteMedia, csi);
@@ -560,14 +597,16 @@ meeting.remoteMediaManager.setRemoteVideoCsi(remoteMedia, csi);
 
 **Parameters**:
 
-| Name        | Description                                                          | Type             | Mandatory |
-| ----------- | -------------------------------------------------------------------- | ---------------- | --------- |
-| remoteMedia | The remote media object to be altered                                | RemoteMedia      | Yes       |
-| csi         | A new CSI value. It can be null if you wish to stop receiving media. | `number`, `null` | Yes       |
+| **Name**      | **Description**                                                      | **Type**         | **Mandatory** |
+| ------------- | -------------------------------------------------------------------- | ---------------- | ------------- |
+| `remoteMedia` | The remote media object to be altered.                               | RemoteMedia      | Yes           |
+| `csi`         | A new CSI value. It can be null if you wish to stop receiving media. | `number`, `null` | Yes           |
 
 **Returns** - void
 
-### Add a new member video pane to the currently selected layout
+### Add a Member Video Pane
+
+Add a new member video pane to the currently selected layout.
 
 ```js
 const remoteMedia = await meeting.remoteMediaManager.addMemberVideoPane(newPane);
@@ -577,17 +616,19 @@ const remoteMedia = await meeting.remoteMediaManager.addMemberVideoPane(newPane)
 
 **Parameters**: An object with the following properties
 
-| Name | Description     | Type                                                          | Mandatory |
-| ---- | --------------- | ------------------------------------------------------------- | --------- |
-| id   | Pane ID         | string                                                        | Yes       |
-| size | Pane size       | `thumbnail`, `very small`, `small`, `medium`, `large`, `best` | Yes       |
-| csi  | A new CSI value | number                                                        | No        |
+| **Name** | **Description** | **Type**                                                      | **Mandatory** |
+| -------- | --------------- | ------------------------------------------------------------- | ------------- |
+| `id`     | Pane ID.        | string                                                        | Yes           |
+| `size`   | Pane size.      | `thumbnail`, `very small`, `small`, `medium`, `large`, `best` | Yes           |
+| `csi`    | New CSI value.  | number                                                        | No            |
 
 **Returns** - `Promise<RemoteMedia>`
 
-> **Note**: Changes to the layout are lost after a layout change.
+<div><Callout type="info">Changes to the layout are lost after a layout change.</Callout></div>
 
-### Remove a member video pane from the currently selected layout
+### Remove Member Video Pane
+
+Remove a member video pane from the currently selected layout.
 
 ```js
 await meeting.remoteMediaManager.removeMemberVideoPane(paneId);
@@ -595,37 +636,40 @@ await meeting.remoteMediaManager.removeMemberVideoPane(paneId);
 
 **Asynchronous**: Yes
 
-**Parameters**: An object with the following properties
+**Parameters**: An object with the following properties:
 
-| Name   | Description | Type   | Mandatory |
-| ------ | ----------- | ------ | --------- |
-| paneId | Pane ID     | string | Yes       |
+| **Name** | **Description** | **Type** | **Mandatory** |
+| -------- | --------------- | -------- | ------------- |
+| `paneId` | Pane ID.        | string   | Yes           |
 
 **Returns** - `Promise<void>`
 
-> **Note**: Changes to the layout are lost after a layout change.
+<div><Callout type="info">Changes to the layout are lost after a layout change.</Callout></div>
 
-### Pin an active speaker remote media object to the given CSI value
+### Pin an Active Speaker Video Pane
+
+Pin an active speaker remote media object to the given CSI value.
 
 ```js
 meeting.remoteMediaManager.pinActiveSpeakerVideoPane(remoteMedia, csi);
 ```
 
-Pins an active speaker remote media object to the given CSI value. From that moment onwards the remote media will only play audio/video from that specific CSI until `unpinActiveSpeakerVideoPane()` is called or current layout is changed.
-
+This function pins an active speaker's remote media object to a specified CSI value. Consequently, the remote media will only play audio/video from that specific CSI. This remains in effect until either the `unpinActiveSpeakerVideoPane()` function is called or the current layout is altered.
 
 **Asynchronous**: No
 
 **Parameters**: An object with the following properties
 
-| Name        | Description                                                       | Type        | Mandatory |
-| ----------- | ----------------------------------------------------------------- | ----------- | --------- |
-| remoteMedia | Remote media object reference                                     | RemoteMedia | Yes       |
-| csi         | CSI value to pin to, if undefined, then current CSI value is used | number      | No        |
+| **Name**      | **Description**                                                      | **Type**    | **Mandatory** |
+| ------------- | -------------------------------------------------------------------- | ----------- | ------------- |
+| `remoteMedia` | Reference to the remote media object.                                | `RemoteMedia` | Yes           |
+| `csi`         | CSI value to pin to. If undefined, the current CSI value is used.    | number      | No            |
 
 **Returns** - void
 
-### Unpin a remote media object from the fixed CSI value it was pinned to
+### Unpin Active Speaker Video Pane
+
+Unpin a remote media object from the specific CSI value to which it was previously pinned.
 
 ```js
 meeting.remoteMediaManager.unpinActiveSpeakerVideoPane(remoteMedia);
@@ -635,13 +679,15 @@ meeting.remoteMediaManager.unpinActiveSpeakerVideoPane(remoteMedia);
 
 **Parameters**:
 
-| Name        | Description                   | Type        | Mandatory |
-| ----------- | ----------------------------- | ----------- | --------- |
-| remoteMedia | Remote media object reference | RemoteMedia | Yes       |
+| **Name**      | **Description**                | **Type**    | **Mandatory** |
+| ------------- | ------------------------------ | ----------- | ------------- |
+| `remoteMedia` | Remote media object reference. | `RemoteMedia` | Yes           |
 
 **Returns** - void
 
-### Check if a given remote media object belongs to an active speaker group and has been pinned
+### Pinned
+
+Determine whether a given remote media object is part of an active speaker group and if it has been pinned.
 
 ```js
 const isPinned = meeting.remoteMediaManager.isPinned(remoteMedia);
@@ -651,17 +697,17 @@ const isPinned = meeting.remoteMediaManager.isPinned(remoteMedia);
 
 **Parameters**:
 
-| Name        | Description                   | Type        | Mandatory |
-| ----------- | ----------------------------- | ----------- | --------- |
-| remoteMedia | Remote media object reference | RemoteMedia | Yes       |
+| **Name**      | **Description**                | **Type**    | **Mandatory** |
+| ------------- | ------------------------------ | ----------- | ------------- |
+| `remoteMedia` | Remote media object reference. | `RemoteMedia` | Yes           |
 
 **Returns** - boolean
 
-> **Note**: Throws an error if the remote media object doesn't belong to any active speaker remote media group.
+<div><Callout type="info">Throws an error if the remote media object doesn't belong to any active speaker remote media group.</Callout></div>
 
 ## Set Size Hint
 
-If the client is displaying remote video on screens of various sizes and occasionally requires higher or lower resolution video for proper display or bandwidth conservation, they can specify a size hint. Upon receiving this hint, the remote will begin transmitting the video in the requested resolution.
+Clients can specify a size hint if they are displaying remote video on screens of varying sizes and need to adjust the video resolution for optimal display or bandwidth conservation. When the remote receives this hint, it starts transmitting the video at the requested resolution.
 
 `setSizeHint()` can be invoked on the `remoteMedia` object. Each video stream corresponds to a `remoteMedia` object.
 
@@ -673,10 +719,10 @@ remoteMedia.setSizeHint(width, height);
 
 **Parameters**:
 
-| Name   | Description                 | Type   | Mandatory |
-| ------ | --------------------------- | ------ | --------- |
-| width  | Width of the video element  | number | Yes       |
-| height | Height of the video element | number | Yes       |
+| **Name** | **Description**              | **Type** | **Mandatory** |
+| -------- | ---------------------------- | -------- | ------------- |
+| `width`  | Width of the video element.  | number   | Yes           |
+| `height` | Height of the video element. | number   | Yes           |
 
 **Returns** - void
 
