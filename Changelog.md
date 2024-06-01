@@ -1,5 +1,21 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.0.0-next.34] - 2024-05-31
+### Fixed
+- fix(plugin-meetings): revert peripherals MQE back to array (#3627)
+
+## [v3.0.0-next.33] - 2024-05-31
+### Changed
+- fix(plugin-meetings): update internal-media-core and WCME (#3626)
+
+## [v3.0.0-next.32] - 2024-05-29
+### Fixed
+- fix(internal-plugin-metrics): Correct report JMF Reports (#3622)
+
+## [v3.0.0-next.31] - 2024-05-28
+### Fixed
+- fix(calling): call WDM deregister method while unregistering from Calling (#3609)
+
 ## [v3.0.0-next.30] - 2024-05-27
 ### Fixed
 - fix(plugin-meetings): wait for ice gathering state to complete or timeout (#3604)
