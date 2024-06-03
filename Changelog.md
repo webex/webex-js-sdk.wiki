@@ -1,5 +1,14 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.1.0] - 2024-06-03
+### Added
+- Multistream meeting support .
+- Documentation in the wiki that provides a quickstart guide as well as a comprehensive one.
+
+## [v3.0.0-next.36] - 2024-06-03
+### Fixed
+- fix(plugin-meetings): Mute issue with host and 'mute all' action (#3621)
+
 ## [v3.0.0-next.34] - 2024-05-31
 ### Fixed
 - fix(plugin-meetings): revert peripherals MQE back to array (#3627)
