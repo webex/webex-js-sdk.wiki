@@ -9,19 +9,19 @@ To work with the multistream feature you'll need to install via npm or yarn or r
 ### NPM
 
 ```bash
-npm install webex@3.0.0
+npm install webex@3.1.0
 ```
 
 ### Yarn
 
 ```bash
-yarn add webex@3.0.0
+yarn add webex@3.1.0
 ```
 
 ### HTML
 
 ```html
-<script defer src="https://unpkg.com/webex@3.0.0/umd/webex.min.js"></script>
+<script defer src="https://unpkg.com/webex@3.1.0/umd/webex.min.js"></script>
 ```
 
 ## Enable Multistream
