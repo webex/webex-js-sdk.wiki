@@ -69,8 +69,18 @@ Once the effect is created, it needs to be added to the `LocalAudioStream`,
 
 **Adding the BNR effect**
 
-```java
-await localAudioStream.addEffect('background-noise-removal', effect);
+Once the effect is created, add it to the `LocalAudioStream` as demonstrated below:
+
+**Before webex `3.0.0-next.4` or @webex/calling `3.0.1-next.2`**
+
+```js
+await localAudioStream.addEffect('background-noise-removal', effect); 
+```
+
+**After webex `3.0.0-next.4` or @webex/calling `3.0.1-next.2`**
+
+```js
+await localAudioStream.addEffect(effect); 
 ```
 
 #### Parameters
