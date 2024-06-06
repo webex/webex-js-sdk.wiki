@@ -20,9 +20,9 @@ Prerequisites
 
 To set up BNR for your Webex calls using the Web SDK,
 
-1.  The Public Calling SDK version should be `webex@2.59.4-next.2` or higher
-2.  The LocalAudioStream that is sent to the server should be available in the global scope so that the BNR effect can be added to it
-3.  The effects can be enabled only upon authentication. Therefore, an access token is required
+1. The `webex` version should be `3.0.0` or higher.
+2. For `@webex/calling` directly being consumed, the version should be `3.0.1` or higher. 
+3. A valid access token from Webex.
 
 Setting up the BNR
 ==================
