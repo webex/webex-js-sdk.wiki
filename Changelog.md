@@ -9,6 +9,10 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 - fix(plugin-meetings): Mute issue with host and 'mute all' action (#3621)
 
+## [v3.0.0-next.35] - 2024-06-03
+### Fixed
+- [fix(calling): mute/unmute fix with bnr (#3623)
+
 ## [v3.0.0-next.34] - 2024-05-31
 ### Fixed
 - fix(plugin-meetings): revert peripherals MQE back to array (#3627)
