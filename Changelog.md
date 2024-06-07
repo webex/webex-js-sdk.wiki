@@ -1,5 +1,29 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.1.0-next.6] - 2024-06-07
+### Fixed
+- fix(plugin-meetings): retry joinWithMedia if something goes wrong (#3616)
+
+## [v3.1.0-next.5] - 2024-06-07
+### Fixed
+- fix(plugin-meetings): turn on caption without turning on transcribing (#3633)
+
+## [v3.1.0-next.4] - 2024-06-07
+### Fixed
+- fix(plugin-meetings): requestedBitrate and requestedFrameSize stats (#3594)
+
+## [v3.1.0-next.3] - 2024-06-07
+### Added
+- Feat/cart: manual caption attendee support (#3620)
+
+## [v3.1.0-next.2] - 2024-06-06
+### Fixed
+- fix(plugin-meetings): export-meetinginfoutil-as-class (#3632)
+
+## [v3.1.0-next.1] - 2024-06-05
+### Fixed
+- fix(meetings): fix types (#3602)
+
 ## [v3.1.0] - 2024-06-03
 ### Added
 - Multistream meeting support .
