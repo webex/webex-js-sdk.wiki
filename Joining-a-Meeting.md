@@ -6,7 +6,10 @@ A Meeting instance represents a specific meeting session within the Webex Meetin
 
 ## Fetch a Meeting Instance
 
-A Meeting instance is typically created once a meeting is initiated. If a meeting has already been created, you can retrieve it from the `Meeting` object by passing a `meetingId`:
+A `meeting` instance is typically created once a meeting is initiated through the SDK. If a meeting has already been created on the SDK, you can retrieve it using the SDK's `meetings` object by passing a `meetingId`.
+
+#### NOTE:- 
+This method does not fetch the list of all meetings from the Webex cloud. It only lists the meetings that are created either with `webex.meetings.create` or `webex.meetings.syncMeetings`.
 
 ```js
 const meeting = webex.meetings.getAllMeetings()[meetingId];
