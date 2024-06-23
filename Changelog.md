@@ -1,5 +1,61 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.1.0-next.20] - 2024-06-21
+### Fixed
+- fix: during adding xtls reachability logging unreachable xtls clusters were missed (#3654)
+
+## [v3.1.0-next.19] - 2024-06-21
+### Fixed
+- fix(webex): remove plugin-presence from src (#3657)
+
+## [v3.1.0-next.18] - 2024-06-20
+### Fixed
+- fix(plugin-meetings): clean up streams and reconnect on moveTo (#3642)
+
+## [v3.1.0-next.17] - 2024-06-20
+### Fixed
+- fix(plugin-meetings): moveToLobby, block receiving reactions in lobby (#3652)
+
+## [v3.1.0-next.16] - 2024-06-19
+### Fixed
+- fix(plugin-meetings): update transcription for new voicea payload (#3644)
+
+## [v3.1.0-next.15] - 2024-06-19
+### Fixed
+- fix(calling): switching off stream listeners to avoid having multiple listeners (#3653)
+
+## [v3.1.0-next.14] - 2024-06-18
+### Fixed
+- fix: don't send CA events when we do Locus /media API calls for mute/unmute and improve when we send them for Roap messages (#3646)
+
+## [v3.1.0-next.13] - 2024-06-17
+### Fixed
+- fix(moveToLobby): need handle main locus info when move to lobby from breakout (#3647)
+
+## [v3.1.0-next.12] - 2024-06-14
+### Fixed
+- fix(webex): remove plugin-presence as a dependency as it is not public (#3645)
+
+## [v3.1.0-next.11] - 2024-06-13
+### Fixed
+- fix: circular dependency issues (#3628)
+
+## [v3.1.0-next.10] - 2024-06-13
+### Fixed
+- fix: removed unwanted parameters (#3636)
+
+## [v3.1.0-next.9] - 2024-06-12
+### Fixed
+- fix: 2 reconnections started in parallel (#3638)
+
+## [v3.1.0-next.8] - 2024-06-12
+### Fixed
+- fix(internal-plugin-metrics): add callingServiceType to MQE (#3593)
+
+## [v3.1.0-next.7] - 2024-06-10
+### Fixed
+- fix: sending selectedCandidatePairChanges metric (#3637)
+
 ## [v3.1.0-next.6] - 2024-06-07
 ### Fixed
 - fix(plugin-meetings): retry joinWithMedia if something goes wrong (#3616)
@@ -223,5 +279,3 @@ All notable changes to this project will be documented in this file.
 ### Removed
 - Track-based management for meetings
 - Older kitchen sink page design has been removed
-
-
