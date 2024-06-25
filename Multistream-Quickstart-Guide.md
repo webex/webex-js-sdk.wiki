@@ -167,4 +167,4 @@ When using the sample app, in the **Manage Meeting** section, select the checkbo
 
 ![Enable multistream in the sample app](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/bltc9074d83e5609144/enableMultistream.png)
 
-<div><Callout type="info">Enabling the **Use a multistream connection** replaces **Remote Video** fieldset with **Multistream Remote Videos** under the **Streams** section.</Callout></div>
+Enabling the **Use a multistream connection** replaces **Remote Video** fieldset with **Multistream Remote Videos** under the **Streams** section.
