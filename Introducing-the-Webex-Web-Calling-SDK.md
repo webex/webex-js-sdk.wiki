@@ -1,3 +1,6 @@
+> [!Caution]
+> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-calling-web-sdk) to view the updated content on our new site.
+
 # Webex Web Calling SDK
 
 Introducing the Webex Web Calling SDK – your gateway to unlocking the power of seamless communication within your applications.
