@@ -1,5 +1,5 @@
 > [!Caution]
-> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-meetings-sdk-web-password-captcha) to view the updated content on our Developer Portal.
+> ### This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-meetings-sdk-web-password-captcha) to view the updated content on our Developer Portal.
 
 This article provides a detailed guide on implementing password and captcha verification flows. The flowchart below illustrates the complete process for implementing these flows, including the captcha refresh mechanism:
 
