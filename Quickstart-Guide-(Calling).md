@@ -1,3 +1,7 @@
+>[!Caution]
+> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-calling-sdk-web-quickstart) to view the updated content on our new site.
+
+
 - [Import the Calling SDK](#import-the-calling-sdk)
   - [NPM](#npm)
   - [CDN](#cdn)
