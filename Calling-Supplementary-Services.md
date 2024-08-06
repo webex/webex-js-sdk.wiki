@@ -1,3 +1,7 @@
+>[!Caution]
+> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-calling-sdk-web-supplementary-services) to view the updated content on our new site.
+
+
 - [doHoldResume Method](#doholdresume-method)
 - [completeTransfer Method](#completetransfer-method)
   - [Blind Transfer](#blind-transfer)
