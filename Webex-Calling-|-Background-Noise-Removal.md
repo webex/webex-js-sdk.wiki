@@ -1,3 +1,7 @@
+> [!Caution]
+> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-calling-sdk-web-background-noise-reduction) to view the updated content on our new site.
+
+
 > ### Table of Contents
 >
 > *   [Introduction](#introduction)
