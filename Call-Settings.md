@@ -1,3 +1,7 @@
+> [!Caution]
+> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-calling-sdk-web-call-settings) to view the updated content on our Developer Portal.
+
+
 - [Instantiating the CallSettingsClient](#instantiating-the-callsettingsclient)
 - [CallSettingResponse Object](#callsettingresponse-object)
   - [CallSettingResponse Example](#callsettingresponse-example)
