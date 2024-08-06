@@ -1,3 +1,8 @@
+> [!Caution]
+> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-meetings-sdk-web-unified-space-meetings-usm) to view the updated content on our Developer Portal.
+
+
+
 Webex Meeting today has three distinct meeting experiences: Personal Meeting Rooms (PMR), Scheduled Meetings, and Space Meetings. Each of those meeting types has distinct experiences. Unified Space Meetings (USM) consolidates the experiences of Space Meetings with Webex Meetings and melds them together.
 
 This article explains how to enable USM, how to start ad-hoc meetings, including information on password and captcha support.
