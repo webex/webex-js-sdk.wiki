@@ -1,3 +1,7 @@
+> [!Caution]
+> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-meetings-sdk-web-dialing-into-out-of-meeting) to view the updated content on our Developer Portal.
+
+
 When connected to a meeting, the following dialing capabilities are available:
 
 - **Dial out**: Allows the system to call a user's phone, enabling it to be used as the audio input/output device for the meeting.
