@@ -1,3 +1,7 @@
+> [!Caution]
+> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-calling-sdk-web-incoming-outgoing-calls) to view the updated content on our new site.
+
+
 - [Call Object](#call-object)
   - [Call Methods](#call-methods)
   - [Call Events](#call-events)
