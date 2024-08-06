@@ -1,3 +1,7 @@
+> [!Caution]
+> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-meetings-sdk-web-advanced-meeting-controls) to view the updated content on our Developer Portal.
+
+
 This article describes the advanced meeting controls available in the Webex Web SDK for meetings.
 
 ## Available Controls
