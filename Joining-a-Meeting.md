@@ -1,7 +1,7 @@
 Joining a meeting using the Webex Meetings Web SDK allows you to participate in video conferences. This article guides you through the process of joining a meeting and covers various additional scenarios, including joining with or without media, configuring audio and video settings, and screen sharing.
 
 > [!WARNING]
-> This page is an outdated. For an accurate and up-to-date information please do visit [join a meeting](https://developer.webex.com/docs/sdks/webex-meetings-sdk-web-join-a-meeting)
+> This page is outdated. For an accurate and up-to-date information please do visit [join a meeting](https://developer.webex.com/docs/sdks/webex-meetings-sdk-web-join-a-meeting)
 ## The Meeting Instance
 
 A Meeting instance represents a specific meeting session within the Webex Meetings SDK. Each meeting has its Meeting instance, which allows you to interact with and control the meeting's behavior.
