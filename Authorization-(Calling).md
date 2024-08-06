@@ -1,3 +1,7 @@
+> [!Caution]
+> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-calling-sdk-authorization-device-registration) to view the updated content on our new site.
+
+
 > - [Obtain an Access Token](#obtain-an-access-token)
 > - [Authorize with Webex Calling](#authorize-with-webex-calling)
 >   - [Obtaining a Line Object](#obtaining-a-line-object)
