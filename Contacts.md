@@ -1,3 +1,7 @@
+> [!Caution]
+> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-calling-sdk-web-contacts) to view the updated content on our new site.
+
+
 - [Instantiate the ContactClient](#instantiate-the-contactclient)
 - [Fetch Contacts Method](#fetch-contacts-method)
   - [FetchContact Response](#fetchcontact-response)
