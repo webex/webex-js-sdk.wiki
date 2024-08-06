@@ -1,5 +1,5 @@
 > [!Caution]
-> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-meetings-sdk-web-introduction) to view the updated content on our Developer Portal.
+> ### This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-meetings-sdk-web-introduction) to view the updated content on our Developer Portal.
 
 
 This article provides a detailed introduction to the Webex Web SDK `meetings` object. It covers multiple methods and events related to meeting creation and retrieval.
