@@ -1,3 +1,8 @@
+> [!Caution]
+> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-meetings-sdk-web-migration-unified-spaces-meetings) to view the updated content on our Developer Portal.
+
+
+
 This guide provides an overview of the improved meeting experience associated with spaces and outlines the impacted areas, along with the necessary adjustments in these areas for the adoption of these improved flows. 
 
 ## Pre-requisites
