@@ -1,5 +1,5 @@
 > [!Caution]
-> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-calling-sdk-web-core-concepts) to view the updated content on our new site.
+> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-calling-sdk-web-core-concepts) to view the updated content on our Developer Portal.
 
 
 - [Access Token](#access-token)
