@@ -1,5 +1,7 @@
 > [!Caution]
-> ### The Documentation is no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-calling-sdk) to view updated content for Calling from our Developer Portal. Click [here](https://developer.webex.com/docs/sdks/webex-meetings-sdk) to view updated content for Meetings from our Developer Portal.
+> ### The Documentation is no longer be current. 
+> * ### Click [here](https://developer.webex.com/docs/sdks/webex-calling-sdk) to view updated content for Calling from our Developer Portal. 
+> * ### Click [here](https://developer.webex.com/docs/sdks/webex-meetings-sdk) to view updated content for Meetings from our Developer Portal.
 
 
 
