@@ -1,3 +1,7 @@
+> [!Caution]
+> This documentation may no longer be current. Click [here](https://developer.webex.com/docs/sdks/webex-meetings-sdk-web-video-resolution) to view the updated content on our Developer Portal.
+
+
 This article describes how you can set the video resolution for incoming and outgoing video streams. Resolution can be set when joining a meeting or even when a meeting is in progress.
 
 ## Prerequisites
