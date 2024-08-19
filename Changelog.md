@@ -1,5 +1,8 @@
 All notable changes to this project will be documented in this file. 
 
+> [!Note]
+> We migrated to [a new Change log portal](https://webex.github.io/webex-js-sdk/changelog/) from `v3.3.1-next.33` and this is not being updated anymore
+
 ## [v3.3.1-next.32] - 2024-08-05
 ### Fixed
 - fix(plugin-meetings): force share video to use software encoder (#3754)
