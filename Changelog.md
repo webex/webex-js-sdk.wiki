@@ -117,19 +117,19 @@ All notable changes to this project will be documented in this file.
 
 ## [v3.3.1-next.4] - 2024-07-03
 ### Fixed
-- fix: update internal media core version (#3682)
+- fix: problem where rtcstats is causing join failures on Firefox versions around 107/108  (#3682)
 
 ## [v3.3.1-next.3] - 2024-07-02
 ### Fixed
-- fix: update internal-media-core version (#3681)
+- fix: update RTCStats dependency to the latest version for internal-media-core (#3681)
 
 ## [v3.3.1-next.2] - 2024-07-02
 ### Fixed
-- fix(internal-plugin-metrics): remove exports.getBuildType error (#3671)
+- fix(internal-plugin-metrics): remove exports.getBuildType error in js-sdk metrics package (#3671)
 
 ## [v3.3.1-next.1] - 2024-07-01
 ### Fixed
-- fix: circular dependency b/w feature and mercury (#3658)
+- fix: circular dependency b/w internal feature and mercury plugin during web client V3 migration (#3658)
 
 ## [v3.3.1] - 2024-07-02
 ### Added
