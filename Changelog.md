@@ -1,5 +1,133 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.3.1-next.32] - 2024-08-05
+### Fixed
+- fix(plugin-meetings): force share video to use software encoder (#3754)
+
+## [v3.3.1-next.31] - 2024-08-05
+### Fixed
+- fix(contacts): fix issue in dss responses and processing (#3755)
+
+## [v3.3.1-next.30] - 2024-08-05
+### Fixed
+- chore(deps): bump express from 4.18.2 to 4.19.2 (#3686)
+
+## [v3.3.1-next.29] - 2024-08-02
+### Fixed
+- fix: fail sooner if ice connection goes to failed state (#3736)
+
+## [v3.3.1-next.28] - 2024-08-02
+### Fixed
+- fix(deps): upgrading the dependencies to fix security vulnerabilities (#3749)
+
+## [v3.3.1-next.27] - 2024-08-01
+### Fixed
+- fix(plugin-meetings): update internal media core to enable full ice for firefox (#3724)
+
+## [v3.3.1-next.26] - 2024-08-01
+### Fixed
+- fix: don't retry if we're missing h264 codec (#3750)
+
+## [v3.3.1-next.25] - 2024-07-29
+### Fixed
+- fix(metrics): fixed-calling_sdk_version_metrics (#3746)
+
+## [v3.3.1-next.24] - 2024-07-29
+### Fixed
+- fix(calling): adding ice candidate timeout (#3737)
+
+## [v3.3.1-next.23] - 2024-07-24
+### Fixed
+- fix(CallingClient): add c line at session level for answer sdp (#3732)
+
+## [v3.3.1-next.22] - 2024-07-24
+### Fixed
+- fix(deps): update dependencies to resolve security vulnerabilities (#3698)
+
+## [v3.3.1-next.21] - 2024-07-23
+### Fixed
+- fix: reachability metrics sending nested metricFields (#3735)
+
+## [v3.3.1-next.20] - 2024-07-23
+### Fixed
+- fix(plugin-meetings): send metrics about ice candidate error (#3723)
+
+## [v3.3.1-next.19] - 2024-07-22
+### Fixed
+- fix: update MediaConnection with iceCandidatesTimeout (#3731)
+
+## [v3.3.1-next.18] - 2024-07-22
+### Fixed
+- fix(webex-core): fix findServiceUrlFromUrl (#3725)
+
+## [v3.3.1-next.17] - 2024-07-19
+### Fixed
+- fix(plugin-meetings): correctly calculate join failure reason (#3703)
+
+## [v3.3.1-next.16] - 2024-07-18
+### Fixed
+- fix(plugin-meetings): numberOfCores stats (#3643)
+
+## [v3.3.1-next.15] - 2024-07-17
+### Fixed
+- fix: refactor how reachability timeouts work (#3696)
+
+## [v3.3.1-next.14] - 2024-07-16
+### Fixed
+- fix(bo): can't receive broadcast in some cases (#3700)
+
+## [v3.3.1-next.13] - 2024-07-15
+### Added
+- feat: add share video encoder implementation to share video mute event (#3704)
+
+## [v3.3.1-next.12] - 2024-07-12
+### Fixed
+- fix(plugin-meetings): deprecate remoteLossRate for maxRemoteLossRate (#3701)
+
+## [v3.3.1-next.11] - 2024-07-11
+### Fixed
+- fix(plugin-meetings): streamline rtpRecovered mqe (#3683)
+
+## [v3.3.1-next.10] - 2024-07-11
+### Fixed
+- fix(plugin-meetings): update multistreamEnabled (#3670)
+
+## [v3.3.1-next.9] - 2024-07-11
+### Fixed
+- test(plugin-meetings): remove nested its (#3684)
+
+## [v3.3.1-next.8] - 2024-07-10
+### Fixed
+- fix(webex-core): fix parsing of u2c hostmap (#3691)
+
+## [v3.3.1-next.7] - 2024-07-08
+### Added
+- feat(plugin-meetings): get screen and window size in mqe (#3690)
+
+## [v3.3.1-next.6] - 2024-07-05
+### Fixed
+- fix(plugin-meetings): streamline is active speaker mqa (#3597)
+
+## [v3.3.1-next.5] - 2024-07-03
+### Refactor
+- refactor(plugin-meetings): conditional stream addition for MQA (#3610)
+
+## [v3.3.1-next.4] - 2024-07-03
+### Fixed
+- fix: update internal media core version (#3682)
+
+## [v3.3.1-next.3] - 2024-07-02
+### Fixed
+- fix: update internal-media-core version (#3681)
+
+## [v3.3.1-next.2] - 2024-07-02
+### Fixed
+- fix(internal-plugin-metrics): remove exports.getBuildType error (#3671)
+
+## [v3.3.1-next.1] - 2024-07-01
+### Fixed
+- fix: circular dependency b/w feature and mercury (#3658)
+
 ## [v3.3.1] - 2024-07-02
 ### Added
 - Pairing Devices and moving meetings from SDK to a device and vice versa
