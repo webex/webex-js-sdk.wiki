@@ -1,5 +1,38 @@
 All notable changes to this project will be documented in this file. 
 
+## [v3.3.1] - 2024-07-02
+### Added
+- Pairing Devices and moving meetings from SDK to a device and vice versa
+- Transcription changes to improvise the caption payload as well as a few issue fixes that popped out
+
+## [v3.3.0] - 2024-07-02
+### Fixed
+- fix: during adding xtls reachability logging unreachable xtls clusters were missed (#3654)
+
+## [v3.1.0-next.26] - 2024-06-28
+### Fixed
+- fix(plugin-meetings): log send parameters (#3667)
+
+## [v3.1.0-next.25] - 2024-06-28
+### Fixed
+- fix(plugin-meetings): trigger transcript connected after llm online (#3668)
+
+## [v3.1.0-next.24] - 2024-06-27
+### Fixed
+- fix(plugin-meetings): streamline rtxPackets and rtxBitrate (#3662)
+
+## [v3.1.0-next.23] - 2024-06-26
+### Fixed
+- feat: added isWebexMediaBackendUnreachable() API (#3664)
+
+## [v3.1.0-next.22] - 2024-06-25
+### Fixed
+- fix(plugin-meetings): update MQE for MARI related metrics (#3661)
+
+## [v3.1.0-next.21] - 2024-06-25
+### Fixed
+- feat(fedramp):  only add domains if commercial (#3634)
+
 ## [v3.1.0-next.20] - 2024-06-21
 ### Fixed
 - fix: during adding xtls reachability logging unreachable xtls clusters were missed (#3654)
