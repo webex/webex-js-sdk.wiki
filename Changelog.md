@@ -37,23 +37,19 @@ All notable changes to this project will be documented in this file.
 
 ## [v3.3.1-next.24] - 2024-07-29
 ### Fixed
-- fix(calling): adding ice candidate timeout (#3737)
-- Passing the ICE candidate timeout in the media connection configuration while creating RoapMediaConnection. Media core will send ROAP with the ICE candidates gathered till the timeout occurs and won't wait for it to complete.
+- fix(calling): passing the ICE candidate timeout in the media connection configuration while creating RoapMediaConnection. Media core will send ROAP with the ICE candidates gathered till the timeout occurs and won't wait for it to complete. (#3737)
 
 ## [v3.3.1-next.23] - 2024-07-24
 ### Fixed
-- fix(CallingClient): add c line at session level for answer sdp (#3732)
-- The Chrome extension's SDP includes connection (c) info at the media level, which causes issues with some SBCs. This aligns the Chrome extension's behavior with the other Webex clients
+- fix(CallingClient): add c line at session level for answer sdp. The Chrome extension's SDP includes connection (c) info at the media level, which causes issues with some SBCs. This aligns the Chrome extension's behavior with the other Webex clients (#3732)
 
 ## [v3.3.1-next.22] - 2024-07-24
 ### Fixed
-- fix(deps): update dependencies to resolve security vulnerabilities (#3698)
-- Fixes the security vulnerabilities raised by dependabot and npm audit
+- fix(deps): update dependencies to resolve security vulnerabilities raised by dependabot and npm audit (#3698)
 
 ## [v3.3.1-next.21] - 2024-07-23
 ### Fixed
-- fix: reachability metrics sending nested metricFields (#3735)
-- Reduces the number of false negative reachability results by flattening the metrics object
+- fix: reduces the number of false negative reachability results by flattening the metrics object metricFields (#3735)
 
 ## [v3.3.1-next.20] - 2024-07-23
 ### Fixed
