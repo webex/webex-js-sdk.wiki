@@ -81,7 +81,7 @@ All notable changes to this project will be documented in this file.
 
 ## [v3.3.1-next.13] - 2024-07-15
 ### Added
-- feat: Adding share video encoder implementation to share video mute event, this will handle undefined stats Analyzer & will also parse video share send status. (#3704)
+- feat: Adding share video encoder implementation to share video mute event, this will handle undefined stats Analyzer & will also parse video share send status as well. (#3704)
 
 ## [v3.3.1-next.12] - 2024-07-12
 ### Fixed
