@@ -21,7 +21,7 @@ All notable changes to this project will be documented in this file.
 
 ## [v3.3.1-next.28] - 2024-08-02
 ### Fixed
-- fix(deps): upgrading the dependencies to fix security vulnerabilities (#3749)
+- fix(deps): Upgraded dependencies to address security vulnerabilities. (#3749)
 
 ## [v3.3.1-next.27] - 2024-08-01
 ### Fixed
@@ -29,11 +29,11 @@ All notable changes to this project will be documented in this file.
 
 ## [v3.3.1-next.26] - 2024-08-01
 ### Fixed
-- fix: don't retry if we're missing h264 codec (#3750)
+- fix(plugin-meetings): Don't retry if H264 codec is missing when failing to create the SDP offer in joinWithMedia(). (#3750)
 
 ## [v3.3.1-next.25] - 2024-07-29
 ### Fixed
-- fix(metrics): fixed-calling_sdk_version_metrics (#3746)
+- fix(metrics): Fixed calling SDK version metrics to include the proper version from package.json instead of "beta". (#3746)
 
 ## [v3.3.1-next.24] - 2024-07-29
 ### Fixed
