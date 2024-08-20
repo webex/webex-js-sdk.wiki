@@ -69,19 +69,19 @@ All notable changes to this project will be documented in this file.
 
 ## [v3.3.1-next.16] - 2024-07-18
 ### Fixed
-- fix(plugin-meetings): numberOfCores stats (#3643)
+- fix(plugin-meetings): These changes will add cpuInfo regarding the number of cores to MQE to expose the number of logical processors, this will address the missing MQE status. (#3643)
 
 ## [v3.3.1-next.15] - 2024-07-17
 ### Fixed
-- fix: refactor how reachability timeouts work (#3696)
+- fix: Refactoring how reachability timeouts work by Reorganizing how reachability times out this will allow us to make a decision on how long the timeouts need to be. (#3696)
 
 ## [v3.3.1-next.14] - 2024-07-16
 ### Fixed
-- fix(bo): can't receive broadcast in some cases (#3700)
+- fix(bo): This will fix the broadcast receiving issue in some cases after this fix the host will send the message successfully & Web client will receive the message. (#3700)
 
 ## [v3.3.1-next.13] - 2024-07-15
 ### Added
-- feat: add share video encoder implementation to share video mute event (#3704)
+- feat: Adding share video encoder implementation to share video mute event, this will handle undefined stats Analyzer & will also parse video share send status. (#3704)
 
 ## [v3.3.1-next.12] - 2024-07-12
 ### Fixed
