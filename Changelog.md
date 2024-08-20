@@ -53,19 +53,19 @@ All notable changes to this project will be documented in this file.
 
 ## [v3.3.1-next.20] - 2024-07-23
 ### Fixed
-- fix(plugin-meetings): send metrics about ice candidate error (#3723)
+- fix(plugin-meetings): add metrics to track ICE candidate error codes, helping identify common relay gathering failures for improved diagnostics (#3723)
 
 ## [v3.3.1-next.19] - 2024-07-22
 ### Fixed
-- fix: update MediaConnection with iceCandidatesTimeout (#3731)
+- fix(internal-media-core): implement iceCandidatesTimeout in MediaConnection to address browser issues with ICE gathering delays, preventing call timeouts for WxCC agents during incoming calls (#3731)
 
 ## [v3.3.1-next.18] - 2024-07-22
 ### Fixed
-- fix(webex-core): fix findServiceUrlFromUrl (#3725)
+- fix(webex-core): correct service URL detection logic by prioritizing defaultUrl matching (#3725)
 
 ## [v3.3.1-next.17] - 2024-07-19
 ### Fixed
-- fix(plugin-meetings): correctly calculate join failure reason (#3703)
+- fix(plugin-meetings): refine join failure detection by separating ICE and DTLS failure reasons for better accuracy (#3703)
 
 ## [v3.3.1-next.16] - 2024-07-18
 ### Fixed
