@@ -85,19 +85,19 @@ All notable changes to this project will be documented in this file.
 
 ## [v3.3.1-next.12] - 2024-07-12
 ### Fixed
-- fix(plugin-meetings): deprecate remoteLossRate for maxRemoteLossRate (#3701)
+- Fix(plugin-meetings): Deprecate remoteLossRate in Favor of maxRemoteLossRate (#3701)
 
 ## [v3.3.1-next.11] - 2024-07-11
 ### Fixed
-- fix(plugin-meetings): streamline rtpRecovered mqe (#3683)
+- Fix(plugin-meetings): Correct rtpRecovered MQE to Accurately Report Recovered RTP Packets (#3683)
 
 ## [v3.3.1-next.10] - 2024-07-11
 ### Fixed
-- fix(plugin-meetings): update multistreamEnabled (#3670)
+- Fix(plugin-meetings): Correct multistreamEnabled Value for MQE (#3670)
 
 ## [v3.3.1-next.9] - 2024-07-11
 ### Fixed
-- test(plugin-meetings): remove nested its (#3684)
+- Refactor StatsAnalyzer Tests: Remove Nested 'it' Blocks for Proper Execution (#3684)
 
 ## [v3.3.1-next.8] - 2024-07-10
 ### Fixed
