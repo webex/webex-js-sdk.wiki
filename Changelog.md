@@ -101,19 +101,19 @@ All notable changes to this project will be documented in this file.
 
 ## [v3.3.1-next.8] - 2024-07-10
 ### Fixed
-- fix(webex-core): fix parsing of u2c hostmap (#3691)
+- fix(webex-core): fix parsing of u2c hostmap to identify alternative hosts for services (#3691)
 
 ## [v3.3.1-next.7] - 2024-07-08
 ### Added
-- feat(plugin-meetings): get screen and window size in mqe (#3690)
+- feat(plugin-meetings): Add more accurate tracking and reporting of window and screen sizes in our analytics in MQRs (#3690)
 
 ## [v3.3.1-next.6] - 2024-07-05
 ### Fixed
-- fix(plugin-meetings): streamline is active speaker mqa (#3597)
+- fix(plugin-meetings): fixes issue where the isActiveSpeaker property is erroneously set to true within the MQE, regardless of the actual speaker status. (#3597)
 
 ## [v3.3.1-next.5] - 2024-07-03
 ### Refactor
-- refactor(plugin-meetings): conditional stream addition for MQA (#3610)
+- refactor(plugin-meetings): conditional stream addition for MQA based on their `isRequested` status (#3610)
 
 ## [v3.3.1-next.4] - 2024-07-03
 ### Fixed
